@@ -62,8 +62,13 @@ spec:
   evaluationInterval: 5s
   {{- $watchNamespace := .Values.controller.watchNamespace | default .Release.Namespace }}
   ruleSelector:
-    matchLabels:
-      app.kubernetes.io/managed-by: chantico
+    matchExpressions:
+      - key: chantico-project.io/prometheus-rule
+        operator: In
+        values: ["true"]
+      - key: app.kubernetes.io/managed-by
+        operator: In
+        values: ["chantico"]
   ruleNamespaceSelector:
     {{- if eq $watchNamespace "*" }}
     {}

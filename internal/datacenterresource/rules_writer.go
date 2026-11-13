@@ -90,7 +90,7 @@ func convertPrometheusRuleSpec(resource *chantico.DataCenterResource, generatedR
 		ObjectMeta: metav1.ObjectMeta{
 			Name:      resource.Name,
 			Namespace: resource.Namespace,
-			Labels:    k8s.ManagedResourceLabels,
+			Labels:    k8s.PrometheusRuleLabels,
 		},
 		Spec: monitoringv1.PrometheusRuleSpec{
 			Groups: promGroups,
