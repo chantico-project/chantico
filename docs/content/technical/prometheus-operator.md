@@ -198,6 +198,13 @@ arrived, or `<none>` when it has not repeated. `LAST` and the repeat count
 might lag behind while an alert keeps firing. See the custom resource pages 
 for how to check the health of a single resource.
 
+Prometheus rules carry the `chantico-project.io/prometheus-rule: "true"` label,
+which the instance uses to select both the chart's static overhead rules and
+rules generated for `DataCenterResource`s. The static rule is installed in the
+watched namespace; when `controller.watchNamespace` is `*`, it is installed in
+the release namespace and the Prometheus instance selects rules from all
+namespaces.
+
 ## Grafana
 
 Grafana is deployed by the `kube-prometheus-stack` dependency instead of by

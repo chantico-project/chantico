@@ -24,3 +24,8 @@ var ManagedResourceLabels = map[string]string{
 	"app.kubernetes.io/managed-by": "chantico",
 	"app.kubernetes.io/part-of":    "chantico",
 }
+
+var PrometheusRuleLabels = map[string]string{
+	"app.kubernetes.io/managed-by":        "chantico",
+	"chantico-project.io/prometheus-rule": "true",
+}
