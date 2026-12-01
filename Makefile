@@ -3,7 +3,7 @@
 # To re-generate a bundle for another specific version without changing the standard setup, you can:
 # - use the VERSION as arg of the bundle target (e.g make bundle VERSION=0.0.2)
 # - use environment variables to overwrite this value (e.g export VERSION=0.0.2)
-VERSION ?= 0.28.0
+VERSION ?= 0.27.0
 
 # PR_NUMBER selects the images built by CI for a pull request (repository suffix -pr, tag pr-<number>).
 # Set it to a number, or to "auto" to look up the PR of the current branch with the gh CLI.
@@ -25,10 +25,6 @@ CHANTICO_NAMESPACE ?= chantico
 VISUALISATION_WEBAPP_REPOSITORY ?= ghcr.io/chantico-project/images/chantico-visualisation-webapp$(IMAGE_SUFFIX)
 VISUALISATION_WEBAPP_TAG ?= $(IMAGE_TAG)
 VISUALISATION_WEBAPP_IMG ?= $(VISUALISATION_WEBAPP_REPOSITORY):$(VISUALISATION_WEBAPP_TAG)
-
-# Opt-in Gateway API setup for Kind (see cluster-gateway).
-ENVOY_GATEWAY_VERSION ?= v1.10.0
-CLUSTER_GATEWAY ?= false
 
 LOCAL_DEVELOPMENT_STORAGE_CLASS_NAME ?= local-development
 LOCAL_DEVELOPMENT_STORAGE ?= 3Gi
@@ -189,19 +185,7 @@ cluster-configure: sync-deployment-crds ## Configure cluster with namespace and 
 		--set webapp.image.registry="" \
 		--set webapp.image.repository="$(VISUALISATION_WEBAPP_REPOSITORY)" \
 		--set webapp.image.tag="$(VISUALISATION_WEBAPP_TAG)" \
-		--set webapp.service.type="NodePort" \
-		--set webapp.httpRoute.enabled=$(CLUSTER_GATEWAY) \
-		--set webapp.httpRoute.parentRefs[0].name=chantico-dev
-
-.PHONY: cluster-gateway
-cluster-gateway: ## Install Envoy Gateway with a dev Gateway and route the webapp through it (http://localhost:18080)
-	helm upgrade --install eg oci://docker.io/envoyproxy/gateway-helm \
-		--version $(ENVOY_GATEWAY_VERSION) \
-		--namespace envoy-gateway-system --create-namespace
-	$(KUBECTL) wait --timeout=5m -n envoy-gateway-system deployment/envoy-gateway --for=condition=Available
-	$(KUBECTL) create namespace $(CHANTICO_NAMESPACE) --dry-run=client -o yaml | $(KUBECTL) apply -f -
-	$(KUBECTL) apply -n $(CHANTICO_NAMESPACE) -f dev/k8s/gateway.yaml
-	$(MAKE) cluster-configure CLUSTER_GATEWAY=true
+		--set webapp.service.type="NodePort"
 
 .PHONY: cluster-load-visualisation-webapp
 cluster-load-visualisation-webapp: kind ## Load the visualisation webapp image into the Kind cluster.

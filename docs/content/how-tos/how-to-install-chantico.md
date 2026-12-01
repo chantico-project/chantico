@@ -1,9 +1,9 @@
 ---
 title: "How to install Chantico"
-weight: 20
 menus:
   main:
     parent: howto
+    weight: 20
 ---
 
 ## Installation of Chantico from OCI Registry
@@ -78,7 +78,11 @@ With the default `ReadWriteOnce` access mode, the shared volume can only be atta
 
 VictoriaMetrics has its own claim and no affinity to the shared volume, so it can run on a different node.
 
-Use a CSI storage class for multi-node deployments. The chart's optional `hostPath` PV remains intended for single-node development.
+Use a CSI storage class for multi-node deployments. The `hostPath` PV of the local development environment is intended for single-node development only.
+
+## Exposing components outside the cluster
+
+All Services are of type `ClusterIP` by default. To reach the webapp, File Browser, Prometheus, VictoriaMetrics or Grafana from outside the cluster, see [How to expose Chantico with the Gateway API](how-to-expose-chantico-with-the-gateway-api.md).
 
 ## Watching resources in different namespaces
 

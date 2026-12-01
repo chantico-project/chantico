@@ -85,10 +85,20 @@ snmpExporter:
 filebrowser:
   service:
     type: "ClusterIP"
+  httpRoute:
+    enabled: false
+    parentRefs: []
+    hostnames: []
+    annotations: {}
 prometheus:
   retention: 5h
   service:
     type: "ClusterIP"
+  httpRoute:
+    enabled: false
+    parentRefs: []
+    hostnames: []
+    annotations: {}
 victoriaMetrics:
   enabled: true
   # Long-term retention period (e.g. 12 months)
@@ -103,6 +113,11 @@ victoriaMetrics:
     volumeName: ""
   service:
     type: "ClusterIP"
+  httpRoute:
+    enabled: false
+    parentRefs: []
+    hostnames: []
+    annotations: {}
 webapp:
   enabled: false
   image:
@@ -113,11 +128,12 @@ webapp:
     pullPolicy: IfNotPresent
   service:
     type: "ClusterIP"
-  # Gateway API HTTPRoute; needs the Gateway API CRDs and an existing Gateway
+  # Gateway API HTTPRoute, same keys for filebrowser, prometheus and victoriaMetrics;
+  # Grafana uses kube-prometheus-stack.grafana.route.main. Needs the Gateway API CRDs.
   httpRoute:
     enabled: false
     parentRefs: [] # e.g. [{name: my-gateway, namespace: gateway-system}]
-    hostnames: [] # empty matches all hostnames of the Gateway listener
+    hostnames: [] # e.g. [chantico.example.com]; give each component its own hostname
     annotations: {}
 # Shared claim of the controller, SNMP generator jobs and filebrowser
 persistence:
