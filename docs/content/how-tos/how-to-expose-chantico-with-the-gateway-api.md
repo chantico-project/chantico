@@ -12,66 +12,17 @@ All Chantico Services are of type `ClusterIP` by default. The chart can create a
 
 ## Prerequisites
 
-- The Gateway API CRDs (`gateway.networking.k8s.io/v1`).
-- A Gateway API implementation, see the [list of implementations](https://gateway-api.sigs.k8s.io/implementations/).
-
-## Create a Gateway
-
-The example below terminates TLS for `*.chantico.example.com` with the certificate in Secret `chantico-tls`, and only accepts routes from the `chantico` namespace. Replace `gatewayClassName` with the GatewayClass of your implementation (`kubectl get gatewayclass`); with Envoy Gateway, first create the GatewayClass:
-
-```yaml
-apiVersion: gateway.networking.k8s.io/v1
-kind: GatewayClass
-metadata:
-  name: chantico-gatewayclass
-spec:
-  controllerName: gateway.envoyproxy.io/gatewayclass-controller
----
-apiVersion: gateway.networking.k8s.io/v1
-kind: Gateway
-metadata:
-  name: chantico-gateway
-  namespace: gateway-system
-spec:
-  gatewayClassName: chantico-gatewayclass
-  listeners:
-    - name: https
-      protocol: HTTPS
-      port: 443
-      hostname: "*.chantico.example.com"
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - kind: Secret
-            name: chantico-tls
-      allowedRoutes:
-        namespaces:
-          from: Selector
-          selector:
-            matchLabels:
-              kubernetes.io/metadata.name: chantico
-```
-
-The Secret `chantico-tls` must be of type `kubernetes.io/tls` and live in the namespace of the Gateway. Point the DNS records of the hostnames to the address in the status of the Gateway:
+A Gateway API implementation and its CRDs. Follow the Gateway API [getting started guide](https://gateway-api.sigs.k8s.io/guides/getting-started/introduction/) to install them; see [this list](https://gateway-api.sigs.k8s.io/docs/implementations/list/#conformant) for the available implementations. The implementation provides a `GatewayClass`:
 
 ```bash
-kubectl get gateway -n gateway-system chantico-gateway -o jsonpath='{.status.addresses[0].value}'
+kubectl get gatewayclass
 ```
 
-## Configure the routes
+The examples below expose the components on `<component>.chantico.example.com`. Replace this domain with your own.
 
-Each component has the same `httpRoute` values:
+## Configure the Chantico routes
 
-| Value | Description |
-|---|---|
-| `<component>.httpRoute.enabled` | Create the route (default `false`) |
-| `<component>.httpRoute.parentRefs` | Gateways to attach to |
-| `<component>.httpRoute.hostnames` | Hostnames of the route |
-| `<component>.httpRoute.annotations` | Annotations of the route |
-
-where `<component>` is `webapp`, `filebrowser`, `prometheus` or `victoriaMetrics`. Grafana uses the route of its subchart, `kube-prometheus-stack.grafana.route.main`, with the same keys. Each route forwards all paths to the root of the component, so give every component its own hostname.
-
-Put the configuration in a values file, e.g. `chantico-routes.yaml`:
+For the components `webapp`, `filebrowser`, `prometheus` or `victoriaMetrics`, define routes with the gateway system of choice. Grafana uses the route of its subchart, `kube-prometheus-stack.grafana.route.main`, with the same keys. Each route forwards all paths to the root of the component, so give every component its own hostname. Put the configuration in a values file, e.g. `chantico-routes.yaml`:
 
 ```yaml
 webapp:
@@ -130,6 +81,37 @@ Install or upgrade Chantico with the values file:
 helm upgrade --install chantico oci://ghcr.io/chantico-project/charts/chantico \
   -n chantico --create-namespace -f chantico-routes.yaml
 ```
+
+For each enabled component the chart creates an HTTPRoute that sends all requests for its hostname to its Service. For the webapp:
+
+```yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: chantico-visualisation-webapp
+  namespace: chantico
+spec:
+  parentRefs:
+    - name: chantico-gateway
+      namespace: gateway-system
+      sectionName: https
+  hostnames:
+    - webapp.chantico.example.com
+  rules:
+    - backendRefs:
+        - name: chantico-visualisation-webapp
+          port: 80
+```
+
+To manage the routes outside the chart, leave `httpRoute.enabled` off and apply such HTTPRoutes yourself. The Services and ports are:
+
+| Component | Service | Port |
+|---|---|---|
+| Webapp | `chantico-visualisation-webapp` | 80 |
+| File Browser | `chantico-filebrowser` | 80 |
+| Prometheus | `chantico-prometheus` | 9090 |
+| VictoriaMetrics | `chantico-victoriametrics` | 8428 |
+| Grafana | `chantico-stack-grafana` | 80 |
 
 ## Verify the routes
 
