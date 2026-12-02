@@ -157,15 +157,6 @@ cluster-configure: sync-deployment-crds ## Configure cluster with namespace and 
 		--set visualisationWebapp.image.repository="$(VISUALISATION_WEBAPP_REPOSITORY)" \
 		--set visualisationWebapp.image.tag="$(VISUALISATION_WEBAPP_TAG)"
 
-.PHONY: cluster-port-forward
-cluster-port-forward: ## Port-forward the cluster services on random free local ports and print the URLs.
-	@trap 'kill 0' INT TERM; \
-	for target in filebrowser:80 prometheus:9090 snmp:9116 victoriametrics:8428 grafana:3000 visualisation-webapp:80; do \
-		name=$${target%%:*}; port=$${target##*:}; \
-		( $(KUBECTL) port-forward -n $(CHANTICO_NAMESPACE) svc/chantico-$$name :$$port 2>&1 | sed -u "s/^/$$name: /" ) & \
-	done; \
-	wait
-
 .PHONY: cluster-load-visualisation-webapp
 cluster-load-visualisation-webapp: kind ## Load the visualisation webapp image into the Kind cluster.
 	$(call kind_load,$(VISUALISATION_WEBAPP_IMG),$(KIND_CLUSTER_NAME))
