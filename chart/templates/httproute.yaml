@@ -1,0 +1,43 @@
+{{- if and .Values.gateway.enabled (.Capabilities.APIVersions.Has "gateway.networking.k8s.io/v1/HTTPRoute") }}
+{{- $grafana := index .Values "kube-prometheus-stack" "grafana" }}
+{{- $backends := dict }}
+{{- if and .Values.prometheus.useOperator $grafana.enabled }}
+{{- $_ := set $backends "grafana" (dict "service" "chantico-grafana" "port" 3000) }}
+{{- end }}
+{{- $_ := set $backends "filebrowser" (dict "service" "chantico-filebrowser" "port" 80) }}
+{{- if (index .Values "webapp").enabled }}
+{{- $_ := set $backends "webapp" (dict "service" "chantico-webapp" "port" 80) }}
+{{- end }}
+{{- range $name, $backend := $backends }}
+{{- $route := index $.Values.gateway.routes $name }}
+{{- if $route.enabled }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: chantico-{{ $name | kebabcase }}
+  namespace: {{ $.Release.Namespace }}
+  {{- with $.Values.gateway.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- with $.Values.gateway.parentRefs }}
+  parentRefs:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- with $.Values.gateway.hostnames }}
+  hostnames:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: {{ $route.path | quote }}
+      backendRefs:
+        - name: {{ $backend.service }}
+          port: {{ $backend.port }}
+{{- end }}
+{{- end }}
+{{- end }}

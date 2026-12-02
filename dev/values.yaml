@@ -1,0 +1,36 @@
+# Helm values for the local kind cluster, see `make cluster-configure`.
+# The NodePorts match the extraPortMappings of dev/kind-config.yaml.
+controller:
+  enabled: false
+pvc:
+  storageClassName: local-development
+  volumeName: chantico-persistent-volume
+  storage: 3Gi
+snmp:
+  service:
+    type: NodePort
+    nodePort: 30002
+filebrowser:
+  service:
+    type: NodePort
+    nodePort: 30000
+prometheus:
+  service:
+    type: NodePort
+    nodePort: 30001
+victoriaMetrics:
+  service:
+    type: NodePort
+    nodePort: 30003
+webapp:
+  enabled: true
+  service:
+    type: NodePort
+    nodePort: 30005
+grafana:
+  service:
+    nodePort: 30004
+kube-prometheus-stack:
+  grafana:
+    service:
+      type: NodePort

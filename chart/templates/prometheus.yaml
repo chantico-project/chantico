@@ -20,7 +20,9 @@ spec:
       port: 9090
       targetPort: 9090
       {{- if eq .Values.prometheus.service.type "NodePort" }}
-      nodePort: 30001
+      {{- with .Values.prometheus.service.nodePort }}
+      nodePort: {{ . }}
+      {{- end }}
       {{- end }}
 ---
 apiVersion: monitoring.coreos.com/v1
@@ -55,7 +57,7 @@ spec:
     matchLabels:
       kubernetes.io/metadata.name: {{ $watchNamespace }}
     {{- end }}
-  {{- if .Values.victoriaMetrics.include }}
+  {{- if .Values.victoriaMetrics.enabled }}
   remoteWrite:
     - url: http://chantico-victoriametrics:8428/api/v1/write
   {{- end }}

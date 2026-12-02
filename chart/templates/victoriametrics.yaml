@@ -1,4 +1,4 @@
-{{- if .Values.victoriaMetrics.include }}
+{{- if .Values.victoriaMetrics.enabled }}
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -120,7 +120,9 @@ spec:
     - protocol: TCP
       port: 8428
       {{- if eq .Values.victoriaMetrics.service.type "NodePort" }}
-      nodePort: 30003
+      {{- with .Values.victoriaMetrics.service.nodePort }}
+      nodePort: {{ . }}
+      {{- end }}
       {{- else }}
       targetPort: 8428
       {{- end }}

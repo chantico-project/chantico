@@ -1,14 +1,14 @@
-{{- if (index .Values "visualisationWebapp").include }}
+{{- if (index .Values "webapp").enabled }}
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: chantico-visualisation-webapp
+  name: chantico-webapp
   namespace: {{ .Release.Namespace }}
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: chantico-visualisation-webapp-datacenterresources
+  name: chantico-webapp-datacenterresources
 rules:
 - apiGroups:
   - chantico-project.github.io
@@ -22,35 +22,35 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: chantico-visualisation-webapp-datacenterresources
+  name: chantico-webapp-datacenterresources
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: chantico-visualisation-webapp-datacenterresources
+  name: chantico-webapp-datacenterresources
 subjects:
 - kind: ServiceAccount
-  name: chantico-visualisation-webapp
+  name: chantico-webapp
   namespace: {{ .Release.Namespace }}
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: chantico-visualisation-webapp
+  name: chantico-webapp
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: chantico-visualisation-webapp
+      app: chantico-webapp
   template:
     metadata:
       labels:
-        app: chantico-visualisation-webapp
+        app: chantico-webapp
     spec:
-      serviceAccountName: chantico-visualisation-webapp
+      serviceAccountName: chantico-webapp
       containers:
-        - name: chantico-visualisation-webapp
-          image: "{{ .Values.visualisationWebapp.image.repository }}:{{ .Values.visualisationWebapp.image.tag | default .Chart.AppVersion }}"
-          imagePullPolicy: {{ .Values.visualisationWebapp.image.pullPolicy | default "IfNotPresent" }}
+        - name: chantico-webapp
+          image: "{{ .Values.webapp.image.repository }}:{{ .Values.webapp.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.webapp.image.pullPolicy | default "IfNotPresent" }}
           ports:
             - containerPort: 80
           livenessProbe:
@@ -72,17 +72,19 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: chantico-visualisation-webapp
+  name: chantico-webapp
   namespace: {{ .Release.Namespace }}
 spec:
-  type: {{ .Values.visualisationWebapp.service.type }}
+  type: {{ .Values.webapp.service.type }}
   selector:
-    app: chantico-visualisation-webapp
+    app: chantico-webapp
   ports:
     - protocol: TCP
       port: 80
-      {{- if eq .Values.visualisationWebapp.service.type "NodePort" }}
-      nodePort: 30005
+      {{- if eq .Values.webapp.service.type "NodePort" }}
+      {{- with .Values.webapp.service.nodePort }}
+      nodePort: {{ . }}
+      {{- end }}
       {{- else }}
       targetPort: 80
       {{- end }}

@@ -20,15 +20,11 @@ REPO ?= ghcr.io/chantico-project/images/chantico$(IMAGE_SUFFIX)
 TAG ?= $(IMAGE_TAG)
 IMG ?= $(REPO):$(TAG)
 CHANTICO_DATA_PATH ?= .chantico-persistent-volume
-CHANTICO_PERSISTENT_VOLUME_NAME ?= chantico-persistent-volume
 CHANTICO_PERSISTENT_VOLUME_CLAIM_NAME ?= chantico-persistent-volume-claim
 CHANTICO_NAMESPACE ?= chantico
-VISUALISATION_WEBAPP_REPOSITORY ?= ghcr.io/chantico-project/images/chantico-visualisation-webapp$(IMAGE_SUFFIX)
-VISUALISATION_WEBAPP_TAG ?= $(IMAGE_TAG)
-VISUALISATION_WEBAPP_IMG ?= $(VISUALISATION_WEBAPP_REPOSITORY):$(VISUALISATION_WEBAPP_TAG)
-
-LOCAL_DEVELOPMENT_STORAGE_CLASS_NAME ?= local-development
-LOCAL_DEVELOPMENT_STORAGE ?= 3Gi
+WEBAPP_REPOSITORY ?= ghcr.io/chantico-project/images/chantico-webapp$(IMAGE_SUFFIX)
+WEBAPP_TAG ?= $(IMAGE_TAG)
+WEBAPP_IMG ?= $(WEBAPP_REPOSITORY):$(WEBAPP_TAG)
 
 SNMP_MOCK_TAG ?= $(IMAGE_TAG)
 SNMP_MOCK_REPOSITORY ?= ghcr.io/chantico-project/images/chantico-snmp-mock$(IMAGE_SUFFIX)
@@ -148,34 +144,31 @@ cluster-clean: cluster-down cluster-delete-mount ## Delete Kind cluster and volu
 cluster-configure: sync-deployment-crds ## Configure cluster with namespace and helm installation
 # 	idempotent function to create namespace
 	$(KUBECTL) create namespace $(CHANTICO_NAMESPACE) --dry-run=client -o yaml | $(KUBECTL) apply -f -
+# 	PersistentVolume is only used in the local development environment
+	$(KUBECTL) apply -f ./dev/k8s/pv.yaml
 # 	idempotent helm installation
 	helm dependency build ./chart/
 	helm upgrade --install chantico ./chart/ \
 		--namespace $(CHANTICO_NAMESPACE) \
-		--set controller.include=false \
+		-f ./dev/values.yaml \
 		--set securityContext.runAsUser="$(shell id -u)" \
 		--set securityContext.runAsGroup="$(shell id -g)" \
 		--set persistentVolumeClaimName=$(CHANTICO_PERSISTENT_VOLUME_CLAIM_NAME) \
-		--set pvc.storageClassName=$(LOCAL_DEVELOPMENT_STORAGE_CLASS_NAME) \
-		--set pvc.volumeName=$(CHANTICO_PERSISTENT_VOLUME_NAME) \
-		--set pv.include=true \
-		--set pv.name=$(CHANTICO_PERSISTENT_VOLUME_NAME) \
-		--set pv.storage=$(LOCAL_DEVELOPMENT_STORAGE) \
-		--set pv.storageClassName=$(LOCAL_DEVELOPMENT_STORAGE_CLASS_NAME) \
-		--set pv.hostPath.path="/data/chantico-persistent-volume" \
-		--set snmp.service.type="NodePort" \
-		--set filebrowser.service.type="NodePort" \
-		--set prometheus.service.type="NodePort" \
-		--set victoriaMetrics.service.type="NodePort" \
-		--set kube-prometheus-stack.grafana.service.type="NodePort" \
-		--set visualisationWebapp.include=true \
-		--set visualisationWebapp.image.repository="$(VISUALISATION_WEBAPP_REPOSITORY)" \
-		--set visualisationWebapp.image.tag="$(VISUALISATION_WEBAPP_TAG)" \
-		--set visualisationWebapp.service.type="NodePort"
+		--set webapp.image.repository="$(WEBAPP_REPOSITORY)" \
+		--set webapp.image.tag="$(WEBAPP_TAG)"
 
-.PHONY: cluster-load-visualisation-webapp
-cluster-load-visualisation-webapp: kind ## Load the visualisation webapp image into the Kind cluster.
-	$(call kind_load,$(VISUALISATION_WEBAPP_IMG),$(KIND_CLUSTER_NAME))
+.PHONY: cluster-port-forward
+cluster-port-forward: ## Port-forward the cluster services on random free local ports and print the URLs.
+	@trap 'kill 0' INT TERM; \
+	for target in filebrowser:80 prometheus:9090 snmp:9116 victoriametrics:8428 grafana:3000 webapp:80; do \
+		name=$${target%%:*}; port=$${target##*:}; \
+		( $(KUBECTL) port-forward -n $(CHANTICO_NAMESPACE) svc/chantico-$$name :$$port 2>&1 | sed -u "s/^/$$name: /" ) & \
+	done; \
+	wait
+
+.PHONY: cluster-load-webapp
+cluster-load-webapp: kind ## Load the webapp image into the Kind cluster.
+	$(call kind_load,$(WEBAPP_IMG),$(KIND_CLUSTER_NAME))
 
 .PHONY: cluster-load-mock-images
 cluster-load-mock-images: ## Load the SNMP and VM attribution mock images into the Kind cluster.
@@ -230,13 +223,13 @@ docker-pull: ## Pull docker image with the manager.
 docker-build: ## Build docker image with the manager.
 	$(BAKE) controller --load --set controller.tags=${IMG}
 
-.PHONY: docker-pull-visualisation-webapp
-docker-pull-visualisation-webapp: ## Pull docker image with the visualisation webapp.
-	$(CONTAINER_TOOL) pull $(VISUALISATION_WEBAPP_IMG)
+.PHONY: docker-pull-webapp
+docker-pull-webapp: ## Pull docker image with the webapp.
+	$(CONTAINER_TOOL) pull $(WEBAPP_IMG)
 
-.PHONY: docker-build-visualisation-webapp
-docker-build-visualisation-webapp: ## Build docker image with the visualisation webapp.
-	$(BAKE) visualisation-webapp --load --set visualisation-webapp.tags=$(VISUALISATION_WEBAPP_IMG)
+.PHONY: docker-build-webapp
+docker-build-webapp: ## Build docker image with the webapp.
+	$(BAKE) webapp --load --set webapp.tags=$(WEBAPP_IMG)
 
 SNMP_MOCK_IMAGE_LOCAL ?= chantico-snmp-mock:latest
 VM_ATTRIBUTION_MOCK_IMAGE_LOCAL ?= chantico-vm-attribution-mock:latest

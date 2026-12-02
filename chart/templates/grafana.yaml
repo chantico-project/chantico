@@ -51,6 +51,8 @@ spec:
       port: 3000
       targetPort: 3000
       {{- if eq $grafana.service.type "NodePort" }}
-      nodePort: 30004
+      {{- with .Values.grafana.service.nodePort }}
+      nodePort: {{ . }}
+      {{- end }}
       {{- end }}
 {{- end }}

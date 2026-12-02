@@ -71,23 +71,30 @@ kube-prometheus-stack:
       selfMonitor: false
 imagePullSecretName: "" # Set if pulled from private registry, otherwise leave empty
 controller:
-  include: true
+  enabled: true
   image:
     repository: "ghcr.io/chantico-project/images/chantico"
     tag: "" # defaults to Chart.version
   watchNamespace: "" # defaults to the namespace of the release, "*" to watch resources in all namespaces
+# Settings of the chantico-grafana Service, its type is set by kube-prometheus-stack.grafana.service.type
+grafana:
+  service:
+    nodePort: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
 snmp:
   service:
     type: "ClusterIP"
+    nodePort: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
 filebrowser:
   service:
     type: "ClusterIP"
+    nodePort: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
 prometheus:
   useOperator: true
   service:
     type: "ClusterIP"
+    nodePort: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
 victoriaMetrics:
-  include: true
+  enabled: true
   # Long-term retention period (e.g. 12 months)
   retention: 12
   # VictoriaMetrics data directory, backed directly by its PVC
@@ -100,29 +107,42 @@ victoriaMetrics:
       - ReadWriteOnce
   service:
     type: "ClusterIP"
-visualisationWebapp:
-  include: false
+    nodePort: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
+webapp:
+  enabled: false
   image:
-    repository: "ghcr.io/chantico-project/images/chantico-visualisation-webapp"
+    repository: "ghcr.io/chantico-project/images/chantico-webapp"
     tag: "" # defaults to Chart.version
     pullPolicy: IfNotPresent
   service:
     type: "ClusterIP"
-pv:
-  include: false
-  name: chantico-persistent-volume
-  storage: "" # should probably match the pvc
-  storageClassName: ""
-  hostPath:
-    path: "/data/chantico-persistent-volume"
-  accessModes:
-    - ReadWriteOnce
+    nodePort: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
 pvc:
-  include: true
+  enabled: true
   storageClassName: "" # empty uses the cluster default storage class
+  volumeName: "" # optionally bind the claim to an existing PersistentVolume
   storage: 3Gi
   accessModes:
     - ReadWriteOnce
 securityContext:
   runAsUser: 1000
   runAsGroup: 1000
+# Expose Chantico user interfaces through the Kubernetes Gateway API (successor of Ingress).
+# Routes are only rendered when the Gateway API CRDs (gateway.networking.k8s.io/v1) are installed in the cluster.
+gateway:
+  enabled: false
+  annotations: {}
+  # Gateway(s) to attach the routes to, e.g. [{name: my-gateway, namespace: gateway-system}]
+  parentRefs: []
+  # Hostnames the routes match on, empty matches all hostnames
+  hostnames: []
+  routes:
+    grafana:
+      enabled: true
+      path: /grafana # requires Grafana to serve from this sub path (kube-prometheus-stack.grafana.grafana.ini.server.root_url and serve_from_sub_path)
+    filebrowser:
+      enabled: true
+      path: /filebrowser
+    webapp:
+      enabled: true
+      path: /

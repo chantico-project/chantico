@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [controller, visualisation-webapp, snmp-mock, vm-attribution-mock]
+        target: [controller, webapp, snmp-mock, vm-attribution-mock]
     steps:
       - uses: actions/checkout@v6
         with:

@@ -20,7 +20,7 @@ variable "IMAGE_ARCH" {
 }
 
 group "default" {
-  targets = ["controller", "visualisation-webapp", "snmp-mock", "vm-attribution-mock"]
+  targets = ["controller", "webapp", "snmp-mock", "vm-attribution-mock"]
 }
 
 group "mocks" {
@@ -41,12 +41,12 @@ target "controller" {
   )
 }
 
-target "visualisation-webapp" {
+target "webapp" {
   inherits   = ["_common"]
   dockerfile = "Dockerfile.webapp"
   tags = concat(
-    ["${IMAGE_REGISTRY}/chantico-visualisation-webapp${IMAGE_SUFFIX}:${IMAGE_TAG}"],
-    IMAGE_SHA_TAG != "" ? ["${IMAGE_REGISTRY}/chantico-visualisation-webapp${IMAGE_SUFFIX}:${IMAGE_SHA_TAG}"] : []
+    ["${IMAGE_REGISTRY}/chantico-webapp${IMAGE_SUFFIX}:${IMAGE_TAG}"],
+    IMAGE_SHA_TAG != "" ? ["${IMAGE_REGISTRY}/chantico-webapp${IMAGE_SUFFIX}:${IMAGE_SHA_TAG}"] : []
   )
 }
 
@@ -71,7 +71,7 @@ target "vm-attribution-mock" {
 # CI-only targets that add GitHub Actions cache, e.g. ci-controller.
 target "ci" {
   name     = "ci-${tgt}"
-  matrix   = { tgt = ["controller", "visualisation-webapp", "snmp-mock", "vm-attribution-mock"] }
+  matrix   = { tgt = ["controller", "webapp", "snmp-mock", "vm-attribution-mock"] }
   inherits = [tgt]
   cache-from = ["type=gha,scope=${tgt}"]
   cache-to   = ["type=gha,scope=${tgt},mode=max,ignore-error=true"]
