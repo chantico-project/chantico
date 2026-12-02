@@ -66,14 +66,38 @@ baremetal -> vm1
 baremetal -> vm2
 ```
 
-In the diagram, the two PDU sockets and Alumet running on the bare metal alongside the Hypervisor. The metrics gathered by the Alumet instance running on the baremetal are used to attribute energy to the VMs running on the baremetal.
+The two PDU sockets supply power to the bare-metal server. Alumet runs alongside
+the hypervisor and collects the metrics used to attribute the server's energy
+to its VMs.
 
 ## 1. Install Alumet to perform attribution
 
-The Alumet agent needs to be installed on the baremetal that runs the virtual machines
-(Ie. it needs to be installed alongside the hypervisor). Follow the
-[Alumet installation guide](https://alumet-dev.github.io/user-book/start/install.html)
-for your operating system and installation method.
+Install the Alumet agent on the bare-metal server alongside the hypervisor.
+As of writing, this guide has been **tested with
+[snapshot-20261130](https://github.com/alumet-dev/alumet/releases/tag/snapshot-20261130)**.
+Use this pre-release because the latest stable release, v0.9.5, lacks
+cgroup-to-perf integration. Download the package directly since the installation
+script does not recognize snapshot filenames.
+
+If upgrading, back up your existing configuration:
+
+```sh
+sudo cp -a /etc/alumet/alumet-config.toml /etc/alumet/alumet-config.toml.before-snapshot
+```
+
+On **Debian 13 amd64**, install the snapshot:
+
+```sh
+curl --fail --location --remote-name \
+  'https://github.com/alumet-dev/alumet/releases/download/snapshot-20261130/alumet-agent_0.9.5+20261130.git1803a65-1_amd64_debian_13.deb'
+
+sudo apt install ./alumet-agent_0.9.5+20261130.git1803a65-1_amd64_debian_13.deb
+```
+
+For other systems, choose the matching release asset and see the
+[Alumet installation guide](https://alumet-dev.github.io/user-book/start/install.html).
+Accepting the maintainer's configuration replaces your custom settings.
+Apply the snapshot-compatible configuration below before starting Alumet.
 
 ## 2. Configure Alumet
 
@@ -87,7 +111,12 @@ needed for attribution. If you run Alumet in a container, ensure it has the
 required access to the host's cgroups and performance events; an isolated
 container will not observe the host's VM processes.
 
+For a package-based installation, use
+`/etc/alumet/alumet-config.toml` as the configuration file. Back up any existing
+configuration before replacing its contents with the following example:
+
 ```toml
+# Tested for compatibility with Alumet snapshot-20261130.
 [plugins.prometheus-exporter]
 host = "0.0.0.0"
 prefix = ""
@@ -96,7 +125,7 @@ port = 9091
 add_attributes_to_labels = true
 
 [plugins.cgroups]
-poll_interval = "1s"
+poll_interval = "5s"
 disable_sources = false
 
 [plugins.perf]
@@ -104,11 +133,10 @@ poll_interval = "1s"
 flush_interval = "5s"
 events = [
     "REF_CPU_CYCLES",
-    "CACHE_MISSES",
-    "BRANCH_MISSES",
-    "LL_READ_MISS",
 ]
 add_source_in_pause_state = false
+multiplexing_auto_scale = true
+cgroup_counting = "native"
 
 [plugins.procfs.kernel]
 enabled = true
@@ -149,11 +177,60 @@ flush_interval = "4s"
 memory_mode = "quick"
 ```
 
-Start Alumet using the method for your installation, then check that its
-Prometheus exporter is available on port `9091` (or the port you configured).
-The exporter must be reachable from Chantico's Prometheus pod. If the
-baremetal is not directly reachable from the cluster, arrange network access
-before adding the scrape target.
+Start or restart Alumet using the method for your installation so it loads the
+configuration. For a Debian or Ubuntu systemd service, follow the steps below.
+
+### Configure Alumet as a service on Debian or Ubuntu
+
+For a system-wide package installation,
+configure the packaged systemd service to use the configuration file above.
+Use a systemd override rather than editing
+`/usr/lib/systemd/system/alumet.service` directly, since package upgrades can
+overwrite that file.
+
+1. Open an override file:
+
+   ```sh
+   sudo systemctl edit alumet.service
+   ```
+
+2. Add the following settings and save the file. The empty `ExecStart=` line
+   clears the packaged command before defining its replacement:
+
+```ini
+[Service]
+ExecStart=
+ExecStart=/usr/bin/alumet-agent --config /etc/alumet/alumet-config.toml
+```
+
+3. Reload the service configuration, enable startup at boot, and restart Alumet
+   to apply the configuration. `restart` also starts the service if it is stopped:
+
+   ```sh
+   sudo systemctl daemon-reload
+   sudo systemctl enable alumet.service
+   sudo systemctl restart alumet.service
+   sudo systemctl status alumet.service
+   ```
+
+   If the service fails to start, inspect its logs:
+
+   ```sh
+   sudo journalctl -u alumet.service -n 50 --no-pager
+   ```
+
+### Verify the exporter
+
+On the hypervisor, check that the Prometheus exporter responds:
+
+```sh
+curl --fail http://localhost:9091/metrics
+```
+
+Use the port you configured if it differs from `9091`. The exporter must also be
+reachable from Chantico's Prometheus pod. If the bare-metal server is not
+directly reachable from the cluster, arrange network access before adding the
+scrape target.
 
 ## 3. Add the Alumet exporter as a measurement target
 
