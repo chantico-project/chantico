@@ -1,3 +1,13 @@
+## 0.29.0 (2026-12-02)
+
+#### Feature
+
+* Add Metrics path to PhysicalMeasurementSpec and apply some Sigrid recommendations (#292) (87ce11d3)
+
+#### Chores
+
+* **docs:** Reorganise the how-to documentation with weights (#299) (ec8d8168)
+
 ## 0.28.0 (2026-11-20)
 
 #### Feature
