@@ -67,7 +67,7 @@ spec:
         - |
           /filebrowser config init --database /srv/.filebrowser.db;
           /filebrowser users add admin admin --database /srv/.filebrowser.db;
-          /filebrowser --database /srv/.filebrowser.db{{ with .Values.gateway.routes.filebrowser.path }}{{ if and $.Values.gateway.enabled $.Values.gateway.routes.filebrowser.enabled (ne . "/") }} --baseURL {{ . | quote }}{{ end }}{{ end }}
+          /filebrowser --database /srv/.filebrowser.db{{ with .Values.gateway.routes.filebrowser.path }}{{ if and $.Values.gateway.enabled $.Values.gateway.routes.filebrowser.enabled (ne . "/") }} --baseurl {{ . | quote }}{{ end }}{{ end }}
       volumes:
       - name: chantico-volume-mount
         persistentVolumeClaim:

@@ -22,7 +22,7 @@ victoriaMetrics:
   service:
     type: NodePort
     nodePort: 30003
-webapp:
+visualisationWebapp:
   enabled: true
   service:
     type: NodePort

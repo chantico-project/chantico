@@ -82,7 +82,7 @@ Use a CSI storage class for multi-node deployments. The `hostPath` PV is not par
 
 ## Exposing services with the Gateway API
 
-The chart can expose Grafana, the filebrowser and the webapp through [Gateway API](https://gateway-api.sigs.k8s.io/) `HTTPRoute` resources. This requires a cluster with the Gateway API CRDs and a `Gateway`. Routes are only rendered when `gateway.enabled=true` and the `gateway.networking.k8s.io/v1` API is available.
+The chart can expose Grafana, the filebrowser and the visualisation webapp through [Gateway API](https://gateway-api.sigs.k8s.io/) `HTTPRoute` resources. This requires a cluster with the Gateway API CRDs and a `Gateway`. Routes are only rendered when `gateway.enabled=true` and the `gateway.networking.k8s.io/v1` API is available.
 
 ```bash
 helm upgrade --install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico \

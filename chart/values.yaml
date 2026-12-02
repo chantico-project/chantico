@@ -108,10 +108,10 @@ victoriaMetrics:
   service:
     type: "ClusterIP"
     nodePort: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
-webapp:
+visualisationWebapp:
   enabled: false
   image:
-    repository: "ghcr.io/chantico-project/images/chantico-webapp"
+    repository: "ghcr.io/chantico-project/images/chantico-visualisation-webapp"
     tag: "" # defaults to Chart.version
     pullPolicy: IfNotPresent
   service:
@@ -143,6 +143,6 @@ gateway:
     filebrowser:
       enabled: true
       path: /filebrowser
-    webapp:
+    visualisationWebapp:
       enabled: true
       path: /
