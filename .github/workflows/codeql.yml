@@ -48,12 +48,16 @@ jobs:
       # packages of the root module (./...), including those without tests,
       # plus their _test.go files because the command is `go test` rather
       # than `go build`. -run='^$' compiles the tests without running any.
+      # It is set via GOFLAGS because the extractor passes command line flags
+      # on to `go list`, which rejects test flags but ignores unknown GOFLAGS.
       # Modules with their own go.mod are not covered by ./...; add a similar
       # step with `working-directory: <module dir>` for each module to scan.
       # tools/ is left out on purpose: it only imports tools behind a build tag.
       - name: Build Go code
         if: matrix.language == 'go'
-        run: go test -count=1 -run='^$' ./...
+        env:
+          GOFLAGS: "-run=^$"
+        run: go test ./...
 
       - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
