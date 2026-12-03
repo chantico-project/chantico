@@ -12,6 +12,6 @@ repos:
         exclude: ^tools/
       - id: go-fmt
   - repo: https://github.com/golangci/golangci-lint
-    rev: v2.14.0
+    rev: v2.15.0
     hooks:
       - id: golangci-lint
