@@ -1,3 +1,17 @@
+## 0.29.1 (2026-12-03)
+
+#### Bug Fixes
+
+* Hardening of GitHub CI actions, code owners, dependency pinning (#298) (70ee7a37)
+
+#### Documentation
+
+* Update Alumet Install Docs (#304) (30c8eadd)
+
+#### Chores
+
+* Fix hanging webapp test for port already in use (#305) (905e029e)
+
 ## 0.29.0 (2026-12-02)
 
 #### Feature
