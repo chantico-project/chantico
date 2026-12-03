@@ -23,6 +23,7 @@ import (
 	"os"
 	"syscall"
 	"testing"
+	"time"
 
 	"chantico/internal/webapp/internal/html"
 	"chantico/internal/webapp/internal/http"
@@ -182,12 +183,15 @@ func TestRun(t *testing.T) {
 			wantIs:         []error{errKubernetes, errRenderer},
 		},
 		{
-			name:           "port already in use",
-			newKubernetes:  okKubernetes,
-			newRenderer:    okRenderer,
-			occupyPort:     true,
-			signalHandling: func() (context.Context, context.CancelFunc) { return context.WithCancel(context.Background()) },
-			wantErr:        true,
+			name:          "port already in use",
+			newKubernetes: okKubernetes,
+			newRenderer:   okRenderer,
+			occupyPort:    true,
+			// Time out instead of hanging if the server starts anyway.
+			signalHandling: func() (context.Context, context.CancelFunc) {
+				return context.WithTimeout(context.Background(), 5*time.Second)
+			},
+			wantErr: true,
 		},
 		{
 			name:           "interrupt stops server cleanly",
@@ -200,11 +204,12 @@ func TestRun(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			port := 0
 			if test.occupyPort {
-				ln, err := net.Listen("tcp", "127.0.0.1:0")
+				// Occupy the same wildcard address as the server.
+				ln, err := net.Listen("tcp", ":0")
 				if err != nil {
 					t.Fatalf("listen: %v", err)
 				}
-				defer ln.Close()
+				defer func() { _ = ln.Close() }()
 				port = ln.Addr().(*net.TCPAddr).Port
 			}
 
