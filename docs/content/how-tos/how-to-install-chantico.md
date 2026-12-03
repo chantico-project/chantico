@@ -72,6 +72,14 @@ You can list the storage classes available on your cluster with kubectl.
 kubectl get storageclass
 ```
 
+### Prometheus storage
+
+Prometheus stores its timeseries database on a claim created by the Prometheus Operator from `prometheus.pvc`, so the data survives pod restarts. 
+
+Set a different storage class or size with `prometheus.pvc.storageClassName` and `prometheus.pvc.storage`.
+
+Using Prometheus without an attached `pvc` is also possible, by using `prometheus.pvc.enabled=false`, which then falls back to an `emptyDir` that is cleared on restart.
+
 ### Multi-node clusters
 
 With the default `ReadWriteOnce` access mode, the shared volume can only be attached to one node. The chart and the controller therefore schedule all pods that use it, including SNMP generator jobs and Prometheus, on the same node. Required pod affinity selects pods using the same claim in the same namespace and uses `kubernetes.io/hostname` as the topology key.

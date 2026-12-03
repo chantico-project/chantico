@@ -90,6 +90,12 @@ filebrowser:
     nodePort: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
 prometheus:
   useOperator: true
+  pvc:
+    enabled: true
+    storageClassName: "" # empty uses the cluster default storage class
+    storage: 3Gi
+    accessModes:
+      - ReadWriteOnce
   service:
     type: "ClusterIP"
     nodePort: "" # only used when type is NodePort, empty lets Kubernetes pick a free port

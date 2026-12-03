@@ -33,6 +33,19 @@ metadata:
 spec:
   serviceAccountName: prometheus
   retention: {{ .Values.prometheusRetention }}
+  {{- if .Values.prometheus.pvc.enabled }}
+  storage:
+    volumeClaimTemplate:
+      spec:
+        {{- if .Values.prometheus.pvc.storageClassName }}
+        storageClassName: {{ .Values.prometheus.pvc.storageClassName }}
+        {{- end }}
+        accessModes:
+          {{- toYaml .Values.prometheus.pvc.accessModes | nindent 10 }}
+        resources:
+          requests:
+            storage: {{ .Values.prometheus.pvc.storage }}
+  {{- end }}
   scrapeInterval: 10s
   scrapeTimeout: 5s
   evaluationInterval: 5s

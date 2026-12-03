@@ -84,7 +84,8 @@ scrapeConfigNamespaceSelector:
 
 The retention, scrape and evaluation intervals, and the VictoriaMetrics
 `remoteWrite` (when `victoriaMetrics.enabled` is enabled) are set on the same
-resource. The `chantico-prometheus` Service routes to the Prometheus pods
+resource. The timeseries database is stored on a claim created from `prometheus.pvc` (enabled by
+default), so it is kept across restarts. The `chantico-prometheus` Service routes to the Prometheus pods
 created by the operator.
 
 ## Grafana
