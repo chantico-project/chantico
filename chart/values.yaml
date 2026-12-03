@@ -140,7 +140,7 @@ gateway:
   annotations: {}
   # Gateway(s) to attach the routes to, e.g. [{name: my-gateway, namespace: gateway-system}]
   parentRefs: []
-  # Hostnames the routes match on, empty matches all hostnames
+  # Hostnames the routes match on, empty matches all hostnames. A route can override them with routes.<name>.hostnames
   hostnames: []
   routes:
     grafana:
@@ -152,3 +152,12 @@ gateway:
     visualisationWebapp:
       enabled: true
       path: /
+    # Prometheus and VictoriaMetrics do not work from a sub path. Also add appropriate security policy.
+    prometheus:
+      enabled: false
+      path: /
+      hostnames: [] # required when enabled.
+    victoriaMetrics:
+      enabled: false
+      path: /
+      hostnames: [] # required when enabled.

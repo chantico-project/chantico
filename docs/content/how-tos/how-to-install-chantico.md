@@ -102,6 +102,13 @@ helm upgrade --install chantico oci://ghcr.io/chantico-project/charts/chantico -
 
 Each service is routed on a path prefix configured in `gateway.routes.<name>.path` and can be switched off with `gateway.routes.<name>.enabled=false`. The filebrowser is started with a matching base URL. Grafana must be configured to serve from its sub path, for example with `kube-prometheus-stack.grafana.grafana.ini.server.root_url` and `kube-prometheus-stack.grafana.grafana.ini.server.serve_from_sub_path=true`.
 
+Prometheus and VictoriaMetrics can be routed as well (`gateway.routes.prometheus` and `gateway.routes.victoriaMetrics`, both disabled by default). They have no authentication and they do not work from a sub path, so they require a dedicated hostname:
+
+```bash
+  --set gateway.routes.prometheus.enabled=true \
+  --set gateway.routes.prometheus.hostnames[0]=prometheus.example.com
+```
+
 ## Watching resources in different namespaces
 
 By default, the Chantico controller manages resources in the namespace it is deployed in.

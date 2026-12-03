@@ -8,9 +8,17 @@
 {{- if (index .Values "visualisationWebapp").enabled }}
 {{- $_ := set $backends "visualisationWebapp" (dict "service" "chantico-visualisation-webapp" "port" 80) }}
 {{- end }}
+{{- $_ := set $backends "prometheus" (dict "service" "chantico-prometheus" "port" 9090 "hostRequired" true) }}
+{{- if .Values.victoriaMetrics.enabled }}
+{{- $_ := set $backends "victoriaMetrics" (dict "service" "chantico-victoriametrics" "port" 8428 "hostRequired" true) }}
+{{- end }}
 {{- range $name, $backend := $backends }}
 {{- $route := index $.Values.gateway.routes $name }}
 {{- if $route.enabled }}
+{{- $hostnames := $route.hostnames | default $.Values.gateway.hostnames }}
+{{- if and $backend.hostRequired (not $route.hostnames) }}
+{{- fail (printf "gateway.routes.%s.hostnames is required, it cannot be served from a sub path" $name) }}
+{{- end }}
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -26,7 +34,7 @@ spec:
   parentRefs:
     {{- toYaml . | nindent 4 }}
   {{- end }}
-  {{- with $.Values.gateway.hostnames }}
+  {{- with $hostnames }}
   hostnames:
     {{- toYaml . | nindent 4 }}
   {{- end }}
