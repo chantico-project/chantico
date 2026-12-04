@@ -1,26 +1,15 @@
-const REFRESH_INTERVAL_MS = 5000;
-
-const graphAPI = "/api/graph";
-
-let searchedNode = "";
-
-function graphURL(node) {
-  const params = new URLSearchParams({ namespace: Containers.namespaceSelect.value });
-  if (node !== "") {
-    params.set("node", node);
-  }
-  return `${graphAPI}?${params}`;
-}
-
-function setSearchStatus(message) {
-  Containers.searchStatus.textContent = message;
-  Containers.searchInput.setAttribute("aria-invalid", message === "" ? "false" : "true");
-}
-
-const cssValues = window.getComputedStyle(document.documentElement);
+// helper functions
 const cssToken = (name) => cssValues.getPropertyValue(name).trim();
 const cssNumber = (name) => parseFloat(cssToken(name));
 
+// constants
+const REFRESH_INTERVAL_MS = 5000;
+const API = {
+  graph: "/api/graph",
+  nodes: "/api/nodes",
+  newNode: "/api/nodes/new",
+};
+const cssValues = window.getComputedStyle(document.documentElement);
 const STYLE = {
   node: {
     color: cssToken("--graph-node-color"),
@@ -51,283 +40,378 @@ const INTERACTION = {
   maxPaneFraction: 0.9,
 };
 
+const GRAPH_STYLE = [
+  {
+    selector: "node",
+    style: {
+      "label": "",
+      "background-color": STYLE.node.color,
+      "color": STYLE.node.labelColor,
+      "text-valign": "bottom",
+      "text-margin-y": STYLE.node.labelMargin,
+      "width": STYLE.node.size,
+      "height": STYLE.node.size,
+    },
+  },
+  {
+    selector: "node[type = 'pdu']",
+    style: { "shape": "rectangle" },
+  },
+  {
+    selector: "node[type = 'baremetal']",
+    style: { "shape": "star" },
+  },
+  {
+    selector: "node[type = 'vm']",
+    style: { "shape": "hexagon" },
+  },
+  {
+    selector: "node[type = 'kubernetes']",
+    style: { "shape": "diamond" },
+  },
+  {
+    selector: "node[type = 'heat']",
+    style: { "shape": "triangle" },
+  },
+  {
+    selector: "node[status = 'ok']",
+    style: { "background-color": STYLE.ok.color },
+  },
+  {
+    selector: "node[status = 'faulty']",
+    style: { "background-color": STYLE.faulty.color },
+  },
+  {
+    selector: "node[status = 'pending']",
+    style: { "background-color": STYLE.pending.color },
+  },
+  {
+    selector: "node.hovered",
+    style: {
+      "label": "data(label)",
+      "background-color": STYLE.hovered.color,
+    },
+  },
+  {
+    selector: "node.selected",
+    style: {
+      "label": "data(label)",
+      "background-color": STYLE.selected.color,
+    },
+  },
+  {
+    selector: "edge",
+    style: {
+      "width": STYLE.edge.width,
+      "line-color": STYLE.edge.color,
+      "target-arrow-color": STYLE.edge.color,
+      "target-arrow-shape": "triangle",
+      "curve-style": "bezier",
+    },
+  },
+];
 
-const Containers = {
-  namespaceSelect: document.getElementById("namespace"),
-  searchForm: document.getElementById("node-search"),
-  searchInput: document.getElementById("node-search-input"),
-  searchClear: document.getElementById("node-search-clear"),
-  searchStatus: document.getElementById("node-search-status"),
-  suggestionList: document.getElementById("node-suggestions"),
-  newResourceDetails: document.getElementById("new-resource-details"),
-  newResourceContent: document.getElementById("new-resource-content"),
-  divider: document.getElementById("divider"),
-  graphPane: document.getElementById("graph"),
-  layout: document.querySelector(".layout"),
+// Object definitions
+class NodeSearch {
+  constructor({ form, input, clearButton, status, suggestions }) {
+    this.form = form;
+    this.input = input;
+    this.clearButton = clearButton;
+    this.status = status;
+    this.suggestions = suggestions;
+    this.node = "";
+  }
+
+  setStatus(message) {
+    this.status.textContent = message;
+    this.input.setAttribute("aria-invalid", message === "" ? "false" : "true");
+  }
+
+  clearSuggestions() {
+    this.suggestions.replaceChildren();
+  }
+
+  reset() {
+    this.node = "";
+    this.input.value = "";
+    this.setStatus("");
+    this.clearSuggestions();
+  }
+
+  init({ onSubmit, onClear }) {
+    this.form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      onSubmit(this.input.value.trim());
+    });
+    this.clearButton.addEventListener("click", () => {
+      this.input.value = "";
+      this.clearSuggestions();
+      onClear();
+    });
+  }
 }
 
-
-
-const cy = window.cytoscape({
-  container: Containers.graphPane,
-  style: [
-    {
-      selector: "node",
-      style: {
-        "label": "",
-        "background-color": STYLE.node.color,
-        "color": STYLE.node.labelColor,
-        "text-valign": "bottom",
-        "text-margin-y": STYLE.node.labelMargin,
-        "width": STYLE.node.size,
-        "height": STYLE.node.size,
-      },
-    },
-    {
-      selector: "node[type = 'pdu']",
-      style: { "shape": "rectangle" },
-    },
-    {
-      selector: "node[type = 'baremetal']",
-      style: { "shape": "star" },
-    },
-    {
-      selector: "node[type = 'vm']",
-      style: { "shape": "hexagon" },
-    },
-    {
-      selector: "node[type = 'kubernetes']",
-      style: { "shape": "diamond" },
-    },
-    {
-      selector: "node[type = 'heat']",
-      style: { "shape": "triangle" },
-    },
-    {
-      selector: "node[status = 'ok']",
-      style: { "background-color": STYLE.ok.color },
-    },
-    {
-      selector: "node[status = 'faulty']",
-      style: { "background-color": STYLE.faulty.color },
-    },
-    {
-      selector: "node[status = 'pending']",
-      style: { "background-color": STYLE.pending.color },
-    },
-    {
-      selector: "node.hovered",
-      style: {
-        "label": "data(label)",
-        "background-color": STYLE.hovered.color,
-      },
-    },
-    {
-      selector: "node.selected",
-      style: {
-        "label": "data(label)",
-        "background-color": STYLE.selected.color,
-      },
-    },
-    {
-      selector: "edge",
-      style: {
-        "width": STYLE.edge.width,
-        "line-color": STYLE.edge.color,
-        "target-arrow-color": STYLE.edge.color,
-        "target-arrow-shape": "triangle",
-        "curve-style": "bezier",
-      },
-    },
-  ],
-  layout: LAYOUT.initial,
-  wheelSensitivity: INTERACTION.wheelSensitivity,
-});
-
-// Node interaction logic
-cy.on("mouseover", "node", (event) => event.target.addClass("hovered"));
-cy.on("mouseout", "node", (event) => event.target.removeClass("hovered"));
-cy.on("tap", "node", (event) => selectNode(event.target));
-cy.on("dblclick", "node", (event) => {
-  Containers.searchInput.value = event.target.data("label");
-  runSearch(event.target.data("label"));
-});
-cy.on("dblclick", (event) => {
-  if (event.target === cy) {
-    Containers.searchInput.value = "";
-    runSearch("");
+class NewResourcePanel {
+  constructor({ details, content, namespaceSelect }) {
+    this.details = details;
+    this.content = content;
+    this.namespaceSelect = namespaceSelect;
   }
-});
-cy.on("zoom", updateLabelSize);
 
-function selectNode(node) {
-  cy.nodes(".selected").removeClass("selected");
-  node.addClass("selected");
-  document.body.dispatchEvent(
-    new window.CustomEvent("node-selected", { bubbles: true, detail: { id: node.id() } }),
-  );
-}
-
-function updateLabelSize() {
-  cy.nodes().style("font-size", STYLE.node.labelFontSize / cy.zoom());
-}
-
-// Resizing logic
-Containers.divider.addEventListener("pointerdown", (event) => {
-  Containers.divider.setPointerCapture(event.pointerId);
-  Containers.divider.addEventListener("pointermove", resizePanes);
-});
-Containers.divider.addEventListener("pointerup", (event) => {
-  Containers.divider.releasePointerCapture(event.pointerId);
-  Containers.divider.removeEventListener("pointermove", resizePanes);
-  cy.resize();
-});
-
-function resizePanes(event) {
-  const rect = Containers.layout.getBoundingClientRect();
-  const fraction = (event.clientX - rect.left) / rect.width;
-  const clamped = Math.min(INTERACTION.maxPaneFraction, Math.max(INTERACTION.minPaneFraction, fraction));
-  Containers.graphPane.style.flexBasis = `${clamped * 100}%`;
-}
-
-// Graph update logic
-async function refreshGraph(node = searchedNode, isSearch = false) {
-  const response = await window.fetch(graphURL(node));
-  if (response.status === 404 && node !== "") {
-    if (isSearch) {
-      setSearchStatus(`No node named "${node}" in ${Containers.namespaceSelect.value}`);
-    } else if (node === searchedNode) {
-      setSearchStatus(`Node "${node}" no longer exists in ${Containers.namespaceSelect.value}`);
-      searchedNode = "";
-      Containers.searchInput.value = "";
-    }
-    return false;
-  }
-  if (!response.ok) {
-    return false;
-  }
-  if (isSearch) {
-    searchedNode = node;
-  }
-  setSearchStatus("");
-  const { nodes = [], edges = [] } = await response.json();
-
-  const incomingIds = new Set([
-    ...nodes.map((element) => element.data.id),
-    ...edges.map((element) => element.data.id),
-  ]);
-
-  let changed = false;
-
-  cy.elements().forEach((element) => {
-    if (!incomingIds.has(element.id())) {
-      element.remove();
-      changed = true;
-    }
-  });
-
-  nodes.forEach((element) => {
-    const existing = cy.getElementById(element.data.id);
-    if (existing.empty()) {
-      cy.add({ group: "nodes", data: element.data });
-      changed = true;
+  load() {
+    if (this.namespaceSelect.value === "") {
+      this.content.innerHTML = "<p>Select a namespace first.</p>";
       return;
     }
-    for (const [key, value] of Object.entries(element.data)) {
-      if (existing.data(key) !== value) {
-        existing.data(key, value);
+    htmx.ajax("GET", API.newNode, {
+      target: this.content,
+      swap: "innerHTML",
+      values: { namespace: this.namespaceSelect.value },
+    });
+  }
+
+  close() {
+    this.details.open = false;
+  }
+
+  init() {
+    this.details.addEventListener("toggle", () => {
+      if (this.details.open) {
+        this.load();
       }
+    });
+    document.body.addEventListener("node-selected", () => this.close());
+  }
+}
+
+class PaneDivider {
+  constructor({ divider, layout, graphPane, onResized }) {
+    this.divider = divider;
+    this.layout = layout;
+    this.graphPane = graphPane;
+    this.onResized = onResized;
+    this.resize = this.resize.bind(this);
+  }
+
+  resize(event) {
+    const rect = this.layout.getBoundingClientRect();
+    const fraction = (event.clientX - rect.left) / rect.width;
+    const clamped = Math.min(INTERACTION.maxPaneFraction, Math.max(INTERACTION.minPaneFraction, fraction));
+    this.graphPane.style.flexBasis = `${clamped * 100}%`;
+  }
+
+  init() {
+    this.divider.addEventListener("pointerdown", (event) => {
+      this.divider.setPointerCapture(event.pointerId);
+      this.divider.addEventListener("pointermove", this.resize);
+    });
+    this.divider.addEventListener("pointerup", (event) => {
+      this.divider.releasePointerCapture(event.pointerId);
+      this.divider.removeEventListener("pointermove", this.resize);
+      this.onResized();
+    });
+  }
+}
+
+class GraphView {
+  constructor({ container, namespaceSelect, nodeSearch }) {
+    this.namespaceSelect = namespaceSelect;
+    this.nodeSearch = nodeSearch;
+    this.cy = window.cytoscape({
+      container,
+      style: GRAPH_STYLE,
+      layout: LAYOUT.initial,
+      wheelSensitivity: INTERACTION.wheelSensitivity,
+    });
+  }
+
+  graphURL(node) {
+    const params = new URLSearchParams({ namespace: this.namespaceSelect.value });
+    if (node !== "") {
+      params.set("node", node);
     }
-  });
+    return `${API.graph}?${params}`;
+  }
 
-  edges.forEach((element) => {
-    if (cy.getElementById(element.data.id).empty()) {
-      cy.add({ group: "edges", data: element.data });
-      changed = true;
+  selectNode(node) {
+    this.cy.nodes(".selected").removeClass("selected");
+    node.addClass("selected");
+    document.body.dispatchEvent(
+      new window.CustomEvent("node-selected", { bubbles: true, detail: { id: node.id() } }),
+    );
+  }
+
+  updateLabelSize() {
+    this.cy.nodes().style("font-size", STYLE.node.labelFontSize / this.cy.zoom());
+  }
+
+  async refresh(node = this.nodeSearch.node, isSearch = false) {
+    const namespace = this.namespaceSelect.value;
+    const response = await window.fetch(this.graphURL(node));
+    if (response.status === 404 && node !== "") {
+      if (isSearch) {
+        this.nodeSearch.setStatus(`No node named "${node}" in ${namespace}`);
+      } else if (node === this.nodeSearch.node) {
+        this.nodeSearch.setStatus(`Node "${node}" no longer exists in ${namespace}`);
+        this.nodeSearch.node = "";
+        this.nodeSearch.input.value = "";
+      }
+      return false;
     }
-  });
-
-  if (changed) {
-    cy.layout(LAYOUT.tree).run();
-    updateLabelSize();
-  }
-  return true;
-}
-
-async function runSearch(name) {
-  const ok = await refreshGraph(name, true);
-  if (ok) {
-    cy.fit(undefined, 20);
-  }
-}
-
-function loadNewResource() {
-  if (Containers.namespaceSelect.value === "") {
-    Containers.newResourceContent.innerHTML = "<p>Select a namespace first.</p>";
-    return;
-  }
-  htmx.ajax("GET", "/api/nodes/new", {
-    target: Containers.newResourceContent,
-    swap: "innerHTML",
-    values: { namespace: Containers.namespaceSelect.value },
-  });
-}
-
-function closeNewResource() {
-  Containers.newResourceDetails.open = false;
-}
-
-Containers.newResourceDetails.addEventListener("toggle", () => {
-  if (Containers.newResourceDetails.open) {
-    loadNewResource();
-  }
-});
-
-document.body.addEventListener("node-selected", () => {
-  closeNewResource();
-});
-
-document.body.addEventListener("htmx:beforeSwap", (event) => {
-  const xhr = event.detail.xhr;
-  if (xhr.status < 400 || event.detail.requestConfig.path !== "/api/nodes") {
-    return;
-  }
-  event.detail.shouldSwap = false;
-  const error = document.getElementById("new-node-error");
-  if (error) {
-    error.textContent = xhr.responseText.trim();
-  }
-});
-
-Containers.searchForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const label = Containers.searchInput.value.trim();
-  runSearch(label).then(() => {
-    const node = cy.nodes().filter((candidate) => candidate.data("label") === label);
-    if (node.nonempty()) {
-      selectNode(node.first());
+    if (!response.ok) {
+      return false;
     }
-  });
-});
+    if (isSearch) {
+      this.nodeSearch.node = node;
+    }
+    this.nodeSearch.setStatus("");
+    const { nodes = [], edges = [] } = await response.json();
 
-Containers.searchClear.addEventListener("click", () => {
-  Containers.searchInput.value = "";
-  clearSuggestions();
-  runSearch("");
-});
+    const incomingIds = new Set([
+      ...nodes.map((element) => element.data.id),
+      ...edges.map((element) => element.data.id),
+    ]);
 
-function clearSuggestions() {
-  Containers.suggestionList.replaceChildren();
+    let changed = false;
+
+    this.cy.elements().forEach((element) => {
+      if (!incomingIds.has(element.id())) {
+        element.remove();
+        changed = true;
+      }
+    });
+
+    nodes.forEach((element) => {
+      const existing = this.cy.getElementById(element.data.id);
+      if (existing.empty()) {
+        this.cy.add({ group: "nodes", data: element.data });
+        changed = true;
+        return;
+      }
+      for (const [key, value] of Object.entries(element.data)) {
+        if (existing.data(key) !== value) {
+          existing.data(key, value);
+        }
+      }
+    });
+
+    edges.forEach((element) => {
+      if (this.cy.getElementById(element.data.id).empty()) {
+        this.cy.add({ group: "edges", data: element.data });
+        changed = true;
+      }
+    });
+
+    if (changed) {
+      this.cy.layout(LAYOUT.tree).run();
+      this.updateLabelSize();
+    }
+    return true;
+  }
+
+  async runSearch(name) {
+    const ok = await this.refresh(name, true);
+    if (ok) {
+      this.cy.fit(undefined, 20);
+    }
+  }
+
+  submitSearch(label) {
+    this.runSearch(label).then(() => {
+      const node = this.cy.nodes().filter((candidate) => candidate.data("label") === label);
+      if (node.nonempty()) {
+        this.selectNode(node.first());
+      }
+    });
+  }
+
+  init() {
+    this.cy.on("mouseover", "node", (event) => event.target.addClass("hovered"));
+    this.cy.on("mouseout", "node", (event) => event.target.removeClass("hovered"));
+    this.cy.on("tap", "node", (event) => this.selectNode(event.target));
+    this.cy.on("dblclick", "node", (event) => {
+      this.nodeSearch.input.value = event.target.data("label");
+      this.runSearch(event.target.data("label"));
+    });
+    this.cy.on("dblclick", (event) => {
+      if (event.target === this.cy) {
+        this.nodeSearch.input.value = "";
+        this.runSearch("");
+      }
+    });
+    this.cy.on("zoom", () => this.updateLabelSize());
+    this.namespaceSelect.addEventListener("change", () => {
+      this.nodeSearch.reset();
+      this.refresh();
+    });
+  }
 }
 
-Containers.namespaceSelect.addEventListener("change", () => {
-  searchedNode = "";
-  Containers.searchInput.value = "";
-  setSearchStatus("");
-  clearSuggestions();
-  refreshGraph();
+class HtmxErrors {
+  constructor({ path, errorTarget }) {
+    this.path = path;
+    this.errorTarget = errorTarget;
+  }
+
+  init() {
+    document.body.addEventListener("htmx:beforeSwap", (event) => {
+      const xhr = event.detail.xhr;
+      if (xhr.status < 400 || event.detail.requestConfig.path !== this.path) {
+        return;
+      }
+      event.detail.shouldSwap = false;
+      const error = document.getElementById(this.errorTarget);
+      if (error) {
+        error.textContent = xhr.responseText.trim();
+      }
+    });
+  }
+}
+
+const nodeSearch = new NodeSearch({
+  form: document.getElementById("node-search"),
+  input: document.getElementById("node-search-input"),
+  clearButton: document.getElementById("node-search-clear"),
+  status: document.getElementById("node-search-status"),
+  suggestions: document.getElementById("node-suggestions"),
+});
+
+const namespaceSelect = document.getElementById("namespace");
+
+const newResourcePanel = new NewResourcePanel({
+  details: document.getElementById("new-resource-details"),
+  content: document.getElementById("new-resource-content"),
+  namespaceSelect,
+});
+
+const graph = new GraphView({
+  container: document.getElementById("graph"),
+  namespaceSelect,
+  nodeSearch,
+});
+
+const paneDivider = new PaneDivider({
+  divider: document.getElementById("divider"),
+  layout: document.querySelector(".layout"),
+  graphPane: document.getElementById("graph"),
+  onResized: () => graph.cy.resize(),
+});
+
+const htmxErrors = new HtmxErrors({
+  path: API.nodes,
+  errorTarget: "new-node-error",
 });
 
 // main
-refreshGraph();
-window.setInterval(() => refreshGraph(), REFRESH_INTERVAL_MS);
+graph.init();
+newResourcePanel.init();
+paneDivider.init();
+htmxErrors.init();
+
+nodeSearch.init({
+  onSubmit: (label) => graph.submitSearch(label),
+  onClear: () => graph.runSearch(""),
+});
+
+graph.refresh();
+window.setInterval(() => graph.refresh(), REFRESH_INTERVAL_MS);
