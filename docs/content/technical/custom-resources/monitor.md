@@ -78,8 +78,9 @@ Events:
 ```
 
 While an alert fires, Alertmanager repeats it every 5 minutes, which counts up 
-the same event. Kubernetes deletes events after a while (one hour by 
-default), so the events only show recent changes.
+the same event as long as the message stays the same. Kubernetes deletes 
+events after a while (one hour by default), so the events only show recent 
+changes.
 
 The conditions themselves are the lasting state. They are in the YAML of the 
 resource (cropped here):

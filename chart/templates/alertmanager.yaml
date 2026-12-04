@@ -72,10 +72,9 @@ spec:
       - chantico_name
       - namespace
       - chantico_condition
-    groupWait: 10s
-    groupInterval: 30s
-    # Below the 6 minute window in which the controller extends the same Event as a series
-    repeatInterval: 5m
+    groupWait: {{ .Values.alertmanager.route.groupWait }}
+    groupInterval: {{ .Values.alertmanager.route.groupInterval }}
+    repeatInterval: {{ .Values.alertmanager.route.repeatInterval }}
   receivers:
     - name: chantico-controller
       webhookConfigs:
