@@ -61,7 +61,9 @@ spec:
     - protocol: TCP
       port: 9116
       {{- if eq .Values.snmp.service.type "NodePort" }}
-      nodePort: 30002
+      {{- with .Values.snmp.service.nodePort }}
+      nodePort: {{ . }}
+      {{- end }}
       {{- else }}
       targetPort: 9116    
       {{- end }}

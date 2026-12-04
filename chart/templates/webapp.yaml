@@ -1,4 +1,4 @@
-{{- if (index .Values "visualisationWebapp").include }}
+{{- if (index .Values "visualisationWebapp").enabled }}
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -82,7 +82,9 @@ spec:
     - protocol: TCP
       port: 80
       {{- if eq .Values.visualisationWebapp.service.type "NodePort" }}
-      nodePort: 30005
+      {{- with .Values.visualisationWebapp.service.nodePort }}
+      nodePort: {{ . }}
+      {{- end }}
       {{- else }}
       targetPort: 80
       {{- end }}

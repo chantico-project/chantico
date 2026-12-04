@@ -1,0 +1,51 @@
+{{- if and .Values.gateway.enabled (.Capabilities.APIVersions.Has "gateway.networking.k8s.io/v1/HTTPRoute") }}
+{{- $grafana := index .Values "kube-prometheus-stack" "grafana" }}
+{{- $backends := dict }}
+{{- if and .Values.prometheus.useOperator $grafana.enabled }}
+{{- $_ := set $backends "grafana" (dict "service" "chantico-grafana" "port" 3000) }}
+{{- end }}
+{{- $_ := set $backends "filebrowser" (dict "service" "chantico-filebrowser" "port" 80) }}
+{{- if (index .Values "visualisationWebapp").enabled }}
+{{- $_ := set $backends "visualisationWebapp" (dict "service" "chantico-visualisation-webapp" "port" 80) }}
+{{- end }}
+{{- $_ := set $backends "prometheus" (dict "service" "chantico-prometheus" "port" 9090 "hostRequired" true) }}
+{{- if .Values.victoriaMetrics.enabled }}
+{{- $_ := set $backends "victoriaMetrics" (dict "service" "chantico-victoriametrics" "port" 8428 "hostRequired" true) }}
+{{- end }}
+{{- range $name, $backend := $backends }}
+{{- $route := index $.Values.gateway.routes $name }}
+{{- if $route.enabled }}
+{{- $hostnames := $route.hostnames | default $.Values.gateway.hostnames }}
+{{- if and $backend.hostRequired (not $route.hostnames) }}
+{{- fail (printf "gateway.routes.%s.hostnames is required, it cannot be served from a sub path" $name) }}
+{{- end }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: chantico-{{ $name | kebabcase }}
+  namespace: {{ $.Release.Namespace }}
+  {{- with $.Values.gateway.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- with $.Values.gateway.parentRefs }}
+  parentRefs:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- with $hostnames }}
+  hostnames:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: {{ $route.path | quote }}
+      backendRefs:
+        - name: {{ $backend.service }}
+          port: {{ $backend.port }}
+{{- end }}
+{{- end }}
+{{- end }}

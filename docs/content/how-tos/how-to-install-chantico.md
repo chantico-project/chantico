@@ -16,7 +16,7 @@ helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico
 
 - The command above installs the latest version of Chantico. See available [chart versions](https://github.com/chantico-project/chantico/pkgs/container/charts%2Fchantico). Also check out the [releases](https://github.com/chantico-project/chantico/releases) or the [changelog](/technical/changelog.md) on the documentation website for the list of changes throughout the version history.
 
-- Inspect the [values.yaml](https://github.com/chantico-project/chantico/blob/main/chart/values.yaml) file to see what parameters can be provided. For example, excluding the Chantico controller from the installation can be done with `--set controller.include=false`.
+- Inspect the [values.yaml](https://github.com/chantico-project/chantico/blob/main/chart/values.yaml) file to see what parameters can be provided. For example, excluding the Chantico controller from the installation can be done with `--set controller.enabled=false`.
 
 ## Upgrading using OCI Registry
 
@@ -52,7 +52,7 @@ helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico
   --set pvc.storageClassName="STORAGE_CLASS_NAME"
 ```
 
-The shared claim name is configured with `persistentVolumeClaimName`. To use an existing claim, set its name and disable creation with `pvc.include=false`. Disabling creation does not disable the volume mount.
+The shared claim name is configured with `persistentVolumeClaimName`. To use an existing claim, set its name and disable creation with `pvc.enabled=false`. Disabling creation does not disable the volume mount.
 
 ### VictoriaMetrics storage
 
@@ -72,13 +72,42 @@ You can list the storage classes available on your cluster with kubectl.
 kubectl get storageclass
 ```
 
+### Prometheus storage
+
+Prometheus stores its timeseries database on a claim created by the Prometheus Operator from `prometheus.pvc`, so the data survives pod restarts. 
+
+Set a different storage class or size with `prometheus.pvc.storageClassName` and `prometheus.pvc.storage`.
+
+Using Prometheus without an attached `pvc` is also possible, by using `prometheus.pvc.enabled=false`, which then falls back to an `emptyDir` that is cleared on restart.
+
 ### Multi-node clusters
 
 With the default `ReadWriteOnce` access mode, the shared volume can only be attached to one node. The chart and the controller therefore schedule all pods that use it, including SNMP generator jobs and Prometheus, on the same node. Required pod affinity selects pods using the same claim in the same namespace and uses `kubernetes.io/hostname` as the topology key.
 
 VictoriaMetrics has its own claim and no affinity to the shared volume, so it can run on a different node.
 
-Use a CSI storage class for multi-node deployments. The chart's optional `hostPath` PV remains intended for single-node development.
+Use a CSI storage class for multi-node deployments. The `hostPath` PV is not part of the chart; it only exists in the local development environment (`dev/k8s/pv.yaml`).
+
+## Exposing services with the Gateway API
+
+The chart can expose Grafana, the filebrowser and the visualisation webapp through [Gateway API](https://gateway-api.sigs.k8s.io/) `HTTPRoute` resources. This requires a cluster with the Gateway API CRDs and a `Gateway`. Routes are only rendered when `gateway.enabled=true` and the `gateway.networking.k8s.io/v1` API is available.
+
+```bash
+helm upgrade --install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico \
+  --set gateway.enabled=true \
+  --set gateway.parentRefs[0].name=my-gateway \
+  --set gateway.parentRefs[0].namespace=gateway-system \
+  --set gateway.hostnames[0]=chantico.example.com
+```
+
+Each service is routed on a path prefix configured in `gateway.routes.<name>.path` and can be switched off with `gateway.routes.<name>.enabled=false`. The filebrowser is started with a matching base URL. Grafana must be configured to serve from its sub path, for example with `kube-prometheus-stack.grafana.grafana.ini.server.root_url` and `kube-prometheus-stack.grafana.grafana.ini.server.serve_from_sub_path=true`.
+
+Prometheus and VictoriaMetrics can be routed as well (`gateway.routes.prometheus` and `gateway.routes.victoriaMetrics`, both disabled by default). They have no authentication and they do not work from a sub path, so they require a dedicated hostname:
+
+```bash
+  --set gateway.routes.prometheus.enabled=true \
+  --set gateway.routes.prometheus.hostnames[0]=prometheus.example.com
+```
 
 ## Watching resources in different namespaces
 

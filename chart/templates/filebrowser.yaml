@@ -67,7 +67,7 @@ spec:
         - |
           /filebrowser config init --database /srv/.filebrowser.db;
           /filebrowser users add admin admin --database /srv/.filebrowser.db;
-          /filebrowser --database /srv/.filebrowser.db
+          /filebrowser --database /srv/.filebrowser.db{{ with .Values.gateway.routes.filebrowser.path }}{{ if and $.Values.gateway.enabled $.Values.gateway.routes.filebrowser.enabled (ne . "/") }} --baseurl {{ . | quote }}{{ end }}{{ end }}
       volumes:
       - name: chantico-volume-mount
         persistentVolumeClaim:
@@ -86,7 +86,9 @@ spec:
     - protocol: TCP
       port: 80
       {{- if eq .Values.filebrowser.service.type "NodePort" }}
-      nodePort: 30000
+      {{- with .Values.filebrowser.service.nodePort }}
+      nodePort: {{ . }}
+      {{- end }}
       {{- else }}
       targetPort: 80    
       {{- end }}
