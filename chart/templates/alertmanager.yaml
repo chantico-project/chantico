@@ -74,7 +74,8 @@ spec:
       - chantico_condition
     groupWait: 10s
     groupInterval: 30s
-    repeatInterval: 1h
+    # Below the 6 minute window in which the controller extends the same Event as a series
+    repeatInterval: 5m
   receivers:
     - name: chantico-controller
       webhookConfigs:

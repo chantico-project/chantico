@@ -250,8 +250,9 @@ func setupControllers(ctx context.Context, mgr ctrl.Manager) {
 	// +kubebuilder:scaffold:builder
 
 	mgr.GetWebhookServer().Register(alerts.WebhookPath, &alerts.Handler{
-		Client: mgr.GetClient(),
-		Log:    ctrl.Log.WithName("AlertWebhook"),
+		Client:   mgr.GetClient(),
+		Log:      ctrl.Log.WithName("AlertWebhook"),
+		Recorder: mgr.GetEventRecorder("chantico-alert-webhook"),
 	})
 }
 

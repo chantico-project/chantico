@@ -140,7 +140,10 @@ The alerts carry the labels `chantico_kind`, `chantico_name`, `namespace` and
 deploys an `Alertmanager` resource and an `AlertmanagerConfig` named 
 `chantico-health`, which groups alerts by these labels and sends them, including 
 resolved alerts, to the webhook `/alertmanager/health` of the controller through 
-the `chantico-controller-webhook` Service.
+the `chantico-controller-webhook` Service. Alertmanager repeats a firing alert 
+every 5 minutes. For every notification, the controller patches the condition 
+and records a Kubernetes event on the resource; repeats within 6 minutes count 
+up the same event.
 
 The controller serves this webhook on the controller-runtime webhook server 
 (port 9443). When it cannot start, for example because its certificates are 

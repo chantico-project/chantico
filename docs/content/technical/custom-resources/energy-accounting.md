@@ -194,6 +194,98 @@ spec:
 See [Prometheus Operator integration](../prometheus-operator.md) for the
 overall design.
 
+### Checking the health
+
+`kubectl get` shows the `RecordingRuleHealthy` condition as a column:
+
+```bash
+kubectl -n chantico get datacenterresources
+```
+
+```text
+NAME                             READY   REASON       RECORDINGRULEHEALTHY   AGE
+datacenterresource-misd-gbm-01   True    Reconciled   False                  2d
+datacenterresource-pdu1          True    Reconciled   True                   2d
+datacenterresource-pdu2          True    Reconciled   True                   2d
+```
+
+`True` means that Prometheus reports no problem with the recording rules of 
+the resource. `Ready` only covers the work of the controller itself, so a 
+resource can be `Ready` while its recording rules produce no data.
+
+To see what changed recently, describe the resource. Every alert notification 
+adds an event at the end of the output (cropped here):
+
+```bash
+kubectl -n chantico describe datacenterresource datacenterresource-misd-gbm-01
+```
+
+```text
+Events:
+  Type     Reason       Age               From                    Message
+  ----     ------       ----              ----                    -------
+  Warning  AlertFiring  1m (x4 over 16m)  chantico-alert-webhook  RecordingRuleHealthy: Recording rules produce no chantico_power_watts data
+```
+
+While an alert fires, Alertmanager repeats it every 5 minutes, which counts up 
+the same event. Kubernetes deletes events after a while (one hour by 
+default), so the events only show recent changes.
+
+The conditions themselves are the lasting state. They are in the YAML of the 
+resource (cropped here):
+
+```bash
+kubectl -n chantico get datacenterresource datacenterresource-misd-gbm-01 -o yaml
+```
+
+```yaml
+status:
+  conditions:
+  - lastTransitionTime: "2026-11-27T14:14:20Z"
+    message: Fully reconciled and ready
+    observedGeneration: 1
+    reason: Reconciled
+    status: "True"
+    type: Ready
+  - lastTransitionTime: "2026-11-27T14:14:20Z"
+    message: Recording rule applied successfully
+    observedGeneration: 1
+    reason: Reconciled
+    status: "True"
+    type: Applied
+  - lastTransitionTime: "2026-11-27T14:15:00Z"
+    message: Recording rules produce no chantico_power_watts data
+    observedGeneration: 1
+    reason: AlertFiring
+    status: "False"
+    type: RecordingRuleHealthy
+  - lastTransitionTime: "2026-11-27T14:14:20Z"
+    message: Validation successful
+    observedGeneration: 1
+    reason: Reconciled
+    status: "True"
+    type: Validated
+```
+
+The conditions are sorted by type, with `Ready` first and the others 
+alphabetically, so the last condition in the list is not the most recent one. 
+Find a condition by its `type`; `lastTransitionTime` is when its status last 
+changed. The reason of the `RecordingRuleHealthy` condition tells where its 
+state comes from:
+
+- `Reconciled`: no alert has fired since the controller set the condition.
+- `AlertFiring`: the condition is `False`; the message lists the summaries of 
+  the firing alerts.
+- `AlertResolved`: the alerts fired before and are resolved now.
+
+A script can check the condition without waiting; the command fails when the 
+condition is not `True`:
+
+```bash
+kubectl -n chantico wait datacenterresource/datacenterresource-misd-gbm-01 \
+  --for=condition=RecordingRuleHealthy=True --timeout=0
+```
+
 ### Generated rule example
 
 For the bare metal `datacenterresource-misd-gbm-01` with two PDU parents, the

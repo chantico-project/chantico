@@ -28,6 +28,7 @@ import (
 	"github.com/go-logr/logr"
 	"k8s.io/apimachinery/pkg/api/meta"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/client-go/tools/events"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
 
@@ -40,7 +41,19 @@ func setupWebhookTest(t *testing.T) (*Handler, *chantico.DataCenterResource) {
 		WithStatusSubresource(&chantico.DataCenterResource{}).
 		WithObjects(resource).
 		Build()
-	return &Handler{Client: kubeClient, Log: logr.Discard()}, resource
+	return &Handler{Client: kubeClient, Log: logr.Discard(), Recorder: events.NewFakeRecorder(10)}, resource
+}
+
+func expectEvent(t *testing.T, handler *Handler, want string) {
+	t.Helper()
+	select {
+	case got := <-handler.Recorder.(*events.FakeRecorder).Events:
+		if got != want {
+			t.Errorf("event = %q, want %q", got, want)
+		}
+	default:
+		t.Errorf("no event, want %q", want)
+	}
 }
 
 func alertJSON(status, condition, summary string) string {
@@ -80,6 +93,7 @@ func TestWebhook_FiringAndResolved(t *testing.T) {
 	if got.Status != metav1.ConditionFalse || got.Reason != string(chantico.ReasonAlertFiring) || got.Message != "no data" {
 		t.Fatalf("unexpected condition after firing alert: %+v", got)
 	}
+	expectEvent(t, handler, "Warning AlertFiring RecordingRuleHealthy: no data")
 
 	if code := postAlerts(t, handler, alertJSON("resolved", condition, "no data")); code != http.StatusOK {
 		t.Fatalf("status code = %d", code)
@@ -88,6 +102,7 @@ func TestWebhook_FiringAndResolved(t *testing.T) {
 	if got.Status != metav1.ConditionTrue || got.Reason != string(chantico.ReasonAlertResolved) {
 		t.Fatalf("unexpected condition after resolved alert: %+v", got)
 	}
+	expectEvent(t, handler, "Normal AlertResolved RecordingRuleHealthy: Health alert resolved")
 }
 
 func TestWebhook_IgnoresUnknownTargets(t *testing.T) {

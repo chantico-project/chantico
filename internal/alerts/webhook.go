@@ -28,9 +28,11 @@ import (
 	chantico "chantico/api/v1alpha1"
 
 	"github.com/go-logr/logr"
+	corev1 "k8s.io/api/core/v1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
+	"k8s.io/client-go/tools/events"
 	"sigs.k8s.io/cluster-api/util/patch"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 )
@@ -74,11 +76,15 @@ type conditionUpdate struct {
 	summaries []string
 }
 
+// +kubebuilder:rbac:groups=events.k8s.io,resources=events,verbs=create;patch
+
 // Handler updates the health conditions of Chantico resources from Alertmanager notifications.
 // It never triggers retries of reconciliation; it only patches the conditions.
 type Handler struct {
 	Client client.Client
 	Log    logr.Logger
+	// Recorder emits an event on the resource for every notification; the broadcaster combines repeats into a series.
+	Recorder events.EventRecorder
 }
 
 func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -197,15 +203,16 @@ func (h *Handler) apply(ctx context.Context, target conditionTarget, update *con
 	if err != nil {
 		return err
 	}
+	status, reason, message, eventType := metav1.ConditionTrue, chantico.ReasonAlertResolved, "Health alert resolved", corev1.EventTypeNormal
 	if update.firing {
 		slices.Sort(update.summaries)
-		resource.UpdateStatusCondition(target.condition, metav1.ConditionFalse, chantico.ReasonAlertFiring, strings.Join(update.summaries, "; "))
-	} else {
-		resource.UpdateStatusCondition(target.condition, metav1.ConditionTrue, chantico.ReasonAlertResolved, "Health alert resolved")
+		status, reason, message, eventType = metav1.ConditionFalse, chantico.ReasonAlertFiring, strings.Join(update.summaries, "; "), corev1.EventTypeWarning
 	}
+	resource.UpdateStatusCondition(target.condition, status, reason, message)
 	log.Info("Updating health condition", "firing", update.firing)
 	if err := patcher.Patch(ctx, resource, patch.WithOwnedConditions{Conditions: []string{string(target.condition)}}); err != nil {
 		return fmt.Errorf("patch %s %s: %w", target.kind, target.key, err)
 	}
+	h.Recorder.Eventf(resource, nil, eventType, string(reason), "UpdateHealthCondition", "%s: %s", target.condition, message)
 	return nil
 }
