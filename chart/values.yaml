@@ -85,6 +85,9 @@ controller:
     pullPolicy: IfNotPresent
     pullSecrets: []
   watchNamespace: "" # defaults to the namespace of the release, "*" to watch resources in all namespaces
+  # IP address of a controller outside the cluster (e.g. on the development machine) that receives health
+  # alerts on port 9443. When empty, alerts are sent to the included controller, if any.
+  hostAddress: ""
 # Settings of the chantico-grafana Service, its type is set by kube-prometheus-stack.grafana.service.type
 grafana:
   service:
@@ -92,10 +95,6 @@ grafana:
       http: 3000
     nodePorts:
       http: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
-alertWebhook:
-  # IP address of a controller outside the cluster (e.g. on the development machine) that receives health
-  # alerts on port 9443. When empty, alerts are sent to the included controller, if any.
-  hostAddress: ""
 snmp:
   image:
     registry: docker.io

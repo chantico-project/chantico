@@ -203,10 +203,12 @@ kubectl -n chantico get datacenterresources
 ```
 
 ```text
-NAME                             READY   REASON       RECORDINGRULEHEALTHY   AGE
-datacenterresource-misd-gbm-01   True    Reconciled   False                  2d
-datacenterresource-pdu1          True    Reconciled   True                   2d
-datacenterresource-pdu2          True    Reconciled   True                   2d
+NAME                                     READY   REASON       RECORDINGRULEHEALTHY   AGE
+datacenterresource-misd-gbm-01           True    Reconciled   True                   3m17s
+datacenterresource-misd-gbm-01-vm-120    True    Reconciled   True                   3m17s
+datacenterresource-misd-gbm-01-vm-121    True    Reconciled   True                   3m17s
+datacenterresource-pdu1                  True    Reconciled   False                  3m17s
+datacenterresource-pdu2                  True    Reconciled   True                   3m17s
 ```
 
 `True` means that Prometheus reports no problem with the recording rules of 
@@ -217,14 +219,14 @@ To see what changed recently, describe the resource. Every alert notification
 adds an event at the end of the output (cropped here):
 
 ```bash
-kubectl -n chantico describe datacenterresource datacenterresource-misd-gbm-01
+kubectl -n chantico describe datacenterresource datacenterresource-pdu1
 ```
 
 ```text
 Events:
-  Type     Reason       Age               From                    Message
-  ----     ------       ----              ----                    -------
-  Warning  AlertFiring  1m (x4 over 16m)  chantico-alert-webhook  RecordingRuleHealthy: Recording rules produce no chantico_power_watts data
+  Type     Reason       Age   From                    Message
+  ----     ------       ----  ----                    -------
+  Warning  AlertFiring  101s  chantico-alert-webhook  RecordingRuleHealthy: Recording rules produce no chantico_power_watts data
 ```
 
 While an alert fires, Alertmanager repeats it every 5 minutes, which counts up 
@@ -235,31 +237,31 @@ The conditions themselves are the lasting state. They are in the YAML of the
 resource (cropped here):
 
 ```bash
-kubectl -n chantico get datacenterresource datacenterresource-misd-gbm-01 -o yaml
+kubectl -n chantico get datacenterresource datacenterresource-pdu1 -o yaml
 ```
 
 ```yaml
 status:
   conditions:
-  - lastTransitionTime: "2026-11-27T14:14:20Z"
+  - lastTransitionTime: "2026-12-04T12:47:13Z"
     message: Fully reconciled and ready
     observedGeneration: 1
     reason: Reconciled
     status: "True"
     type: Ready
-  - lastTransitionTime: "2026-11-27T14:14:20Z"
+  - lastTransitionTime: "2026-12-04T12:47:13Z"
     message: Recording rule applied successfully
     observedGeneration: 1
     reason: Reconciled
     status: "True"
     type: Applied
-  - lastTransitionTime: "2026-11-27T14:15:00Z"
+  - lastTransitionTime: "2026-12-04T12:50:04Z"
     message: Recording rules produce no chantico_power_watts data
     observedGeneration: 1
     reason: AlertFiring
     status: "False"
     type: RecordingRuleHealthy
-  - lastTransitionTime: "2026-11-27T14:14:20Z"
+  - lastTransitionTime: "2026-12-04T12:47:13Z"
     message: Validation successful
     observedGeneration: 1
     reason: Reconciled
@@ -282,7 +284,7 @@ A script can check the condition without waiting; the command fails when the
 condition is not `True`:
 
 ```bash
-kubectl -n chantico wait datacenterresource/datacenterresource-misd-gbm-01 \
+kubectl -n chantico wait datacenterresource/datacenterresource-pdu1 \
   --for=condition=RecordingRuleHealthy=True --timeout=0
 ```
 

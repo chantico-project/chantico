@@ -213,6 +213,9 @@ func (h *Handler) apply(ctx context.Context, target conditionTarget, update *con
 	if err := patcher.Patch(ctx, resource, patch.WithOwnedConditions{Conditions: []string{string(target.condition)}}); err != nil {
 		return fmt.Errorf("patch %s %s: %w", target.kind, target.key, err)
 	}
+	// The broadcaster combines repeated events into a series only if their references, including the
+	// resourceVersion, are equal; the patch helper does not update it on resource.
+	resource.SetResourceVersion("")
 	h.Recorder.Eventf(resource, nil, eventType, string(reason), "UpdateHealthCondition", "%s: %s", target.condition, message)
 	return nil
 }
