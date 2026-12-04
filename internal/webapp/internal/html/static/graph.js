@@ -1,44 +1,21 @@
 const REFRESH_INTERVAL_MS = 5000;
 
-const API = {
-  graph: "/api/graph",
-  namespaces: "/api/namespaces",
-};
-
-const namespaceSelect = document.getElementById("namespace");
-const searchForm = document.getElementById("node-search");
-const searchInput = document.getElementById("node-search-input");
-const searchClear = document.getElementById("node-search-clear");
-const searchStatus = document.getElementById("node-search-status");
-const suggestionList = document.getElementById("node-suggestions");
+const graphAPI = "/api/graph";
 
 let searchedNode = "";
 
 function graphURL(node) {
-  const params = new URLSearchParams({ namespace: namespaceSelect.value });
+  const params = new URLSearchParams({ namespace: Containers.namespaceSelect.value });
   if (node !== "") {
     params.set("node", node);
   }
-  return `${API.graph}?${params}`;
+  return `${graphAPI}?${params}`;
 }
 
 function setSearchStatus(message) {
-  searchStatus.textContent = message;
-  searchInput.setAttribute("aria-invalid", message === "" ? "false" : "true");
+  Containers.searchStatus.textContent = message;
+  Containers.searchInput.setAttribute("aria-invalid", message === "" ? "false" : "true");
 }
-
-async function refreshNamespaces() {
-  const response = await window.fetch(API.namespaces);
-  if (!response.ok) {
-    return;
-  }
-  const namespaces = await response.json();
-  const previous = namespaceSelect.value;
-
-  namespaceSelect.replaceChildren(...namespaces.map((namespace) => new Option(namespace, namespace)));
-  namespaceSelect.value = namespaces.includes(previous) ? previous : namespaces[0] ?? "";
-}
-
 
 const cssValues = window.getComputedStyle(document.documentElement);
 const cssToken = (name) => cssValues.getPropertyValue(name).trim();
@@ -76,6 +53,14 @@ const INTERACTION = {
 
 
 const Containers = {
+  namespaceSelect: document.getElementById("namespace"),
+  searchForm: document.getElementById("node-search"),
+  searchInput: document.getElementById("node-search-input"),
+  searchClear: document.getElementById("node-search-clear"),
+  searchStatus: document.getElementById("node-search-status"),
+  suggestionList: document.getElementById("node-suggestions"),
+  newResourceDetails: document.getElementById("new-resource-details"),
+  newResourceContent: document.getElementById("new-resource-content"),
   divider: document.getElementById("divider"),
   graphPane: document.getElementById("graph"),
   layout: document.querySelector(".layout"),
@@ -162,6 +147,18 @@ const cy = window.cytoscape({
 // Node interaction logic
 cy.on("mouseover", "node", (event) => event.target.addClass("hovered"));
 cy.on("mouseout", "node", (event) => event.target.removeClass("hovered"));
+cy.on("tap", "node", (event) => selectNode(event.target));
+cy.on("dblclick", "node", (event) => {
+  Containers.searchInput.value = event.target.data("label");
+  runSearch(event.target.data("label"));
+});
+cy.on("dblclick", (event) => {
+  if (event.target === cy) {
+    Containers.searchInput.value = "";
+    runSearch("");
+  }
+});
+cy.on("zoom", updateLabelSize);
 
 function selectNode(node) {
   cy.nodes(".selected").removeClass("selected");
@@ -171,20 +168,21 @@ function selectNode(node) {
   );
 }
 
-cy.on("tap", "node", (event) => selectNode(event.target));
-cy.on("dblclick", "node", (event) => {
-  searchInput.value = event.target.data("label");
-  runSearch(event.target.data("label"));
-});
-cy.on("dblclick", (event) => {
-  if (event.target === cy) {
-    searchInput.value = "";
-    runSearch("");
-  }
-});
-
+function updateLabelSize() {
+  cy.nodes().style("font-size", STYLE.node.labelFontSize / cy.zoom());
+}
 
 // Resizing logic
+Containers.divider.addEventListener("pointerdown", (event) => {
+  Containers.divider.setPointerCapture(event.pointerId);
+  Containers.divider.addEventListener("pointermove", resizePanes);
+});
+Containers.divider.addEventListener("pointerup", (event) => {
+  Containers.divider.releasePointerCapture(event.pointerId);
+  Containers.divider.removeEventListener("pointermove", resizePanes);
+  cy.resize();
+});
+
 function resizePanes(event) {
   const rect = Containers.layout.getBoundingClientRect();
   const fraction = (event.clientX - rect.left) / rect.width;
@@ -192,33 +190,16 @@ function resizePanes(event) {
   Containers.graphPane.style.flexBasis = `${clamped * 100}%`;
 }
 
-Containers.divider.addEventListener("pointerdown", (event) => {
-  Containers.divider.setPointerCapture(event.pointerId);
-  Containers.divider.addEventListener("pointermove", resizePanes);
-});
-
-Containers.divider.addEventListener("pointerup", (event) => {
-  Containers.divider.releasePointerCapture(event.pointerId);
-  Containers.divider.removeEventListener("pointermove", resizePanes);
-  cy.resize();
-});
-
-// Label size logic
-function updateLabelSize() {
-  cy.nodes().style("font-size", STYLE.node.labelFontSize / cy.zoom());
-}
-cy.on("zoom", updateLabelSize);
-
-// Graph logic
+// Graph update logic
 async function refreshGraph(node = searchedNode, isSearch = false) {
   const response = await window.fetch(graphURL(node));
   if (response.status === 404 && node !== "") {
     if (isSearch) {
-      setSearchStatus(`No node named "${node}" in ${namespaceSelect.value}`);
+      setSearchStatus(`No node named "${node}" in ${Containers.namespaceSelect.value}`);
     } else if (node === searchedNode) {
-      setSearchStatus(`Node "${node}" no longer exists in ${namespaceSelect.value}`);
+      setSearchStatus(`Node "${node}" no longer exists in ${Containers.namespaceSelect.value}`);
       searchedNode = "";
-      searchInput.value = "";
+      Containers.searchInput.value = "";
     }
     return false;
   }
@@ -280,85 +261,73 @@ async function runSearch(name) {
   }
 }
 
-searchForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  clearSuggestions();
-  runSearch(searchInput.value.trim());
+function loadNewResource() {
+  if (Containers.namespaceSelect.value === "") {
+    Containers.newResourceContent.innerHTML = "<p>Select a namespace first.</p>";
+    return;
+  }
+  htmx.ajax("GET", "/api/nodes/new", {
+    target: Containers.newResourceContent,
+    swap: "innerHTML",
+    values: { namespace: Containers.namespaceSelect.value },
+  });
+}
+
+function closeNewResource() {
+  Containers.newResourceDetails.open = false;
+}
+
+Containers.newResourceDetails.addEventListener("toggle", () => {
+  if (Containers.newResourceDetails.open) {
+    loadNewResource();
+  }
 });
 
-searchClear.addEventListener("click", () => {
-  searchInput.value = "";
+document.body.addEventListener("node-selected", () => {
+  closeNewResource();
+});
+
+document.body.addEventListener("htmx:beforeSwap", (event) => {
+  const xhr = event.detail.xhr;
+  if (xhr.status < 400 || event.detail.requestConfig.path !== "/api/nodes") {
+    return;
+  }
+  event.detail.shouldSwap = false;
+  const error = document.getElementById("new-node-error");
+  if (error) {
+    error.textContent = xhr.responseText.trim();
+  }
+});
+
+Containers.searchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const label = Containers.searchInput.value.trim();
+  runSearch(label).then(() => {
+    const node = cy.nodes().filter((candidate) => candidate.data("label") === label);
+    if (node.nonempty()) {
+      selectNode(node.first());
+    }
+  });
+});
+
+Containers.searchClear.addEventListener("click", () => {
+  Containers.searchInput.value = "";
   clearSuggestions();
   runSearch("");
 });
 
 function clearSuggestions() {
-  suggestionList.replaceChildren();
-  searchInput.setAttribute("aria-expanded", "false");
+  Containers.suggestionList.replaceChildren();
 }
 
-function activeSuggestion() {
-  return suggestionList.querySelector(".suggestion.active");
-}
-
-function setActiveSuggestion(item) {
-  activeSuggestion()?.classList.remove("active");
-  if (item) {
-    item.classList.add("active");
-    searchInput.setAttribute("aria-activedescendant", item.id);
-  } else {
-    searchInput.removeAttribute("aria-activedescendant");
-  }
-}
-
-function chooseSuggestion(item) {
-  searchInput.value = item.dataset.label;
-  clearSuggestions();
-  runSearch(item.dataset.label).then(() => {
-    const node = cy.getElementById(item.dataset.id);
-    if (node.nonempty()) {
-      selectNode(node);
-    }
-  });
-}
-
-suggestionList.addEventListener("click", (event) => {
-  const item = event.target.closest(".suggestion");
-  if (item) {
-    chooseSuggestion(item);
-  }
-});
-
-searchInput.addEventListener("keydown", (event) => {
-  const items = [...suggestionList.querySelectorAll(".suggestion")];
-  if (items.length === 0) {
-    return;
-  }
-  const index = items.indexOf(activeSuggestion());
-  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-    event.preventDefault();
-    const step = event.key === "ArrowDown" ? 1 : -1;
-    const next = (index + step + items.length) % items.length;
-    setActiveSuggestion(items[next]);
-  } else if (event.key === "Enter" && index !== -1) {
-    event.preventDefault();
-    chooseSuggestion(items[index]);
-  } else if (event.key === "Escape") {
-    clearSuggestions();
-  }
-});
-
-searchInput.addEventListener("htmx:afterSettle", () => {
-  searchInput.setAttribute("aria-expanded", suggestionList.children.length > 0 ? "true" : "false");
-});
-
-namespaceSelect.addEventListener("change", () => {
+Containers.namespaceSelect.addEventListener("change", () => {
   searchedNode = "";
-  searchInput.value = "";
+  Containers.searchInput.value = "";
   setSearchStatus("");
   clearSuggestions();
   refreshGraph();
 });
-refreshNamespaces().then(() => refreshGraph());
-window.setInterval(refreshNamespaces, REFRESH_INTERVAL_MS);
+
+// main
+refreshGraph();
 window.setInterval(() => refreshGraph(), REFRESH_INTERVAL_MS);

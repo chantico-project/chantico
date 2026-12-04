@@ -17,14 +17,6 @@ type Elements struct {
 	Edges []Element `json:"edges"`
 }
 
-// Neighbourhood returns the node named name together with its direct parents
-// and direct children, keeping the order of nodes. It returns nil when name is
-// not present in nodes.
-// Neighbourhood returns the node named name together with all of its ancestors
-// (parents, grandparents, ...) and all of its descendants (children, children
-// of children, ...), keeping the order of nodes. Parent references are limited
-// to the returned nodes so that no edge points outside the result. It returns
-// nil when name is not present in nodes.
 func Neighbourhood(nodes []*Node, name string) []*Node {
 	byName := make(map[string]*Node, len(nodes))
 	children := make(map[string][]string)
@@ -82,8 +74,6 @@ func Neighbourhood(nodes []*Node, name string) []*Node {
 	return result
 }
 
-// walk returns the set of names reachable from start by repeatedly applying
-// next, including start itself. The visited set makes cyclic references finite.
 func walk(start string, next func(string) []string) map[string]bool {
 	seen := map[string]bool{start: true}
 	queue := []string{start}

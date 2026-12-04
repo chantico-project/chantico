@@ -203,6 +203,60 @@ func TestUpdateDataCenterResource(t *testing.T) {
 	}
 }
 
+func TestCreateDataCenterResource(t *testing.T) {
+	tests := []struct {
+		name     string
+		manifest string
+		wantErr  error
+	}{
+		{
+			name:     "success",
+			manifest: "metadata:\n  name: pdu-new\n  namespace: ns1\nspec:\n  type: pdu\n  energyMetric: foo\n",
+		},
+		{
+			name:     "unknown namespace",
+			manifest: "metadata:\n  name: pdu-new\n  namespace: ns9\nspec:\n  type: pdu\n  energyMetric: foo\n",
+			wantErr:  ErrInvalidManifest,
+		},
+		{
+			name:     "invalid yaml",
+			manifest: "spec: [unclosed",
+			wantErr:  ErrInvalidManifest,
+		},
+		{
+			name:     "missing name",
+			manifest: "metadata:\n  namespace: ns1\nspec:\n  type: pdu\n  energyMetric: foo\n",
+			wantErr:  ErrInvalidManifest,
+		},
+		{
+			name:     "missing namespace",
+			manifest: "metadata:\n  name: pdu-new\nspec:\n  type: pdu\n  energyMetric: foo\n",
+			wantErr:  ErrInvalidManifest,
+		},
+		{
+			name:     "duplicate name",
+			manifest: "metadata:\n  name: pdu-a\n  namespace: ns1\nspec:\n  type: pdu\n  energyMetric: foo\n",
+			wantErr:  ErrAlreadyExists,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			k := newTestClient(t, newDCR("ns1", "pdu-a", nil))
+
+			created, err := k.CreateDataCenterResource([]byte(tt.manifest))
+			if !errors.Is(err, tt.wantErr) {
+				t.Fatalf("CreateDataCenterResource() error = %v, want %v", err, tt.wantErr)
+			}
+			if tt.wantErr != nil {
+				return
+			}
+			if _, err := k.GetDataCenterResource(created.GetNamespace() + "-" + created.GetName()); err != nil {
+				t.Fatalf("created resource not retrievable: %v", err)
+			}
+		})
+	}
+}
+
 func TestDeleteDataCenterResource(t *testing.T) {
 	k := newTestClient(t, newDCR("ns1", "pdu-a", nil))
 

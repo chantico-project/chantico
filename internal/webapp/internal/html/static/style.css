@@ -10,6 +10,7 @@
   --color-selected: #d4f5e4;
   --color-faulty: #e5484d;
   --color-pending: #f5c542;
+  --color-section-title: #ffffff;
 
   --font-family-base: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -210,20 +211,25 @@ main {
 
 #node-search {
   display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
+  align-items: stretch;
+  gap: var(--space-xs);
 }
 
-#node-search input {
+#node-search input,
+#node-search button {
   box-sizing: border-box;
   height: 2rem;
-  padding: var(--zero) var(--space-sm);
-  font-family: var(--font-family-mono);
+  margin: var(--zero);
   font-size: var(--font-size-badge);
   color: var(--color-foreground);
   background-color: var(--color-background);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-md);
+}
+
+#node-search input {
+  padding: var(--zero) var(--space-sm);
+  font-family: var(--font-family-mono);
 }
 
 #node-search input[aria-invalid="true"] {
@@ -231,19 +237,14 @@ main {
 }
 
 #node-search button {
-  box-sizing: border-box;
-  height: 2rem;
-  padding: var(--zero) var(--space-md);
+  padding: var(--zero) var(--space-sm);
   font-family: var(--font-family-base);
-  font-size: var(--font-size-badge);
-  color: var(--color-foreground);
-  background-color: var(--color-background);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-md);
   cursor: pointer;
+  white-space: nowrap;
 }
 
-#node-search button:hover {
+#node-search button:hover,
+#node-search button:focus-visible {
   border-color: var(--color-label);
 }
 
@@ -261,40 +262,6 @@ main {
 #node-search-wrapper {
   box-sizing: border-box;
   width: 12rem;
-}
-
-#node-suggestions {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  z-index: 2;
-  min-width: 100%;
-  max-height: 15rem;
-  overflow-y: auto;
-  margin: var(--space-xs) var(--zero) var(--zero);
-  padding: var(--zero);
-  list-style: none;
-  font-size: var(--font-size-badge);
-  background-color: var(--color-background);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-md);
-}
-
-#node-suggestions:empty {
-  display: none;
-}
-
-#node-suggestions .suggestion {
-  padding: var(--space-xs) var(--space-sm);
-  font-family: var(--font-family-mono);
-  white-space: nowrap;
-  color: var(--color-foreground);
-  cursor: pointer;
-}
-
-#node-suggestions .suggestion.active,
-#node-suggestions .suggestion:hover {
-  background-color: var(--color-border);
 }
 
 #node-search-status {
@@ -319,9 +286,33 @@ main {
 }
 
 .panel h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
   margin: var(--zero) var(--zero) var(--space-sm);
   color: var(--color-heading);
   font-size: var(--font-size-heading);
+}
+
+.status-dot {
+  flex: 0 0 auto;
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: var(--graph-node-color);
+}
+
+.status-ok {
+  background-color: var(--graph-node-ok-color);
+}
+
+.status-pending {
+  background-color: var(--graph-node-pending-color);
+}
+
+.status-faulty {
+  background-color: var(--graph-node-faulty-color);
 }
 
 .panel p {
@@ -347,12 +338,6 @@ main {
 .panel-form span {
   color: var(--color-label);
   font-weight: var(--font-weight-bold);
-}
-
-.manifest-header {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
 }
 
 .edit-toggle {
@@ -395,6 +380,7 @@ main {
 .panel-actions {
   display: flex;
   gap: var(--space-sm);
+  margin-bottom: var(--space-md);
 }
 
 .panel-actions button {
@@ -421,6 +407,20 @@ main {
 .panel-actions button.danger:hover {
   color: var(--color-background);
   background-color: var(--color-accent);
+}
+
+.panel-section > summary {
+  color: var(--color-section-title);
+}
+
+.panel-error {
+  margin: var(--zero);
+  font-size: var(--font-size-badge);
+  color: var(--color-faulty);
+}
+
+.panel-error:empty {
+  display: none;
 }
 
 .panel-form input,

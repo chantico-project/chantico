@@ -41,14 +41,14 @@ func TestRenderHomePage(t *testing.T) {
 	r.RenderHomePage(&buf, HomePageData{
 		Host:           "https://cluster.example",
 		CurrentContext: "kind-chantico",
-		Namespaces:     []string{"alpha", "beta"},
+		Namespaces:     NewNamespaceOptions([]string{"alpha", "beta"}, ""),
 	})
 	out := buf.String()
 
 	for _, want := range []string{
 		"https://cluster.example",
 		"kind-chantico",
-		`<option value="alpha">alpha</option>`,
+		`<option value="alpha" selected>alpha</option>`,
 		`<option value="beta">beta</option>`,
 	} {
 		if !strings.Contains(out, want) {
@@ -80,6 +80,7 @@ func TestRenderNodePartial(t *testing.T) {
 		Status:       "ok",
 		EnergyMetric: "metric",
 		Manifest:     "kind: DataCenterResource",
+		Editing:      true,
 	})
 	if err != nil {
 		t.Fatalf("RenderNodePartial() unexpected error: %v", err)
@@ -87,8 +88,8 @@ func TestRenderNodePartial(t *testing.T) {
 	out := buf.String()
 
 	for _, want := range []string{
-		"<h2>pdu-a</h2>",
-		"<strong>ok</strong>",
+		"pdu-a<button",
+		`class="status-dot status-ok"`,
 		`hx-put="/api/nodes/ns1-pdu-a"`,
 		`hx-delete="/api/nodes/ns1-pdu-a"`,
 		"kind: DataCenterResource",

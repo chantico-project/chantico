@@ -159,7 +159,7 @@ func TestSuggestAPI(t *testing.T) {
 		t.Fatalf("status = %d, want 200", rec.Code)
 	}
 	body := rec.Body.String()
-	for _, want := range []string{`data-label="pdu-a"`, `data-label="pdu-b"`} {
+	for _, want := range []string{`<option value="pdu-a">`, `<option value="pdu-b">`} {
 		if !strings.Contains(body, want) {
 			t.Errorf("body missing %s: %s", want, body)
 		}
@@ -184,12 +184,14 @@ func TestNamespacesAPI(t *testing.T) {
 	if rec.Code != http.StatusOK {
 		t.Fatalf("status = %d, want 200", rec.Code)
 	}
-	var namespaces []string
-	if err := json.Unmarshal(rec.Body.Bytes(), &namespaces); err != nil {
-		t.Fatalf("decode response: %v", err)
+	body := rec.Body.String()
+	if !strings.Contains(body, `<option value="alpha" selected>alpha</option>`) || !strings.Contains(body, `<option value="beta">beta</option>`) {
+		t.Errorf("namespaces body = %q, want alpha selected and beta option", body)
 	}
-	if len(namespaces) != 2 || namespaces[0] != "alpha" || namespaces[1] != "beta" {
-		t.Errorf("namespaces = %v, want [alpha beta]", namespaces)
+
+	rec = serve(t, h, http.MethodGet, "/api/namespaces?namespace=beta", nil)
+	if !strings.Contains(rec.Body.String(), `<option value="beta" selected>beta</option>`) {
+		t.Errorf("current namespace not kept selected: %q", rec.Body.String())
 	}
 }
 
@@ -202,10 +204,33 @@ func TestNodeAPI(t *testing.T) {
 			t.Fatalf("status = %d, want 200", rec.Code)
 		}
 		body := rec.Body.String()
-		for _, want := range []string{"<h2>pdu-a</h2>", `hx-put="/api/nodes/ns1-pdu-a"`, "energyMetric: metric"} {
+		for _, want := range []string{"pdu-a<button", `class="status-dot status-pending"`, `hx-get="/api/nodes/ns1-pdu-a/edit"`, "energyMetric: metric"} {
 			if !strings.Contains(body, want) {
 				t.Errorf("body missing %q", want)
 			}
+		}
+		if strings.Contains(body, `hx-put=`) {
+			t.Errorf("view mode must not expose update controls")
+		}
+	})
+
+	t.Run("edit", func(t *testing.T) {
+		rec := serve(t, h, http.MethodGet, "/api/nodes/ns1-pdu-a/edit", nil)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("status = %d, want 200", rec.Code)
+		}
+		body := rec.Body.String()
+		for _, want := range []string{`hx-get="/api/nodes/ns1-pdu-a"`, `hx-put="/api/nodes/ns1-pdu-a"`, `hx-delete="/api/nodes/ns1-pdu-a"`} {
+			if !strings.Contains(body, want) {
+				t.Errorf("edit body missing %q", want)
+			}
+		}
+	})
+
+	t.Run("edit not found", func(t *testing.T) {
+		rec := serve(t, h, http.MethodGet, "/api/nodes/ns9-missing/edit", nil)
+		if rec.Code != http.StatusNotFound {
+			t.Errorf("status = %d, want 404", rec.Code)
 		}
 	})
 
@@ -215,6 +240,44 @@ func TestNodeAPI(t *testing.T) {
 			t.Errorf("status = %d, want 404", rec.Code)
 		}
 	})
+}
+
+func TestNewNodeAPI(t *testing.T) {
+	h := newTestServer(t, newDCR("ns1", "pdu-a"))
+
+	rec := serve(t, h, http.MethodGet, "/api/nodes/new?namespace=ns1", nil)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want 200", rec.Code)
+	}
+	body := rec.Body.String()
+	for _, want := range []string{"namespace: ns1", "type: pdu", "energyMetric: foo", `hx-post="/api/nodes"`} {
+		if !strings.Contains(body, want) {
+			t.Errorf("body missing %q", want)
+		}
+	}
+}
+
+func TestCreateNodeAPI(t *testing.T) {
+	tests := []struct {
+		name       string
+		namespace  string
+		manifest   string
+		wantStatus int
+	}{
+		{"success", "ns1", "metadata:\n  name: pdu-new\n  namespace: ns1\nspec:\n  type: pdu\n  energyMetric: foo\n", http.StatusOK},
+		{"invalid manifest", "ns1", "spec: [unclosed", http.StatusBadRequest},
+		{"duplicate", "ns1", "metadata:\n  name: pdu-a\n  namespace: ns1\nspec:\n  type: pdu\n  energyMetric: foo\n", http.StatusConflict},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			h := newTestServer(t, newDCR("ns1", "pdu-a"))
+
+			rec := serve(t, h, http.MethodPost, "/api/nodes", url.Values{"manifest": {tt.manifest}, "namespace": {tt.namespace}})
+			if rec.Code != tt.wantStatus {
+				t.Fatalf("status = %d, want %d; body: %s", rec.Code, tt.wantStatus, rec.Body.String())
+			}
+		})
+	}
 }
 
 func TestUpdateNodeAPI(t *testing.T) {
@@ -270,7 +333,7 @@ func TestHomePage(t *testing.T) {
 		t.Fatalf("status = %d, want 200", rec.Code)
 	}
 	body := rec.Body.String()
-	for _, want := range []string{"https://cluster.example", "kind-test", `<option value="ns1">ns1</option>`} {
+	for _, want := range []string{"https://cluster.example", "kind-test", `<option value="ns1" selected>ns1</option>`} {
 		if !strings.Contains(body, want) {
 			t.Errorf("home page missing %q", want)
 		}

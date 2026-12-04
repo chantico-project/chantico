@@ -38,7 +38,34 @@ func New() (*TemplateRenderer, error) {
 type HomePageData struct {
 	Host           string
 	CurrentContext string
-	Namespaces     []string
+	Namespaces     []NamespaceOption
+}
+
+type NamespaceOption struct {
+	Name     string
+	Selected bool
+}
+
+func NewNamespaceOptions(names []string, selected string) []NamespaceOption {
+	options := make([]NamespaceOption, 0, len(names))
+	found := false
+	for _, name := range names {
+		isSelected := name == selected
+		found = found || isSelected
+		options = append(options, NamespaceOption{Name: name, Selected: isSelected})
+	}
+	if !found && len(options) > 0 {
+		options[0].Selected = true
+	}
+	return options
+}
+
+type NamespacesPartialData struct {
+	Namespaces []NamespaceOption
+}
+
+func (r *TemplateRenderer) RenderNamespacesPartial(w io.Writer, d NamespacesPartialData) error {
+	return r.tmpl.ExecuteTemplate(w, "namespace-options.html", d)
 }
 
 func (r *TemplateRenderer) RenderHomePage(w io.Writer, d HomePageData) {
@@ -54,14 +81,22 @@ type NodePartialData struct {
 	EnergyMetric string
 	Status       string
 	Manifest     string
+	Editing      bool
 }
 
 func (r *TemplateRenderer) RenderNodePartial(w io.Writer, d NodePartialData) error {
 	return r.tmpl.ExecuteTemplate(w, "node.html", d)
 }
 
+type NewNodePartialData struct {
+	Namespace string
+}
+
+func (r *TemplateRenderer) RenderNewNodePartial(w io.Writer, d NewNodePartialData) error {
+	return r.tmpl.ExecuteTemplate(w, "new-node.html", d)
+}
+
 type SuggestionItem struct {
-	ID    string
 	Label string
 }
 

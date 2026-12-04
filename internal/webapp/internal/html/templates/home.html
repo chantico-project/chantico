@@ -19,8 +19,12 @@
         <dd>{{ .CurrentContext }}</dd>
         <dt><label for="namespace">Namespace</label></dt>
         <dd>
-          <select id="namespace">
-            {{ range .Namespaces }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+          <select id="namespace" name="namespace"
+                  hx-get="/api/namespaces"
+                  hx-trigger="every 5s"
+                  hx-include="this"
+                  hx-swap="innerHTML">
+            {{ template "namespace-options.html" . }}
           </select>
         </dd>
         <dt><label for="node-search-input">Search</label></dt>
@@ -28,13 +32,14 @@
           <form id="node-search" role="search">
             <div id="node-search-wrapper">
               <input id="node-search-input" name="q" type="search" placeholder="Node name" autocomplete="off"
+                     list="node-suggestions"
                      hx-get="/api/nodes/suggest"
                      hx-trigger="input changed delay:200ms, search"
                      hx-vals="js:{namespace: document.getElementById('namespace').value}"
                      hx-target="#node-suggestions"
                      hx-swap="innerHTML"
                      hx-sync="this:replace">
-              <ul id="node-suggestions" role="listbox" aria-label="Node suggestions"></ul>
+              <datalist id="node-suggestions"></datalist>
             </div>
             <button type="submit">Show neighbours</button>
             <button type="button" id="node-search-clear">Clear</button>
@@ -62,16 +67,22 @@
         </div>
         <div id="divider" class="divider" role="separator" aria-orientation="vertical"></div>
         <aside class="panel">
-          <div id="panel-content"
-               hx-ext="path-params"
-               hx-get="/api/nodes/{id}"
-               hx-trigger="node-selected from:body"
-               hx-vals="js:{id: event.detail.id}"
-               hx-target="this"
-               hx-swap="innerHTML">
-            <h2>Selected node</h2>
-            <p>None</p>
-          </div>
+          <details id="new-resource-details" class="panel-section">
+            <summary>Add data center resource</summary>
+            <div id="new-resource-content"></div>
+          </details>
+          <details id="node-details" class="panel-section" open>
+            <summary>Selected node</summary>
+            <div id="panel-content"
+                 hx-ext="path-params"
+                 hx-get="/api/nodes/{id}"
+                 hx-trigger="node-selected from:body"
+                 hx-vals="js:{id: event.detail.id}"
+                 hx-target="this"
+                 hx-swap="innerHTML">
+              <p>None</p>
+            </div>
+          </details>
         </aside>
       </div>
     </main>
