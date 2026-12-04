@@ -129,9 +129,10 @@ deploys an `Alertmanager` resource and an `AlertmanagerConfig` named
 `chantico-health`, which groups alerts by these labels and sends them, including 
 resolved alerts, to the webhook `/alertmanager/health` of the controller through 
 the `chantico-controller-webhook` Service. Alertmanager repeats a firing alert 
-every 5 minutes. For every notification, the controller patches the condition 
-and records a Kubernetes event on the resource; repeats within 6 minutes count 
-up the same event.
+every 5 minutes (chart value `alertmanager.route.repeatInterval`). For every 
+notification, the controller patches the condition 
+and records a Kubernetes event on the resource; repeats with the same message 
+within 6 minutes count up the same event.
 
 The controller serves this webhook on the controller-runtime webhook server 
 (port 9443). When it cannot start, for example because its certificates are 
@@ -158,6 +159,28 @@ The condition lifecycle is:
 Health conditions are informational: they don't affect the `Ready` condition 
 and don't trigger reconciliation retries. Unknown or deleted resources in 
 alerts are ignored.
+
+To list the health events of all Chantico resources in a namespace, filter on 
+the controller that reports them. Add `reason=AlertFiring` to the field 
+selector to only show firing alerts, or replace `-n chantico` with `-A` to 
+search all namespaces:
+
+```bash
+kubectl -n chantico get events.events.k8s.io --sort-by=.eventTime \
+  --field-selector reportingController=chantico-alert-webhook,reason=AlertFiring \
+  -o custom-columns=FIRST:.eventTime,LAST:.series.lastObservedTime,KIND:.regarding.kind,NAME:.regarding.name,NOTE:.note
+```
+
+```text
+FIRST                         LAST                          KIND                  NAME                           NOTE
+2026-12-04T12:50:04.904914Z   2026-12-04T13:01:04.970152Z   DataCenterResource    datacenterresource-pdu1        RecordingRuleHealthy: Recording rules produce no chantico_power_watts data
+2026-12-04T12:50:25.915831Z   2026-12-04T13:01:55.968396Z   PhysicalMeasurement   physicalmeasurement-pdu1-out   EndpointReachable: Scraping endpoint unreachable:1161 fails
+```
+
+`FIRST` is when the event was recorded, and `LAST` when a repeat of it last 
+arrived, or `<none>` when it has not repeated. `LAST` and the repeat count 
+might lag behind while an alert keeps firing. See the custom resource pages 
+for how to check the health of a single resource.
 
 ## Grafana
 

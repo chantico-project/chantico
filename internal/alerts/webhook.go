@@ -18,6 +18,7 @@ package alerts
 
 import (
 	"context"
+	"crypto/sha256"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -214,8 +215,9 @@ func (h *Handler) apply(ctx context.Context, target conditionTarget, update *con
 		return fmt.Errorf("patch %s %s: %w", target.kind, target.key, err)
 	}
 	// The broadcaster combines repeated events into a series only if their references, including the
-	// resourceVersion, are equal; the patch helper does not update it on resource.
-	resource.SetResourceVersion("")
-	h.Recorder.Eventf(resource, nil, eventType, string(reason), "UpdateHealthCondition", "%s: %s", target.condition, message)
+	// resourceVersion, are equal. A hash of the note there starts a new event when the message changes.
+	note := fmt.Sprintf("%s: %s", target.condition, message)
+	resource.SetResourceVersion(fmt.Sprintf("%x", sha256.Sum256([]byte(note))))
+	h.Recorder.Eventf(resource, nil, eventType, string(reason), "UpdateHealthCondition", "%s", note)
 	return nil
 }
