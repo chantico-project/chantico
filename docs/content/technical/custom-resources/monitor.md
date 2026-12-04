@@ -53,8 +53,9 @@ kubectl -n chantico get physicalmeasurements
 
 ```text
 NAME                           READY   REASON       SCRAPECONFIGLOADED   ENDPOINTREACHABLE   AGE
-physicalmeasurement-bm1        True    Reconciled   True                 True                2d
-physicalmeasurement-pdu1-out   True    Reconciled   True                 False               2d
+physicalmeasurement-bm1        True    Reconciled   True                 True                3m17s
+physicalmeasurement-pdu1-out   True    Reconciled   True                 False               3m17s
+physicalmeasurement-pdu2-out   True    Reconciled   True                 True                3m17s
 ```
 
 `True` means that Prometheus reports no problem for that condition. `Ready` 
@@ -70,10 +71,9 @@ kubectl -n chantico describe physicalmeasurement physicalmeasurement-pdu1-out
 
 ```text
 Events:
-  Type     Reason         Age                From                    Message
-  ----     ------         ----               ----                    -------
-  Normal   AlertResolved  32m                chantico-alert-webhook  ScrapeConfigLoaded: Health alert resolved
-  Warning  AlertFiring    2m (x6 over 27m)   chantico-alert-webhook  EndpointReachable: Scraping endpoint pdu1 fails
+  Type     Reason       Age                From                    Message
+  ----     ------       ----               ----                    -------
+  Warning  AlertFiring  4s (x2 over 5m4s)  chantico-alert-webhook  EndpointReachable: Scraping endpoint unreachable:1161 fails
 ```
 
 While an alert fires, Alertmanager repeats it every 5 minutes, which counts up 
@@ -90,33 +90,33 @@ kubectl -n chantico get physicalmeasurement physicalmeasurement-pdu1-out -o yaml
 ```yaml
 status:
   conditions:
-  - lastTransitionTime: "2026-11-27T14:14:20Z"
+  - lastTransitionTime: "2026-12-04T12:47:13Z"
     message: Reconciliation completed successfully
-    observedGeneration: 1
+    observedGeneration: 2
     reason: Reconciled
     status: "True"
     type: Ready
-  - lastTransitionTime: "2026-11-27T14:14:20Z"
+  - lastTransitionTime: "2026-12-04T12:47:13Z"
     message: Target configuration is up to date
-    observedGeneration: 1
+    observedGeneration: 2
     reason: Reconciled
     status: "True"
     type: Applied
-  - lastTransitionTime: "2026-11-27T14:40:05Z"
-    message: Scraping endpoint pdu1 fails
-    observedGeneration: 1
+  - lastTransitionTime: "2026-12-04T12:50:25Z"
+    message: Scraping endpoint unreachable:1161 fails
+    observedGeneration: 2
     reason: AlertFiring
     status: "False"
     type: EndpointReachable
-  - lastTransitionTime: "2026-11-27T14:45:10Z"
-    message: Health alert resolved
+  - lastTransitionTime: "2026-12-04T12:47:13Z"
+    message: No health alert has fired
     observedGeneration: 1
-    reason: AlertResolved
+    reason: Reconciled
     status: "True"
     type: ScrapeConfigLoaded
-  - lastTransitionTime: "2026-11-27T14:14:20Z"
+  - lastTransitionTime: "2026-12-04T12:47:13Z"
     message: Validation successful
-    observedGeneration: 1
+    observedGeneration: 2
     reason: Reconciled
     status: "True"
     type: Validated

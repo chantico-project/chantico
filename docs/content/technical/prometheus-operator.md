@@ -136,7 +136,7 @@ up the same event.
 The controller serves this webhook on the controller-runtime webhook server 
 (port 9443). When it cannot start, for example because its certificates are 
 missing, the controller logs this and keeps running without it. When the chart 
-value `alertWebhook.hostAddress` is set, the Service has no selector and an 
+value `controller.hostAddress` is set, the Service has no selector and an 
 `EndpointSlice` routes it to that address instead, for a controller that runs 
 outside the cluster. The chart generates a self-signed CA with a server and a 
 client certificate in the Secrets `chantico-webhook-server-cert` and 

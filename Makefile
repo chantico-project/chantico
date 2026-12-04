@@ -178,7 +178,7 @@ cluster-configure: sync-deployment-crds ## Configure cluster with namespace and 
 		--set visualisationWebapp.image.repository="$(VISUALISATION_WEBAPP_REPOSITORY)" \
 		--set visualisationWebapp.image.tag="$(VISUALISATION_WEBAPP_TAG)" \
 		--set visualisationWebapp.service.type="NodePort" \
-		--set alertWebhook.hostAddress="$(KIND_HOST_ADDRESS)"
+		--set controller.hostAddress="$(KIND_HOST_ADDRESS)"
 
 CHANTICO_WEBHOOK_CERT_FILES = $(addprefix $(CHANTICO_WEBHOOK_CERT_DIR)/,tls.crt tls.key ca.crt)
 
