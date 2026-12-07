@@ -6,7 +6,7 @@
             hx-swap="innerHTML">View</button>{{ else }}<button type="button"
             class="edit-toggle"
             aria-pressed="false"
-            hx-get="/api/nodes/{{ .ID }}/edit"
+            hx-get="/api/nodes/{{ .ID }}?edit=true"
             hx-target="#panel-content"
             hx-swap="innerHTML">Edit</button>{{ end }}</h2>
 <form class="panel-form">

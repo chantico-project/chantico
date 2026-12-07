@@ -18,41 +18,58 @@ type Elements struct {
 }
 
 func Neighbourhood(nodes []*Node, name string) []*Node {
-	byName := make(map[string]*Node, len(nodes))
-	children := make(map[string][]string)
-	for _, node := range nodes {
-		if _, exists := byName[node.Name]; !exists {
-			byName[node.Name] = node
-		}
-		for _, parent := range node.Parents {
-			children[parent.Name] = append(children[parent.Name], node.Name)
-		}
-	}
-	if _, ok := byName[name]; !ok {
+	idx := newIndex(nodes)
+	if _, ok := idx.byName[name]; !ok {
 		return nil
 	}
 
-	parentsOf := func(current string) []string {
-		var names []string
-		if node, ok := byName[current]; ok {
-			for _, parent := range node.Parents {
-				names = append(names, parent.Name)
-			}
-		}
-		return names
-	}
-	childrenOf := func(current string) []string {
-		return children[current]
-	}
-
 	included := map[string]bool{}
-	for member := range walk(name, parentsOf) {
+	for member := range walk(name, idx.parentsOf) {
 		included[member] = true
 	}
-	for member := range walk(name, childrenOf) {
+	for member := range walk(name, idx.childrenOf) {
 		included[member] = true
 	}
 
+	return subgraph(nodes, included)
+}
+
+type index struct {
+	byName   map[string]*Node
+	children map[string][]string
+}
+
+func newIndex(nodes []*Node) index {
+	idx := index{
+		byName:   make(map[string]*Node, len(nodes)),
+		children: make(map[string][]string),
+	}
+	for _, node := range nodes {
+		if _, exists := idx.byName[node.Name]; !exists {
+			idx.byName[node.Name] = node
+		}
+		for _, parent := range node.Parents {
+			idx.children[parent.Name] = append(idx.children[parent.Name], node.Name)
+		}
+	}
+	return idx
+}
+
+func (idx index) parentsOf(current string) []string {
+	var names []string
+	if node, ok := idx.byName[current]; ok {
+		for _, parent := range node.Parents {
+			names = append(names, parent.Name)
+		}
+	}
+	return names
+}
+
+func (idx index) childrenOf(current string) []string {
+	return idx.children[current]
+}
+
+func subgraph(nodes []*Node, included map[string]bool) []*Node {
 	result := []*Node{}
 	for _, node := range nodes {
 		if !included[node.Name] {

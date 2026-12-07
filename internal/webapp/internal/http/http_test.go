@@ -204,7 +204,7 @@ func TestNodeAPI(t *testing.T) {
 			t.Fatalf("status = %d, want 200", rec.Code)
 		}
 		body := rec.Body.String()
-		for _, want := range []string{"pdu-a<button", `class="status-dot status-pending"`, `hx-get="/api/nodes/ns1-pdu-a/edit"`, "energyMetric: metric"} {
+		for _, want := range []string{"pdu-a<button", `class="status-dot status-pending"`, `hx-get="/api/nodes/ns1-pdu-a?edit=true"`, "energyMetric: metric"} {
 			if !strings.Contains(body, want) {
 				t.Errorf("body missing %q", want)
 			}
@@ -215,7 +215,7 @@ func TestNodeAPI(t *testing.T) {
 	})
 
 	t.Run("edit", func(t *testing.T) {
-		rec := serve(t, h, http.MethodGet, "/api/nodes/ns1-pdu-a/edit", nil)
+		rec := serve(t, h, http.MethodGet, "/api/nodes/ns1-pdu-a?edit=true", nil)
 		if rec.Code != http.StatusOK {
 			t.Fatalf("status = %d, want 200", rec.Code)
 		}
@@ -228,7 +228,7 @@ func TestNodeAPI(t *testing.T) {
 	})
 
 	t.Run("edit not found", func(t *testing.T) {
-		rec := serve(t, h, http.MethodGet, "/api/nodes/ns9-missing/edit", nil)
+		rec := serve(t, h, http.MethodGet, "/api/nodes/ns9-missing?edit=true", nil)
 		if rec.Code != http.StatusNotFound {
 			t.Errorf("status = %d, want 404", rec.Code)
 		}

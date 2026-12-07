@@ -50,7 +50,6 @@ func New(h *HTTPServerHandler, config *HTTPServerConfig) *HTTPServer {
 	mux.HandleFunc("POST /api/nodes", h.CreateNodeAPI)
 
 	mux.HandleFunc("GET /api/nodes/{id}", h.NodeAPI)
-	mux.HandleFunc("GET /api/nodes/{id}/edit", h.NodeEditAPI)
 	mux.HandleFunc("PUT /api/nodes/{id}", h.UpdateNodeAPI)
 	mux.HandleFunc("DELETE /api/nodes/{id}", h.DeleteNodeAPI)
 
@@ -146,11 +145,8 @@ func (h *HTTPServerHandler) CreateNodeAPI(w http.ResponseWriter, r *http.Request
 }
 
 func (h *HTTPServerHandler) NodeAPI(w http.ResponseWriter, r *http.Request) {
-	h.writeNode(w, r.PathValue("id"), false)
-}
-
-func (h *HTTPServerHandler) NodeEditAPI(w http.ResponseWriter, r *http.Request) {
-	h.writeNode(w, r.PathValue("id"), true)
+	editing := r.URL.Query().Get("edit") == "true"
+	h.writeNode(w, r.PathValue("id"), editing)
 }
 
 func (h *HTTPServerHandler) writeNode(w http.ResponseWriter, id string, editing bool) {
