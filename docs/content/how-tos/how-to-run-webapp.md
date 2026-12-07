@@ -18,6 +18,12 @@ The Helm chart does not deploy the webapp by default. Enable it when installing 
 helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico --create-namespace --set visualisationWebapp.include=true
 ```
 
+To run the webapp in read-only mode, where nodes can be viewed but not created, edited, or deleted, also set `visualisationWebapp.readOnly=true`:
+
+```sh
+helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico --create-namespace --set visualisationWebapp.include=true --set visualisationWebapp.readOnly=true
+```
+
 The webapp Service is internal to the cluster by default. Forward it to your machine and open [http://localhost:8080](http://localhost:8080):
 
 ```sh
@@ -52,6 +58,9 @@ kubectl rollout restart -n chantico deployment/chantico-visualisation-webapp
 ```sh
 # Run webapp
 go run cmd/webapp/main.go
+
+# Run webapp in read-only mode
+READ_ONLY=true go run cmd/webapp/main.go
 ```
 
 ### Configuration
@@ -59,6 +68,7 @@ go run cmd/webapp/main.go
 We currently allow environment variables to configure the webapp:
 - PORT (default: 8080, port number for http server)
 - KUBECONFIG (path to kubernetes config; when unset, the default loading rules apply, i.e. ~/.kube/config, or in-cluster config when running in a cluster)
+- READ_ONLY (default: false; when true, creating, editing, and deleting DataCenterResources is rejected with HTTP 403 and the add and edit controls are hidden. Browsing and the graph still work. Accepts boolean values such as `true` or `false`; any other value stops the webapp at startup)
 
 ### Example
 
