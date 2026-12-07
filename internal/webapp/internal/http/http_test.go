@@ -340,6 +340,33 @@ func TestHomePage(t *testing.T) {
 	}
 }
 
+func TestMIBFilesPage(t *testing.T) {
+	h := newTestServer(t)
+
+	rec := serve(t, h, http.MethodGet, "/mib-files", nil)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, want 200", rec.Code)
+	}
+	body := rec.Body.String()
+	for _, want := range []string{`id="tool"`, "This tool is not available yet.", `href="/mib-files" class="tab" aria-current="page"`, `hx-boost="true"`} {
+		if !strings.Contains(body, want) {
+			t.Errorf("MIB files page missing %q", want)
+		}
+	}
+}
+
+func TestHomePageHasNavbar(t *testing.T) {
+	h := newTestServer(t, newDCR("ns1", "pdu-a"))
+
+	rec := serve(t, h, http.MethodGet, "/", nil)
+	body := rec.Body.String()
+	for _, want := range []string{`id="tool"`, `href="/mib-files" class="tab"`, `href="/" class="tab" aria-current="page"`, `hx-select="#tool"`} {
+		if !strings.Contains(body, want) {
+			t.Errorf("home page missing %q", want)
+		}
+	}
+}
+
 func TestStaticFiles(t *testing.T) {
 	h := newTestServer(t)
 

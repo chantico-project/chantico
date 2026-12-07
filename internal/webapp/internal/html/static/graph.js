@@ -175,12 +175,19 @@ class NewResourcePanel {
   }
 
   init() {
-    this.details.addEventListener("toggle", () => {
+    this.onToggle = () => {
       if (this.details.open) {
         this.load();
       }
-    });
-    document.body.addEventListener("node-selected", () => this.close());
+    };
+    this.onNodeSelected = () => this.close();
+    this.details.addEventListener("toggle", this.onToggle);
+    document.body.addEventListener("node-selected", this.onNodeSelected);
+  }
+
+  dispose() {
+    this.details.removeEventListener("toggle", this.onToggle);
+    document.body.removeEventListener("node-selected", this.onNodeSelected);
   }
 }
 
@@ -368,34 +375,63 @@ class HtmxErrors {
   }
 }
 
-const nodeSearch = new NodeSearch({
-  form: document.getElementById("node-search"),
-  input: document.getElementById("node-search-input"),
-  clearButton: document.getElementById("node-search-clear"),
-  status: document.getElementById("node-search-status"),
-  suggestions: document.getElementById("node-suggestions"),
-});
+class GraphTool {
+  constructor() {
+    this.mounted = null;
+  }
 
-const namespaceSelect = document.getElementById("namespace");
+  mount() {
+    const container = document.getElementById("graph");
+    if (!container || this.mounted !== null) {
+      return;
+    }
 
-const newResourcePanel = new NewResourcePanel({
-  details: document.getElementById("new-resource-details"),
-  content: document.getElementById("new-resource-content"),
-  namespaceSelect,
-});
+    const namespaceSelect = document.getElementById("namespace");
+    const nodeSearch = new NodeSearch({
+      form: document.getElementById("node-search"),
+      input: document.getElementById("node-search-input"),
+      clearButton: document.getElementById("node-search-clear"),
+      status: document.getElementById("node-search-status"),
+      suggestions: document.getElementById("node-suggestions"),
+    });
+    const newResourcePanel = new NewResourcePanel({
+      details: document.getElementById("new-resource-details"),
+      content: document.getElementById("new-resource-content"),
+      namespaceSelect,
+    });
+    const graph = new GraphView({ container, namespaceSelect, nodeSearch });
+    const paneDivider = new PaneDivider({
+      divider: document.getElementById("divider"),
+      layout: document.querySelector(".layout"),
+      graphPane: container,
+      onResized: () => graph.cy.resize(),
+    });
 
-const graph = new GraphView({
-  container: document.getElementById("graph"),
-  namespaceSelect,
-  nodeSearch,
-});
+    graph.init();
+    newResourcePanel.init();
+    paneDivider.init();
+    nodeSearch.init({
+      onSubmit: (label) => graph.submitSearch(label),
+      onClear: () => graph.runSearch(""),
+    });
 
-const paneDivider = new PaneDivider({
-  divider: document.getElementById("divider"),
-  layout: document.querySelector(".layout"),
-  graphPane: document.getElementById("graph"),
-  onResized: () => graph.cy.resize(),
-});
+    graph.refresh();
+    const timer = window.setInterval(() => graph.refresh(), REFRESH_INTERVAL_MS);
+    this.mounted = { graph, newResourcePanel, timer };
+  }
+
+  unmount() {
+    if (this.mounted === null) {
+      return;
+    }
+    window.clearInterval(this.mounted.timer);
+    this.mounted.graph.cy.destroy();
+    this.mounted.newResourcePanel.dispose();
+    this.mounted = null;
+  }
+}
+
+const graphTool = new GraphTool();
 
 const htmxErrors = new HtmxErrors({
   path: API.nodes,
@@ -403,15 +439,11 @@ const htmxErrors = new HtmxErrors({
 });
 
 // main
-graph.init();
-newResourcePanel.init();
-paneDivider.init();
 htmxErrors.init();
-
-nodeSearch.init({
-  onSubmit: (label) => graph.submitSearch(label),
-  onClear: () => graph.runSearch(""),
+document.body.addEventListener("htmx:beforeSwap", (event) => {
+  if (event.detail.shouldSwap && event.detail.target?.id === "tool") {
+    graphTool.unmount();
+  }
 });
-
-graph.refresh();
-window.setInterval(() => graph.refresh(), REFRESH_INTERVAL_MS);
+document.body.addEventListener("htmx:afterSettle", () => graphTool.mount());
+graphTool.mount();

@@ -7,7 +7,7 @@ import (
 	"io/fs"
 )
 
-//go:embed templates/*.html
+//go:embed templates/*.html templates/partials/*.html
 var templateFS embed.FS
 
 //go:embed static
@@ -26,7 +26,7 @@ type TemplateRenderer struct {
 }
 
 func New() (*TemplateRenderer, error) {
-	tmpl, err := template.ParseFS(templateFS, "templates/*.html")
+	tmpl, err := template.ParseFS(templateFS, "templates/*.html", "templates/partials/*.html")
 	if err != nil {
 		return nil, err
 	}
@@ -106,6 +106,10 @@ type SuggestionsPartialData struct {
 
 func (r *TemplateRenderer) RenderSuggestionsPartial(w io.Writer, d SuggestionsPartialData) error {
 	return r.tmpl.ExecuteTemplate(w, "suggestions.html", d)
+}
+
+func (r *TemplateRenderer) RenderMIBFilesPage(w io.Writer) {
+	_ = r.tmpl.ExecuteTemplate(w, "mib-files.html", nil)
 }
 
 type ErrorPageData struct {

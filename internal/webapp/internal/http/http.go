@@ -40,6 +40,7 @@ func New(h *HTTPServerHandler, config *HTTPServerConfig) *HTTPServer {
 	mux := http.NewServeMux()
 	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.FS(html.StaticFS()))))
 	mux.HandleFunc("GET /{$}", h.HomePage)
+	mux.HandleFunc("GET /mib-files", h.MIBFilesPage)
 
 	mux.HandleFunc("GET /api/graph", h.GraphAPI)
 	mux.HandleFunc("GET /api/namespaces", h.NamespacesAPI)
@@ -275,6 +276,11 @@ func (h *HTTPServerHandler) renderNode(w http.ResponseWriter, id string, dcr *v1
 	if err := h.Renderer.RenderNodePartial(w, data); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 	}
+}
+
+func (h *HTTPServerHandler) MIBFilesPage(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	h.Renderer.RenderMIBFilesPage(w)
 }
 
 func (h *HTTPServerHandler) HomePage(w http.ResponseWriter, r *http.Request) {

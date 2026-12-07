@@ -1,55 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Chantico</title>
-    <link rel="stylesheet" href="/static/style.css">
-  </head>
+  {{ template "head.html" }}
   <body>
-    <header>
-      <div class="brand">
-        <img class="logo" src="/static/chantico-dark.png" alt="Chantico">
-        <h1><span class="badge">Experimental web app</span></h1>
-      </div>
-      <dl>
-        <dt>Host</dt>
-        <dd>{{ .Host }}</dd>
-        <dt>CurrentContext</dt>
-        <dd>{{ .CurrentContext }}</dd>
-        <dt><label for="namespace">Namespace</label></dt>
-        <dd>
-          <select id="namespace" name="namespace"
-                  hx-get="/api/namespaces"
-                  hx-trigger="every 5s"
-                  hx-include="this"
-                  hx-swap="innerHTML">
-            {{ template "namespace-options.html" . }}
-          </select>
-        </dd>
-        <dt><label for="node-search-input">Search</label></dt>
-        <dd>
-          <form id="node-search" role="search">
-            <div id="node-search-wrapper">
-              <input id="node-search-input" name="q" type="search" placeholder="Node name" autocomplete="off"
-                     list="node-suggestions"
-                     hx-get="/api/nodes/suggest"
-                     hx-trigger="input changed delay:200ms, search"
-                     hx-vals="js:{namespace: document.getElementById('namespace').value}"
-                     hx-target="#node-suggestions"
-                     hx-swap="innerHTML"
-                     hx-sync="this:replace">
-              <datalist id="node-suggestions"></datalist>
-            </div>
-            <button type="submit">Show neighbours</button>
-            <button type="button" id="node-search-clear">Clear</button>
-          </form>
-          <span id="node-search-status" role="status"></span>
-        </dd>
-      </dl>
-    </header>
+    {{ template "navbar.html" "graph" }}
 
-    <main>
+    <main id="tool">
+      <section class="tool-controls">
+        <dl>
+          <dt>Host</dt>
+          <dd>{{ .Host }}</dd>
+          <dt>CurrentContext</dt>
+          <dd>{{ .CurrentContext }}</dd>
+          <dt><label for="namespace">Namespace</label></dt>
+          <dd>
+            <select id="namespace" name="namespace"
+                    hx-get="/api/namespaces"
+                    hx-trigger="every 5s"
+                    hx-include="this"
+                    hx-swap="innerHTML">
+              {{ template "namespace-options.html" . }}
+            </select>
+          </dd>
+          <dt><label for="node-search-input">Search</label></dt>
+          <dd>
+            <form id="node-search" role="search">
+              <div id="node-search-wrapper">
+                <input id="node-search-input" name="q" type="search" placeholder="Node name" autocomplete="off"
+                       list="node-suggestions"
+                       hx-get="/api/nodes/suggest"
+                       hx-trigger="input changed delay:200ms, search"
+                       hx-vals="js:{namespace: document.getElementById('namespace').value}"
+                       hx-target="#node-suggestions"
+                       hx-swap="innerHTML"
+                       hx-sync="this:replace">
+                <datalist id="node-suggestions"></datalist>
+              </div>
+              <button type="submit">Show neighbours</button>
+              <button type="button" id="node-search-clear">Clear</button>
+            </form>
+            <span id="node-search-status" role="status"></span>
+          </dd>
+        </dl>
+      </section>
+
       <div class="layout">
         <div id="graph" class="graph">
           <ul class="graph-legend" aria-label="Node shapes and statuses">
