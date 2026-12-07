@@ -3,7 +3,7 @@
             aria-pressed="true"
             hx-get="/api/nodes/{{ .ID }}"
             hx-target="#panel-content"
-            hx-swap="innerHTML">View</button>{{ else }}<button type="button"
+            hx-swap="innerHTML">View</button>{{ else if not .ReadOnly }}<button type="button"
             class="edit-toggle"
             aria-pressed="false"
             hx-get="/api/nodes/{{ .ID }}?edit=true"

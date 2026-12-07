@@ -59,6 +59,31 @@ func TestLoadConfigPort(t *testing.T) {
 	}
 }
 
+func TestLoadConfigReadOnly(t *testing.T) {
+	tests := []struct {
+		name    string
+		env     map[string]string
+		want    bool
+		wantErr bool
+	}{
+		{name: "default", want: false},
+		{name: "true", env: map[string]string{"READ_ONLY": "true"}, want: true},
+		{name: "false", env: map[string]string{"READ_ONLY": "false"}, want: false},
+		{name: "invalid", env: map[string]string{"READ_ONLY": "yes"}, wantErr: true},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			cfg, err := loadConfig(func(key string) string { return test.env[key] })
+			if (err != nil) != test.wantErr {
+				t.Fatalf("err = %v, wantErr %v", err, test.wantErr)
+			}
+			if !test.wantErr && cfg.ReadOnly != test.want {
+				t.Fatalf("ReadOnly = %v, want %v", cfg.ReadOnly, test.want)
+			}
+		})
+	}
+}
+
 func TestNewWithGetter(t *testing.T) {
 	tests := []struct {
 		name    string

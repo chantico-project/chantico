@@ -242,6 +242,67 @@ func TestNodeAPI(t *testing.T) {
 	})
 }
 
+func newReadOnlyTestServer(t *testing.T, objs ...client.Object) http.Handler {
+	t.Helper()
+	c := testutil.NewFakeClientBuilder(t, corev1.AddToScheme, v1alpha1.AddToScheme).
+		WithObjects(objs...).
+		Build()
+	renderer, err := html.New()
+	if err != nil {
+		t.Fatalf("html.New() unexpected error: %v", err)
+	}
+	h := &HTTPServerHandler{
+		Renderer:   renderer,
+		Kubernetes: kubernetes.NewWithClient(c, "kind-test", "https://cluster.example"),
+		ReadOnly:   true,
+	}
+	return New(h, &HTTPServerConfig{Port: 0}).server.Handler
+}
+
+func TestReadOnlyMode(t *testing.T) {
+	h := newReadOnlyTestServer(t, newDCR("ns1", "pdu-a"))
+
+	forbidden := []struct {
+		name   string
+		method string
+		target string
+		form   url.Values
+	}{
+		{"new form", http.MethodGet, "/api/nodes/new?namespace=ns1", nil},
+		{"create", http.MethodPost, "/api/nodes", url.Values{"manifest": {"metadata:\n  name: pdu-new\n  namespace: ns1\n"}}},
+		{"update", http.MethodPut, "/api/nodes/ns1-pdu-a", url.Values{"manifest": {"metadata:\n  name: pdu-a\n  namespace: ns1\n"}}},
+		{"delete", http.MethodDelete, "/api/nodes/ns1-pdu-a", nil},
+	}
+	for _, tt := range forbidden {
+		t.Run(tt.name, func(t *testing.T) {
+			rec := serve(t, h, tt.method, tt.target, tt.form)
+			if rec.Code != http.StatusForbidden {
+				t.Fatalf("status = %d, want 403; body: %s", rec.Code, rec.Body.String())
+			}
+		})
+	}
+
+	t.Run("edit mode is not offered", func(t *testing.T) {
+		rec := serve(t, h, http.MethodGet, "/api/nodes/ns1-pdu-a?edit=true", nil)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("status = %d, want 200", rec.Code)
+		}
+		body := rec.Body.String()
+		for _, unwanted := range []string{`hx-put=`, `hx-delete=`, `hx-get="/api/nodes/ns1-pdu-a?edit=true"`} {
+			if strings.Contains(body, unwanted) {
+				t.Errorf("read-only body contains %q", unwanted)
+			}
+		}
+	})
+
+	t.Run("graph still readable", func(t *testing.T) {
+		rec := serve(t, h, http.MethodGet, "/api/graph?namespace=ns1", nil)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("status = %d, want 200", rec.Code)
+		}
+	})
+}
+
 func TestNewNodeAPI(t *testing.T) {
 	h := newTestServer(t, newDCR("ns1", "pdu-a"))
 

@@ -20,6 +20,7 @@ func New() (App, error) {
 	return newWithGetter(os.Getenv)
 }
 
+
 func newWithGetter(get envGetter) (App, error) {
 	slog.Info("loading environment variables")
 	cfg, err := loadConfig(get)
@@ -60,6 +61,7 @@ func (a *app) Run() error {
 	handler := &http.HTTPServerHandler{
 		Renderer:   t,
 		Kubernetes: k,
+		ReadOnly:   a.cfg.ReadOnly,
 	}
 	serverConfig := &http.HTTPServerConfig{
 		Port:              a.cfg.Port,
@@ -96,7 +98,8 @@ type app struct {
 }
 
 type config struct {
-	Port int
+	Port     int
+	ReadOnly bool
 }
 
 type envGetter func(string) string
@@ -109,9 +112,27 @@ func loadConfig(get envGetter) (config, error) {
 		return config{}, err
 	}
 
+	readOnly, err := loadReadOnlyConfig(get)
+	if err != nil {
+		return config{}, err
+	}
+
 	return config{
-		Port: port,
+		Port:     port,
+		ReadOnly: readOnly,
 	}, nil
+}
+
+func loadReadOnlyConfig(get envGetter) (bool, error) {
+	value := get("READ_ONLY")
+	if value == "" {
+		return false, nil
+	}
+	readOnly, err := strconv.ParseBool(value)
+	if err != nil {
+		return false, fmt.Errorf("READ_ONLY must be a boolean, got %q", value)
+	}
+	return readOnly, nil
 }
 
 func loadPortConfig(get envGetter) (int, error) {

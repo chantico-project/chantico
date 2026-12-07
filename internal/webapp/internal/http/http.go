@@ -29,6 +29,7 @@ type HTTPServer struct {
 type HTTPServerHandler struct {
 	Renderer   *html.TemplateRenderer
 	Kubernetes *kubernetes.KubernetesClient
+	ReadOnly   bool
 }
 
 type HTTPServerConfig struct {
@@ -46,12 +47,12 @@ func New(h *HTTPServerHandler, config *HTTPServerConfig) *HTTPServer {
 	mux.HandleFunc("GET /api/namespaces", h.NamespacesAPI)
 
 	mux.HandleFunc("GET /api/nodes/suggest", h.SuggestAPI)
-	mux.HandleFunc("GET /api/nodes/new", h.NewNodeAPI)
-	mux.HandleFunc("POST /api/nodes", h.CreateNodeAPI)
+	mux.HandleFunc("GET /api/nodes/new", h.writable(h.NewNodeAPI))
+	mux.HandleFunc("POST /api/nodes", h.writable(h.CreateNodeAPI))
 
 	mux.HandleFunc("GET /api/nodes/{id}", h.NodeAPI)
-	mux.HandleFunc("PUT /api/nodes/{id}", h.UpdateNodeAPI)
-	mux.HandleFunc("DELETE /api/nodes/{id}", h.DeleteNodeAPI)
+	mux.HandleFunc("PUT /api/nodes/{id}", h.writable(h.UpdateNodeAPI))
+	mux.HandleFunc("DELETE /api/nodes/{id}", h.writable(h.DeleteNodeAPI))
 
 	server := &http.Server{
 		Addr:              ":" + strconv.Itoa(config.Port),
@@ -144,8 +145,18 @@ func (h *HTTPServerHandler) CreateNodeAPI(w http.ResponseWriter, r *http.Request
 	h.renderNode(w, dcr.GetNamespace()+"-"+dcr.GetName(), dcr, false)
 }
 
+func (h *HTTPServerHandler) writable(next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if h.ReadOnly {
+			http.Error(w, "webapp is in read-only mode", http.StatusForbidden)
+			return
+		}
+		next(w, r)
+	}
+}
+
 func (h *HTTPServerHandler) NodeAPI(w http.ResponseWriter, r *http.Request) {
-	editing := r.URL.Query().Get("edit") == "true"
+	editing := !h.ReadOnly && r.URL.Query().Get("edit") == "true"
 	h.writeNode(w, r.PathValue("id"), editing)
 }
 
@@ -266,6 +277,7 @@ func (h *HTTPServerHandler) renderNode(w http.ResponseWriter, id string, dcr *v1
 		Status:       kubernetes.NodeStatus(dcr.Status.Conditions),
 		Manifest:     string(manifest),
 		Editing:      editing,
+		ReadOnly:     h.ReadOnly,
 	}
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
@@ -297,5 +309,6 @@ func (h *HTTPServerHandler) HomePage(w http.ResponseWriter, r *http.Request) {
 		Host:           h.Kubernetes.Host,
 		CurrentContext: h.Kubernetes.CurrentContext,
 		Namespaces:     html.NewNamespaceOptions(namespaces, ""),
+		ReadOnly:       h.ReadOnly,
 	})
 }

@@ -60,10 +60,10 @@
         </div>
         <div id="divider" class="divider" role="separator" aria-orientation="vertical"></div>
         <aside class="panel">
-          <details id="new-resource-details" class="panel-section">
+          {{ if not .ReadOnly }}<details id="new-resource-details" class="panel-section">
             <summary>Add data center resource</summary>
             <div id="new-resource-content"></div>
-          </details>
+          </details>{{ end }}
           <details id="node-details" class="panel-section" open>
             <summary>Selected node</summary>
             <div id="panel-content"

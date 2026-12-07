@@ -39,6 +39,7 @@ type HomePageData struct {
 	Host           string
 	CurrentContext string
 	Namespaces     []NamespaceOption
+	ReadOnly       bool
 }
 
 type NamespaceOption struct {
@@ -82,6 +83,7 @@ type NodePartialData struct {
 	Status       string
 	Manifest     string
 	Editing      bool
+	ReadOnly     bool
 }
 
 func (r *TemplateRenderer) RenderNodePartial(w io.Writer, d NodePartialData) error {

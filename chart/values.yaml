@@ -102,6 +102,7 @@ victoriaMetrics:
     type: "ClusterIP"
 visualisationWebapp:
   include: false
+  readOnly: false # true disables creating, editing and deleting data center resources
   image:
     repository: "ghcr.io/chantico-project/images/chantico-visualisation-webapp"
     tag: "" # defaults to Chart.version

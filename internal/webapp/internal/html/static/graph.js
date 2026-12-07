@@ -175,6 +175,9 @@ class NewResourcePanel {
   }
 
   init() {
+    if (!this.details) {
+      return;
+    }
     this.onToggle = () => {
       if (this.details.open) {
         this.load();
@@ -186,6 +189,9 @@ class NewResourcePanel {
   }
 
   dispose() {
+    if (!this.details) {
+      return;
+    }
     this.details.removeEventListener("toggle", this.onToggle);
     document.body.removeEventListener("node-selected", this.onNodeSelected);
   }
