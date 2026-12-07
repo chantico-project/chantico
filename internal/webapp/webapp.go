@@ -20,7 +20,6 @@ func New() (App, error) {
 	return newWithGetter(os.Getenv)
 }
 
-
 func newWithGetter(get envGetter) (App, error) {
 	slog.Info("loading environment variables")
 	cfg, err := loadConfig(get)
