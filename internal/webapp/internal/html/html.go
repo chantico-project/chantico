@@ -7,7 +7,7 @@ import (
 	"io/fs"
 )
 
-//go:embed templates/*.html
+//go:embed templates/*.html templates/partials/*.html
 var templateFS embed.FS
 
 //go:embed static
@@ -26,7 +26,7 @@ type TemplateRenderer struct {
 }
 
 func New() (*TemplateRenderer, error) {
-	tmpl, err := template.ParseFS(templateFS, "templates/*.html")
+	tmpl, err := template.ParseFS(templateFS, "templates/*.html", "templates/partials/*.html")
 	if err != nil {
 		return nil, err
 	}
@@ -38,7 +38,35 @@ func New() (*TemplateRenderer, error) {
 type HomePageData struct {
 	Host           string
 	CurrentContext string
-	Namespaces     []string
+	Namespaces     []NamespaceOption
+	ReadOnly       bool
+}
+
+type NamespaceOption struct {
+	Name     string
+	Selected bool
+}
+
+func NewNamespaceOptions(names []string, selected string) []NamespaceOption {
+	options := make([]NamespaceOption, 0, len(names))
+	found := false
+	for _, name := range names {
+		isSelected := name == selected
+		found = found || isSelected
+		options = append(options, NamespaceOption{Name: name, Selected: isSelected})
+	}
+	if !found && len(options) > 0 {
+		options[0].Selected = true
+	}
+	return options
+}
+
+type NamespacesPartialData struct {
+	Namespaces []NamespaceOption
+}
+
+func (r *TemplateRenderer) RenderNamespacesPartial(w io.Writer, d NamespacesPartialData) error {
+	return r.tmpl.ExecuteTemplate(w, "namespace-options.html", d)
 }
 
 func (r *TemplateRenderer) RenderHomePage(w io.Writer, d HomePageData) {
@@ -54,10 +82,36 @@ type NodePartialData struct {
 	EnergyMetric string
 	Status       string
 	Manifest     string
+	Editing      bool
+	ReadOnly     bool
 }
 
 func (r *TemplateRenderer) RenderNodePartial(w io.Writer, d NodePartialData) error {
 	return r.tmpl.ExecuteTemplate(w, "node.html", d)
+}
+
+type NewNodePartialData struct {
+	Namespace string
+}
+
+func (r *TemplateRenderer) RenderNewNodePartial(w io.Writer, d NewNodePartialData) error {
+	return r.tmpl.ExecuteTemplate(w, "new-node.html", d)
+}
+
+type SuggestionItem struct {
+	Label string
+}
+
+type SuggestionsPartialData struct {
+	Items []SuggestionItem
+}
+
+func (r *TemplateRenderer) RenderSuggestionsPartial(w io.Writer, d SuggestionsPartialData) error {
+	return r.tmpl.ExecuteTemplate(w, "suggestions.html", d)
+}
+
+func (r *TemplateRenderer) RenderMIBFilesPage(w io.Writer) {
+	_ = r.tmpl.ExecuteTemplate(w, "mib-files.html", nil)
 }
 
 type ErrorPageData struct {

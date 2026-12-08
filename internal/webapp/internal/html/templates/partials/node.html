@@ -1,0 +1,28 @@
+<h2><span class="status-dot status-{{ .Status }}" role="img" aria-label="Status: {{ .Status }}"></span>{{ .Name }}{{ if .Editing }}<button type="button"
+            class="edit-toggle"
+            aria-pressed="true"
+            hx-get="/api/nodes/{{ .ID }}"
+            hx-target="#panel-content"
+            hx-swap="innerHTML">View</button>{{ else if not .ReadOnly }}<button type="button"
+            class="edit-toggle"
+            aria-pressed="false"
+            hx-get="/api/nodes/{{ .ID }}?edit=true"
+            hx-target="#panel-content"
+            hx-swap="innerHTML">Edit</button>{{ end }}</h2>
+<form class="panel-form">
+  <textarea name="manifest" rows="20"{{ if not .Editing }} readonly{{ end }} aria-label="Manifest">{{ .Manifest }}</textarea>
+  {{ if .Editing }}<div class="panel-actions">
+    <button type="button"
+            class="manifest-update"
+            hx-put="/api/nodes/{{ .ID }}"
+            hx-include="closest form"
+            hx-target="#panel-content"
+            hx-swap="innerHTML">Update</button>
+    <button type="button"
+            class="danger manifest-delete"
+            hx-delete="/api/nodes/{{ .ID }}"
+            hx-confirm="Delete {{ .Name }}?"
+            hx-target="#panel-content"
+            hx-swap="innerHTML">Delete</button>
+  </div>{{ end }}
+</form>

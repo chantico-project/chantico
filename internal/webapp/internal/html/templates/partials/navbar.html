@@ -1,0 +1,12 @@
+{{ define "navbar.html" }}
+    <div class="brand">
+      <img class="logo" src="/static/chantico-dark.png" alt="Chantico">
+      <h1><span class="badge">Experimental web app</span></h1>
+    </div>
+    <header>
+      <nav id="tools" class="tabs" aria-label="Tools" hx-boost="true" hx-target="#tool" hx-select="#tool" hx-select-oob="#tools" hx-indicator="#tool" hx-swap="outerHTML">
+        <a href="/" class="tab"{{ if eq . "graph" }} aria-current="page"{{ end }}>Data Center Resources</a>
+        <a href="/mib-files" class="tab"{{ if eq . "mib-files" }} aria-current="page"{{ end }}>MIB files</a>
+      </nav>
+    </header>
+{{ end }}

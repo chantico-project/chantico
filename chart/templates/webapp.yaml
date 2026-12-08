@@ -68,6 +68,8 @@ spec:
           env:
             - name: PORT
               value: "80"
+            - name: READ_ONLY
+              value: {{ .Values.visualisationWebapp.readOnly | quote }}
 ---
 apiVersion: v1
 kind: Service

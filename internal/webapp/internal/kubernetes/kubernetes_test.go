@@ -109,8 +109,8 @@ func TestGetDataCenterResources(t *testing.T) {
 	if !ok {
 		t.Fatalf("missing node ns1-root in %+v", got)
 	}
-	if root.Label != "root" || root.Status != "ok" || len(root.Parents) != 0 {
-		t.Errorf("ns1-root = %+v, want label root, status ok, no parents", root)
+	if root.Label != "root" || root.Type != "pdu" || root.Status != "ok" || len(root.Parents) != 0 {
+		t.Errorf("ns1-root = %+v, want label root, type pdu, status ok, no parents", root)
 	}
 
 	child, ok := byName["ns1-child"]
@@ -198,6 +198,60 @@ func TestUpdateDataCenterResource(t *testing.T) {
 			}
 			if stored.Spec.EnergyMetric != "updated_metric" {
 				t.Errorf("stored EnergyMetric = %q, want updated_metric", stored.Spec.EnergyMetric)
+			}
+		})
+	}
+}
+
+func TestCreateDataCenterResource(t *testing.T) {
+	tests := []struct {
+		name     string
+		manifest string
+		wantErr  error
+	}{
+		{
+			name:     "success",
+			manifest: "metadata:\n  name: pdu-new\n  namespace: ns1\nspec:\n  type: pdu\n  energyMetric: foo\n",
+		},
+		{
+			name:     "unknown namespace",
+			manifest: "metadata:\n  name: pdu-new\n  namespace: ns9\nspec:\n  type: pdu\n  energyMetric: foo\n",
+			wantErr:  ErrInvalidManifest,
+		},
+		{
+			name:     "invalid yaml",
+			manifest: "spec: [unclosed",
+			wantErr:  ErrInvalidManifest,
+		},
+		{
+			name:     "missing name",
+			manifest: "metadata:\n  namespace: ns1\nspec:\n  type: pdu\n  energyMetric: foo\n",
+			wantErr:  ErrInvalidManifest,
+		},
+		{
+			name:     "missing namespace",
+			manifest: "metadata:\n  name: pdu-new\nspec:\n  type: pdu\n  energyMetric: foo\n",
+			wantErr:  ErrInvalidManifest,
+		},
+		{
+			name:     "duplicate name",
+			manifest: "metadata:\n  name: pdu-a\n  namespace: ns1\nspec:\n  type: pdu\n  energyMetric: foo\n",
+			wantErr:  ErrAlreadyExists,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			k := newTestClient(t, newDCR("ns1", "pdu-a", nil))
+
+			created, err := k.CreateDataCenterResource([]byte(tt.manifest))
+			if !errors.Is(err, tt.wantErr) {
+				t.Fatalf("CreateDataCenterResource() error = %v, want %v", err, tt.wantErr)
+			}
+			if tt.wantErr != nil {
+				return
+			}
+			if _, err := k.GetDataCenterResource(created.GetNamespace() + "-" + created.GetName()); err != nil {
+				t.Fatalf("created resource not retrievable: %v", err)
 			}
 		})
 	}

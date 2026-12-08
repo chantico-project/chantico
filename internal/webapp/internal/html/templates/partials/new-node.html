@@ -1,0 +1,21 @@
+<form class="panel-form">
+  <textarea name="manifest" rows="20" aria-label="Manifest">apiVersion: chantico-project.github.io/v1alpha1
+kind: DataCenterResource
+metadata:
+  name: ""
+  namespace: {{ .Namespace }}
+spec:
+  type: pdu
+  energyMetric: foo
+</textarea>
+  <div class="panel-actions">
+    <button type="button"
+            hx-post="/api/nodes"
+            hx-include="closest form"
+            hx-target="#panel-content"
+            hx-swap="innerHTML">Create</button>
+    <button type="button"
+            onclick="closeNewResource()">Cancel</button>
+  </div>
+  <p id="new-node-error" class="panel-error" role="alert"></p>
+</form>

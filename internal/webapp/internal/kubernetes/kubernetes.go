@@ -4,9 +4,11 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"sort"
 
 	corev1 "k8s.io/api/core/v1"
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/api/meta"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
@@ -110,6 +112,40 @@ var ErrNotFound = errors.New("not found")
 
 var ErrInvalidManifest = errors.New("invalid manifest")
 
+var ErrAlreadyExists = errors.New("already exists")
+
+func (k *KubernetesClient) CreateDataCenterResource(manifest []byte) (*v1alpha1.DataCenterResource, error) {
+	desired := &v1alpha1.DataCenterResource{}
+	if err := yaml.Unmarshal(manifest, desired); err != nil {
+		return nil, fmt.Errorf("%w: %s", ErrInvalidManifest, err.Error())
+	}
+	if desired.GetName() == "" {
+		return nil, fmt.Errorf("%w: metadata.name is required", ErrInvalidManifest)
+	}
+	if desired.GetNamespace() == "" {
+		return nil, fmt.Errorf("%w: metadata.namespace is required", ErrInvalidManifest)
+	}
+
+	namespaces, err := k.ListDataCenterNamespaces()
+	if err != nil {
+		return nil, err
+	}
+	if !slices.Contains(namespaces, desired.GetNamespace()) {
+		return nil, fmt.Errorf("%w: namespace %q has no DataCenterResources", ErrInvalidManifest, desired.GetNamespace())
+	}
+
+	if err := k.client.Create(context.Background(), desired); err != nil {
+		if apierrors.IsAlreadyExists(err) {
+			return nil, fmt.Errorf("%w: %s", ErrAlreadyExists, err.Error())
+		}
+		if apierrors.IsInvalid(err) {
+			return nil, fmt.Errorf("%w: %s", ErrInvalidManifest, err.Error())
+		}
+		return nil, fmt.Errorf("failed to create DataCenterResource: %w", err)
+	}
+	return desired, nil
+}
+
 func (k *KubernetesClient) UpdateDataCenterResource(id string, manifest []byte) (*v1alpha1.DataCenterResource, error) {
 	existing, err := k.GetDataCenterResource(id)
 	if err != nil {
@@ -186,6 +222,7 @@ func (k *KubernetesClient) GetDataCenterResources(namespace string) ([]*graph.No
 		node := graph.Node{
 			Name:   nodeName(dcr),
 			Label:  dcr.GetName(),
+			Type:   dcr.Spec.Type,
 			Status: NodeStatus(dcr.Status.Conditions),
 		}
 
