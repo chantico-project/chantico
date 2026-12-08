@@ -70,7 +70,6 @@ helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico
   --set controller.image.pullSecrets[0]="controller-pull-secret"
 ```
 
-
 ### VictoriaMetrics storage
 
 VictoriaMetrics runs as a StatefulSet that creates its own claim, `chantico-volume-mount-chantico-victoriametrics-0`, from a claim template. Set a different storage class or size with `victoriaMetrics.persistence`.

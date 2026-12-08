@@ -203,7 +203,6 @@ podSecurityContext:
   runAsGroup: 1000
   fsGroup: 1000
 # Expose Chantico user interfaces through the Kubernetes Gateway API (successor of Ingress).
-# Routes are only rendered when the Gateway API CRDs (gateway.networking.k8s.io/v1) are installed in the cluster.
 gateway:
   enabled: false
   annotations: {}
@@ -214,7 +213,7 @@ gateway:
   routes:
     grafana:
       enabled: true
-      path: /grafana # requires Grafana to serve from this sub path (kube-prometheus-stack.grafana."grafana.ini".server.root_url and serve_from_sub_path)
+      path: /grafana
     filebrowser:
       enabled: true
       path: /filebrowser
@@ -231,7 +230,6 @@ gateway:
       path: /
       hostnames: [] # required when enabled.
 # Expose Chantico user interfaces through Ingress (networking.k8s.io/v1). One Ingress is rendered per enabled route.
-# Routes mirror the gateway routes and are configured separately.
 ingress:
   enabled: false
   className: "" # name of the IngressClass, empty uses the cluster default
