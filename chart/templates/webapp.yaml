@@ -47,10 +47,16 @@ spec:
         app: chantico-visualisation-webapp
     spec:
       serviceAccountName: chantico-visualisation-webapp
+      {{- with concat (.Values.global.imagePullSecrets | default list) (.Values.visualisationWebapp.image.pullSecrets | default list) | uniq }}
+      imagePullSecrets:
+        {{- range . }}
+        - name: {{ . }}
+        {{- end }}
+      {{- end }}
       containers:
         - name: chantico-visualisation-webapp
-          image: "{{ .Values.visualisationWebapp.image.repository }}:{{ .Values.visualisationWebapp.image.tag | default .Chart.AppVersion }}"
-          imagePullPolicy: {{ .Values.visualisationWebapp.image.pullPolicy | default "IfNotPresent" }}
+          image: "{{ include "chantico.image" (dict "image" .Values.visualisationWebapp.image "global" .Values.global "defaultTag" .Chart.AppVersion) }}"
+          imagePullPolicy: {{ .Values.visualisationWebapp.image.pullPolicy }}
           ports:
             - containerPort: 80
           livenessProbe:
@@ -80,9 +86,9 @@ spec:
     app: chantico-visualisation-webapp
   ports:
     - protocol: TCP
-      port: 80
+      port: {{ .Values.visualisationWebapp.service.ports.http }}
       {{- if eq .Values.visualisationWebapp.service.type "NodePort" }}
-      {{- with .Values.visualisationWebapp.service.nodePort }}
+      {{- with .Values.visualisationWebapp.service.nodePorts.http }}
       nodePort: {{ . }}
       {{- end }}
       {{- else }}

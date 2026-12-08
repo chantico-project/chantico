@@ -1,0 +1,52 @@
+{{- if .Values.ingress.enabled }}
+{{- $backends := include "chantico.routeBackends" . | fromYaml }}
+{{- range $name, $backend := $backends }}
+{{- $route := index $.Values.ingress.routes $name }}
+{{- if $route.enabled }}
+{{- $hostnames := $route.hostnames | default $.Values.ingress.hostnames }}
+{{- if and $backend.hostRequired (not $route.hostnames) }}
+{{- fail (printf "ingress.routes.%s.hostnames is required, it cannot be served from a sub path" $name) }}
+{{- end }}
+{{- $tls := list }}
+{{- range $entry := $.Values.ingress.tls }}
+{{- range $host := $entry.hosts }}
+{{- if has $host $hostnames }}
+{{- $tls = append $tls $entry }}
+{{- break }}
+{{- end }}
+{{- end }}
+{{- end }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: chantico-{{ $name | kebabcase }}
+  namespace: {{ $.Release.Namespace }}
+  {{- with $.Values.ingress.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- with $.Values.ingress.className }}
+  ingressClassName: {{ . }}
+  {{- end }}
+  {{- with $tls }}
+  tls:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  rules:
+    {{- range ($hostnames | default (list "")) }}
+    - {{ with . }}host: {{ . | quote }}{{ end }}
+      http:
+        paths:
+          - path: {{ $route.path | quote }}
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $backend.service }}
+                port:
+                  number: {{ $backend.port }}
+    {{- end }}
+{{- end }}
+{{- end }}
+{{- end }}

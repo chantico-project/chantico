@@ -151,9 +151,11 @@ cluster-configure: sync-deployment-crds ## Configure cluster with namespace and 
 	helm upgrade --install chantico ./chart/ \
 		--namespace $(CHANTICO_NAMESPACE) \
 		-f ./dev/values.yaml \
-		--set securityContext.runAsUser="$(shell id -u)" \
-		--set securityContext.runAsGroup="$(shell id -g)" \
-		--set persistentVolumeClaimName=$(CHANTICO_PERSISTENT_VOLUME_CLAIM_NAME) \
+		--set podSecurityContext.runAsUser="$(shell id -u)" \
+		--set podSecurityContext.runAsGroup="$(shell id -g)" \
+		--set podSecurityContext.fsGroup="$(shell id -g)" \
+		--set global.persistentVolumeClaimName=$(CHANTICO_PERSISTENT_VOLUME_CLAIM_NAME) \
+		--set visualisationWebapp.image.registry="" \
 		--set visualisationWebapp.image.repository="$(VISUALISATION_WEBAPP_REPOSITORY)" \
 		--set visualisationWebapp.image.tag="$(VISUALISATION_WEBAPP_TAG)"
 

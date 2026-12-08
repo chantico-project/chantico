@@ -2,35 +2,45 @@
 # The NodePorts match the extraPortMappings of dev/kind-config.yaml.
 controller:
   enabled: false
-pvc:
-  storageClassName: local-development
+persistence:
+  storageClass: local-development
   volumeName: chantico-persistent-volume
-  storage: 3Gi
+  size: 3Gi
 snmp:
   service:
     type: NodePort
-    nodePort: 30002
+    nodePorts:
+      http: 30002
 filebrowser:
   service:
     type: NodePort
-    nodePort: 30000
+    nodePorts:
+      http: 30000
 prometheus:
   service:
     type: NodePort
-    nodePort: 30001
+    nodePorts:
+      http: 30001
 victoriaMetrics:
   service:
     type: NodePort
-    nodePort: 30003
+    nodePorts:
+      http: 30003
 visualisationWebapp:
   enabled: true
   service:
     type: NodePort
-    nodePort: 30005
+    nodePorts:
+      http: 30005
 grafana:
   service:
-    nodePort: 30004
+    nodePorts:
+      http: 30004
 kube-prometheus-stack:
   grafana:
+    grafana.ini:
+      server:
+        root_url: http://localhost:8080/grafana/
+        serve_from_sub_path: true
     service:
       type: NodePort

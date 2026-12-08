@@ -36,15 +36,24 @@ spec:
       labels:
         app: chantico-victoriametrics
     spec:
+      {{- if .Values.podSecurityContext.enabled }}
       securityContext:
         runAsNonRoot: true
-        runAsUser: {{ .Values.securityContext.runAsUser }}
-        runAsGroup: {{ .Values.securityContext.runAsGroup }}
-        fsGroup: {{ .Values.securityContext.runAsGroup }}
+        runAsUser: {{ .Values.podSecurityContext.runAsUser }}
+        runAsGroup: {{ .Values.podSecurityContext.runAsGroup }}
+        fsGroup: {{ .Values.podSecurityContext.fsGroup }}
         seccompProfile:
           type: RuntimeDefault
+      {{- end }}
+      {{- with concat (.Values.global.imagePullSecrets | default list) (.Values.victoriaMetrics.image.pullSecrets | default list) (.Values.victoriaMetrics.vmalert.image.pullSecrets | default list) | uniq }}
+      imagePullSecrets:
+        {{- range . }}
+        - name: {{ . }}
+        {{- end }}
+      {{- end }}
       containers:
-      - image: victoriametrics/victoria-metrics:v1.115.0
+      - image: "{{ include "chantico.image" (dict "image" .Values.victoriaMetrics.image "global" .Values.global "defaultTag" "") }}"
+        imagePullPolicy: {{ .Values.victoriaMetrics.image.pullPolicy }}
         name: victoriametrics
         args:
           - -storageDataPath={{ .Values.victoriaMetrics.storagePath }}
@@ -65,7 +74,8 @@ spec:
             type: RuntimeDefault
       # vmalert evaluates recording rules against VictoriaMetrics every minute
       # and writes the results back, producing the per-minute downsampled series.
-      - image: victoriametrics/vmalert:v1.115.0
+      - image: "{{ include "chantico.image" (dict "image" .Values.victoriaMetrics.vmalert.image "global" .Values.global "defaultTag" "") }}"
+        imagePullPolicy: {{ .Values.victoriaMetrics.vmalert.image.pullPolicy }}
         name: vmalert
         args:
           - -rule=/tmp/victoria-metrics-config/*.yml
@@ -90,22 +100,25 @@ spec:
       - name: chantico-victoriametrics-config
         configMap:
           name: chantico-victoriametrics-config
+      {{- if not .Values.victoriaMetrics.persistence.enabled }}
+      - name: chantico-volume-mount
+        emptyDir: {}
+      {{- end }}
       restartPolicy: Always
+  {{- if .Values.victoriaMetrics.persistence.enabled }}
   volumeClaimTemplates:
   - metadata:
       name: chantico-volume-mount
     spec:
-      {{- if .Values.victoriaMetrics.pvc.volumeName }}
-      volumeName: {{ .Values.victoriaMetrics.pvc.volumeName }}
-      {{- end }}
-      {{- if .Values.victoriaMetrics.pvc.storageClassName }}
-      storageClassName: {{ .Values.victoriaMetrics.pvc.storageClassName }}
+      {{- with .Values.victoriaMetrics.persistence.storageClass | default .Values.global.defaultStorageClass }}
+      storageClassName: {{ . }}
       {{- end }}
       accessModes:
-        {{- toYaml .Values.victoriaMetrics.pvc.accessModes | nindent 8 }}
+        {{- toYaml .Values.victoriaMetrics.persistence.accessModes | nindent 8 }}
       resources:
         requests:
-          storage: {{ .Values.victoriaMetrics.pvc.storage }}
+          storage: {{ .Values.victoriaMetrics.persistence.size }}
+  {{- end }}
 ---
 apiVersion: v1
 kind: Service
@@ -118,9 +131,9 @@ spec:
     app: chantico-victoriametrics
   ports:
     - protocol: TCP
-      port: 8428
+      port: {{ .Values.victoriaMetrics.service.ports.http }}
       {{- if eq .Values.victoriaMetrics.service.type "NodePort" }}
-      {{- with .Values.victoriaMetrics.service.nodePort }}
+      {{- with .Values.victoriaMetrics.service.nodePorts.http }}
       nodePort: {{ . }}
       {{- end }}
       {{- else }}

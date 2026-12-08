@@ -1,5 +1,5 @@
 # PersistentVolume for the local kind cluster, backed by the extraMounts of dev/kind-config.yaml.
-# Not part of the Helm chart; bound by dev/values.yaml through pvc.volumeName.
+# Not part of the Helm chart; bound by dev/values.yaml through persistence.volumeName.
 apiVersion: v1
 kind: PersistentVolume
 metadata:

@@ -15,15 +15,24 @@ spec:
       labels:
         app: chantico-snmp
     spec:
+      {{- if .Values.podSecurityContext.enabled }}
       securityContext:
         runAsNonRoot: true
-        runAsUser: {{ .Values.securityContext.runAsUser }}
-        runAsGroup: {{ .Values.securityContext.runAsGroup }}
-        fsGroup: {{ .Values.securityContext.runAsGroup }}
+        runAsUser: {{ .Values.podSecurityContext.runAsUser }}
+        runAsGroup: {{ .Values.podSecurityContext.runAsGroup }}
+        fsGroup: {{ .Values.podSecurityContext.fsGroup }}
         seccompProfile:
           type: RuntimeDefault
+      {{- end }}
+      {{- with concat (.Values.global.imagePullSecrets | default list) (.Values.snmp.image.pullSecrets | default list) | uniq }}
+      imagePullSecrets:
+        {{- range . }}
+        - name: {{ . }}
+        {{- end }}
+      {{- end }}
       containers:
-      - image: docker.io/ricardbejarano/snmp_exporter:0.26.0
+      - image: "{{ include "chantico.image" (dict "image" .Values.snmp.image "global" .Values.global "defaultTag" "") }}"
+        imagePullPolicy: {{ .Values.snmp.image.pullPolicy }}
         name: snmp
         args:
         - --config.file=/snmp/snmp.yml
@@ -59,9 +68,9 @@ spec:
     app: chantico-snmp
   ports:
     - protocol: TCP
-      port: 9116
+      port: {{ .Values.snmp.service.ports.http }}
       {{- if eq .Values.snmp.service.type "NodePort" }}
-      {{- with .Values.snmp.service.nodePort }}
+      {{- with .Values.snmp.service.nodePorts.http }}
       nodePort: {{ . }}
       {{- end }}
       {{- else }}

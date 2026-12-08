@@ -17,10 +17,10 @@ spec:
     {{- end }}
   ports:
     - protocol: TCP
-      port: 9090
+      port: {{ .Values.prometheus.service.ports.http }}
       targetPort: 9090
       {{- if eq .Values.prometheus.service.type "NodePort" }}
-      {{- with .Values.prometheus.service.nodePort }}
+      {{- with .Values.prometheus.service.nodePorts.http }}
       nodePort: {{ . }}
       {{- end }}
       {{- end }}
@@ -32,19 +32,25 @@ metadata:
   namespace: {{ .Release.Namespace }}
 spec:
   serviceAccountName: prometheus
-  retention: {{ .Values.prometheusRetention }}
-  {{- if .Values.prometheus.pvc.enabled }}
+  {{- with .Values.global.imagePullSecrets }}
+  imagePullSecrets:
+    {{- range . }}
+    - name: {{ . }}
+    {{- end }}
+  {{- end }}
+  retention: {{ .Values.global.prometheusRetention }}
+  {{- if .Values.prometheus.persistence.enabled }}
   storage:
     volumeClaimTemplate:
       spec:
-        {{- if .Values.prometheus.pvc.storageClassName }}
-        storageClassName: {{ .Values.prometheus.pvc.storageClassName }}
+        {{- with .Values.prometheus.persistence.storageClass | default .Values.global.defaultStorageClass }}
+        storageClassName: {{ . }}
         {{- end }}
         accessModes:
-          {{- toYaml .Values.prometheus.pvc.accessModes | nindent 10 }}
+          {{- toYaml .Values.prometheus.persistence.accessModes | nindent 10 }}
         resources:
           requests:
-            storage: {{ .Values.prometheus.pvc.storage }}
+            storage: {{ .Values.prometheus.persistence.size }}
   {{- end }}
   scrapeInterval: 10s
   scrapeTimeout: 5s

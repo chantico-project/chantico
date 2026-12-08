@@ -1,17 +1,5 @@
 {{- if and .Values.gateway.enabled (.Capabilities.APIVersions.Has "gateway.networking.k8s.io/v1/HTTPRoute") }}
-{{- $grafana := index .Values "kube-prometheus-stack" "grafana" }}
-{{- $backends := dict }}
-{{- if and .Values.prometheus.useOperator $grafana.enabled }}
-{{- $_ := set $backends "grafana" (dict "service" "chantico-grafana" "port" 3000) }}
-{{- end }}
-{{- $_ := set $backends "filebrowser" (dict "service" "chantico-filebrowser" "port" 80) }}
-{{- if (index .Values "visualisationWebapp").enabled }}
-{{- $_ := set $backends "visualisationWebapp" (dict "service" "chantico-visualisation-webapp" "port" 80) }}
-{{- end }}
-{{- $_ := set $backends "prometheus" (dict "service" "chantico-prometheus" "port" 9090 "hostRequired" true) }}
-{{- if .Values.victoriaMetrics.enabled }}
-{{- $_ := set $backends "victoriaMetrics" (dict "service" "chantico-victoriametrics" "port" 8428 "hostRequired" true) }}
-{{- end }}
+{{- $backends := include "chantico.routeBackends" . | fromYaml }}
 {{- range $name, $backend := $backends }}
 {{- $route := index $.Values.gateway.routes $name }}
 {{- if $route.enabled }}
