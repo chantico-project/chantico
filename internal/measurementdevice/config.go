@@ -7,6 +7,7 @@ import (
 
 	"chantico/internal/filestore"
 	img "chantico/internal/images"
+	"chantico/internal/k8s"
 	vol "chantico/internal/volumes"
 	"fmt"
 	"os"
@@ -45,9 +46,13 @@ func BuildGeneratorJob(measurementDevice *chantico.MeasurementDevice) (*batchv1.
 	const generatorVolumeName = "generator-config"
 	fs := filestore.VolumeFileStore{Root: podMountPath}
 
+	serviceAccountName := "snmp-uploader"
 	generatorDir := fs.Resolve(GeneratorSubDir)
 	generatorPath := path.Join(generatorDir, GeneratorConfigKey)
 	mibsDir := fs.Resolve(MibsSubDir)
+	sharedDir := fs.Resolve("shared")
+	sharedVolumeName := "sharedvolume"
+	outputFile := path.Join(sharedDir, SnmpConfigKey)
 	outputPath := fs.Resolve(GeneratorOutputPath(measurementDevice))
 	script := `set -eu
 umask 077
@@ -59,6 +64,8 @@ exec /bin/generator "$@"`
 	uid := int64(os.Getuid())
 	gid := int64(os.Getgid())
 	runAsNonRoot := uid != 0
+
+	configMapName := measurementDevice.GetName() + "-snmp"
 
 	job := &batchv1.Job{
 		ObjectMeta: metav1.ObjectMeta{
@@ -76,7 +83,7 @@ exec /bin/generator "$@"`
 					Labels: map[string]string{vol.DataVolumeLabel: claim},
 				},
 				Spec: corev1.PodSpec{
-					AutomountServiceAccountToken: ptr.To(false),
+					AutomountServiceAccountToken: ptr.To(true),
 					Affinity:                     vol.DataVolumeAffinity(claim),
 					SecurityContext: &corev1.PodSecurityContext{
 						RunAsNonRoot: &runAsNonRoot,
@@ -87,7 +94,8 @@ exec /bin/generator "$@"`
 							Type: corev1.SeccompProfileTypeRuntimeDefault,
 						},
 					},
-					Containers: []corev1.Container{
+					ServiceAccountName: serviceAccountName,
+					InitContainers: []corev1.Container{
 						{
 							Name:  "snmp-generator",
 							Image: img.SnmpGenerator,
@@ -97,7 +105,7 @@ exec /bin/generator "$@"`
 							Args: []string{
 								path.Dir(outputPath),
 								"generate",
-								"--output-path", outputPath,
+								"--output-path", outputFile,
 								"--generator-path", generatorPath,
 								"--mibs-dir", mibsDir,
 							},
@@ -114,6 +122,11 @@ exec /bin/generator "$@"`
 									ReadOnly:  true,
 								},
 								{
+									Name:      sharedVolumeName,
+									MountPath: sharedDir,
+									ReadOnly:  false,
+								},
+								{
 									Name:      vol.ChanticoVolumeMount,
 									MountPath: fs.Resolve(GeneratorOutputSubDir),
 									SubPath:   path.Clean(GeneratorOutputSubDir),
@@ -121,13 +134,44 @@ exec /bin/generator "$@"`
 							},
 						},
 					},
+					Containers: []corev1.Container{
+						{
+							Name:  "snmp-uploader",
+							Image: "bitnami/kubectl:latest",
+							Command: []string{
+								"/bin/sh", "-c", fmt.Sprintf(
+									"kubectl create configmap %s --from-file=%s --dry-run=client -o yaml | kubectl label --local -f - %s=%s -o yaml | kubectl apply -f -",
+									configMapName,
+									outputFile,
+									k8s.ConfigMapTypeLabelKey,
+									k8s.ConfigMapTypeValueSNMPFragment,
+								),
+							},
+							// Args: []string{
+							// 	"kubectl", "create", "configmap", configMapName, "--from-file=" + outputFile, "--dry-run=client", "-o", "yaml", "|", "kubectl", "apply", "-f", "-",
+							// },
+							VolumeMounts: []corev1.VolumeMount{
+								{
+									Name:      sharedVolumeName,
+									MountPath: sharedDir,
+									ReadOnly:  false,
+								},
+							},
+						},
+					},
 					Volumes: []corev1.Volume{
+						{
+							Name: sharedVolumeName,
+							VolumeSource: corev1.VolumeSource{
+								EmptyDir: &corev1.EmptyDirVolumeSource{},
+							},
+						},
 						volume,
 						{
 							Name: generatorVolumeName,
 							VolumeSource: corev1.VolumeSource{
-								ConfigMap: &corev1.ConfigMapVolumeSource{
-									LocalObjectReference: corev1.LocalObjectReference{Name: GeneratorConfigMapName(measurementDevice.GetName())},
+								Secret: &corev1.SecretVolumeSource{
+									SecretName: GeneratorConfigMapName(measurementDevice.GetName()),
 								},
 							},
 						},
