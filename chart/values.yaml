@@ -1,5 +1,6 @@
 ## Global parameters shared by the Chantico components
 global:
+  # Setting the global image registry also affects subcharts. Only set this if you want to override the default registry for all images.
   imageRegistry: ""
   imagePullSecrets: []
   defaultStorageClass: ""
