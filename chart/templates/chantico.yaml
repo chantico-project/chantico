@@ -1,4 +1,4 @@
-{{- if and .Values.controller.include .Values.controller.image.repository }}
+{{- if and .Values.controller.enabled .Values.controller.image.repository }}
 apiVersion: v1
 kind: ServiceAccount
 metadata:
@@ -23,30 +23,32 @@ spec:
     metadata:
       labels:
         control-plane: controller-manager
-        chantico-project.github.io/data-volume: {{ .Values.persistentVolumeClaimName | quote }}
+        chantico-project.github.io/data-volume: {{ .Values.global.persistentVolumeClaimName | quote }}
       annotations:
         kubectl.kubernetes.io/default-container: manager
     spec:
-      {{- if has "ReadWriteOnce" .Values.pvc.accessModes }}
+      {{- if has "ReadWriteOnce" .Values.persistence.accessModes }}
       affinity:
         podAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
             - labelSelector:
                 matchLabels:
-                  chantico-project.github.io/data-volume: {{ .Values.persistentVolumeClaimName | quote }}
+                  chantico-project.github.io/data-volume: {{ .Values.global.persistentVolumeClaimName | quote }}
               topologyKey: kubernetes.io/hostname
       {{- end }}
+      {{- if .Values.podSecurityContext.enabled }}
       securityContext:
         runAsNonRoot: true
-        runAsUser: {{ .Values.securityContext.runAsUser }}
-        runAsGroup: {{ .Values.securityContext.runAsGroup }}
-        fsGroup: {{ .Values.securityContext.runAsGroup }}
+        runAsUser: {{ .Values.podSecurityContext.runAsUser }}
+        runAsGroup: {{ .Values.podSecurityContext.runAsGroup }}
+        fsGroup: {{ .Values.podSecurityContext.fsGroup }}
         seccompProfile:
           type: RuntimeDefault
+      {{- end }}
       containers:
         - name: manager
-          image: "{{ .Values.controller.image.repository }}:{{ .Values.controller.image.tag | default .Chart.AppVersion }}"
-          imagePullPolicy: IfNotPresent
+          image: "{{ include "chantico.image" (dict "image" .Values.controller.image "global" .Values.global "defaultTag" .Chart.AppVersion) }}"
+          imagePullPolicy: {{ .Values.controller.image.pullPolicy }}
           command:
             - /manager
           args:
@@ -56,7 +58,7 @@ spec:
             - name: CHANTICO_DATA_PATH
               value: "/data"
             - name: CHANTICO_PERSISTENT_VOLUME_CLAIM_NAME
-              value: {{ .Values.persistentVolumeClaimName | quote }}
+              value: {{ .Values.global.persistentVolumeClaimName | quote }}
             - name: CHANTICO_NAMESPACE
               value: {{ .Release.Namespace | quote }}
             - name: CHANTICO_WATCH_NAMESPACE
@@ -101,10 +103,12 @@ spec:
       volumes:
         - name: chantico-volume
           persistentVolumeClaim:
-            claimName: {{ .Values.persistentVolumeClaimName | quote }}
-      {{- if .Values.imagePullSecretName }}
+            claimName: {{ .Values.global.persistentVolumeClaimName | quote }}
+      {{- with concat (.Values.global.imagePullSecrets | default list) (.Values.controller.image.pullSecrets | default list) }}
       imagePullSecrets:
-        - name: {{ .Values.imagePullSecretName }}
+        {{- range . }}
+        - name: {{ . }}
+        {{- end }}
       {{- end }}
       serviceAccountName: chantico-controller-manager
       terminationGracePeriodSeconds: 10

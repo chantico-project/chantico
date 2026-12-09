@@ -17,10 +17,12 @@ spec:
     {{- end }}
   ports:
     - protocol: TCP
-      port: 9090
+      port: {{ .Values.prometheus.service.ports.http }}
       targetPort: 9090
       {{- if eq .Values.prometheus.service.type "NodePort" }}
-      nodePort: 30001
+      {{- with .Values.prometheus.service.nodePorts.http }}
+      nodePort: {{ . }}
+      {{- end }}
       {{- end }}
 ---
 apiVersion: monitoring.coreos.com/v1
@@ -30,7 +32,31 @@ metadata:
   namespace: {{ .Release.Namespace }}
 spec:
   serviceAccountName: prometheus
-  retention: {{ .Values.prometheusRetention }}
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: {{ .Values.prometheus.securityContext.runAsUser }}
+    runAsGroup: {{ .Values.prometheus.securityContext.runAsGroup }}
+    fsGroup: {{ .Values.prometheus.securityContext.fsGroup }}
+  {{- with .Values.global.imagePullSecrets }}
+  imagePullSecrets:
+    {{- range . }}
+    - name: {{ . }}
+    {{- end }}
+  {{- end }}
+  retention: {{ .Values.global.prometheusRetention }}
+  {{- if .Values.prometheus.persistence.enabled }}
+  storage:
+    volumeClaimTemplate:
+      spec:
+        {{- with .Values.prometheus.persistence.storageClass | default .Values.global.defaultStorageClass }}
+        storageClassName: {{ . }}
+        {{- end }}
+        accessModes:
+          {{- toYaml .Values.prometheus.persistence.accessModes | nindent 10 }}
+        resources:
+          requests:
+            storage: {{ .Values.prometheus.persistence.size }}
+  {{- end }}
   scrapeInterval: 10s
   scrapeTimeout: 5s
   evaluationInterval: 5s
@@ -55,7 +81,7 @@ spec:
     matchLabels:
       kubernetes.io/metadata.name: {{ $watchNamespace }}
     {{- end }}
-  {{- if .Values.victoriaMetrics.include }}
+  {{- if .Values.victoriaMetrics.enabled }}
   remoteWrite:
     - url: http://chantico-victoriametrics:8428/api/v1/write
   {{- end }}

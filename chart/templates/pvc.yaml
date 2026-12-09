@@ -1,19 +1,19 @@
-{{- if .Values.pvc.include }}
+{{- if .Values.persistence.enabled }}
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ .Values.persistentVolumeClaimName }}
+  name: {{ .Values.global.persistentVolumeClaimName }}
   namespace: {{ .Release.Namespace }}
 spec:
-  {{- if .Values.pvc.volumeName }}
-  volumeName: {{ .Values.pvc.volumeName }}
+  {{- if .Values.persistence.volumeName }}
+  volumeName: {{ .Values.persistence.volumeName }}
   {{- end }}
-  {{- if .Values.pvc.storageClassName }}
-  storageClassName: {{ .Values.pvc.storageClassName }}
+  {{- with .Values.persistence.storageClass | default .Values.global.defaultStorageClass }}
+  storageClassName: {{ . }}
   {{- end }}
   accessModes:
-    {{- toYaml .Values.pvc.accessModes | nindent 4 }}
+    {{- toYaml .Values.persistence.accessModes | nindent 4 }}
   resources:
     requests:
-      storage: {{ .Values.pvc.storage }}
+      storage: {{ .Values.persistence.size }}
 {{- end }}

@@ -1,0 +1,39 @@
+{{- if and .Values.gateway.enabled (.Capabilities.APIVersions.Has "gateway.networking.k8s.io/v1/HTTPRoute") }}
+{{- $backends := include "chantico.routeBackends" . | fromYaml }}
+{{- range $name, $backend := $backends }}
+{{- $route := index $.Values.gateway.routes $name }}
+{{- if $route.enabled }}
+{{- $hostnames := $route.hostnames | default $.Values.gateway.hostnames }}
+{{- if and $backend.hostRequired (not $route.hostnames) }}
+{{- fail (printf "gateway.routes.%s.hostnames is required, it cannot be served from a sub path" $name) }}
+{{- end }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: chantico-{{ $name | kebabcase }}
+  namespace: {{ $.Release.Namespace }}
+  {{- with $.Values.gateway.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- with $.Values.gateway.parentRefs }}
+  parentRefs:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- with $hostnames }}
+  hostnames:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: {{ $route.path | quote }}
+      backendRefs:
+        - name: {{ $backend.service }}
+          port: {{ $backend.port }}
+{{- end }}
+{{- end }}
+{{- end }}

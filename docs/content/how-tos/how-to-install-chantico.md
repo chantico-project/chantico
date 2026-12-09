@@ -16,7 +16,7 @@ helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico
 
 - The command above installs the latest version of Chantico. See available [chart versions](https://github.com/chantico-project/chantico/pkgs/container/charts%2Fchantico). Also check out the [releases](https://github.com/chantico-project/chantico/releases) or the [changelog](/technical/changelog.md) on the documentation website for the list of changes throughout the version history.
 
-- Inspect the [values.yaml](https://github.com/chantico-project/chantico/blob/main/chart/values.yaml) file to see what parameters can be provided. For example, excluding the Chantico controller from the installation can be done with `--set controller.include=false`.
+- Inspect the [values.yaml](https://github.com/chantico-project/chantico/blob/main/chart/values.yaml) file to see what parameters can be provided. For example, excluding the Chantico controller from the installation can be done with `--set controller.enabled=false`.
 
 ## Upgrading using OCI Registry
 
@@ -43,28 +43,44 @@ See [Prometheus Operator integration](/technical/prometheus-operator.md) for det
 The Chantico chart creates two persistent volumes:
 
 - `pvc`: claim with data shared by the controller, SNMP generator jobs, filebrowser and Prometheus.
-- `victoriaMetrics.pvc`: settings of the claim template of the VictoriaMetrics StatefulSet.
+- `victoriaMetrics.persistence`: settings of the claim template of the VictoriaMetrics StatefulSet.
 
-By default, both claims use the default storage class of the cluster. Override `storageClassName` when installing or upgrading Chantico. Each block also accepts `storage`, `accessModes` and `volumeName`.
+By default, both claims use the default storage class of the cluster. Override `storageClass` when installing or upgrading Chantico. Each block also accepts `size`, `accessModes` and `volumeName`.
 
 ```bash
 helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico --create-namespace \
-  --set pvc.storageClassName="STORAGE_CLASS_NAME"
+  --set persistence.storageClass="STORAGE_CLASS_NAME"
 ```
 
-The shared claim name is configured with `persistentVolumeClaimName`. To use an existing claim, set its name and disable creation with `pvc.include=false`. Disabling creation does not disable the volume mount.
+The shared claim name is configured with `global.persistentVolumeClaimName`. To use an existing claim, set its name and disable creation with `persistence.enabled=false`.
+
+### Global parameters
+The `global` section applies to all Chantico components:
+
+- `global.imageRegistry` replaces the registry host of all image repositories, for example to use a mirror of the images in a private registry.
+- `global.imagePullSecrets` lists the names of the secrets used to pull images from a private registry.
+- `global.defaultStorageClass` is used by the claims that do not set a `storageClass` of their own.
+
+### Image parameters
+Each component has an `image` block with `registry`, `repository`, `tag`, `digest`, `pullPolicy` and `pullSecrets`. A non-empty `digest` is used instead of the `tag`. Pull secrets from `global.imagePullSecrets` are combined with the ones of the component. `global.imageRegistry`, when set, takes precedence over the `registry` of each component. The `initImage` of `filebrowser` and the `vmalert` image of `victoriaMetrics` are configured the same way.
+
+```bash
+helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico --create-namespace \
+  --set controller.image.digest="sha256:DIGEST" \
+  --set controller.image.pullSecrets[0]="controller-pull-secret"
+```
 
 ### VictoriaMetrics storage
 
-VictoriaMetrics runs as a StatefulSet that creates its own claim, `chantico-volume-mount-chantico-victoriametrics-0`, from a claim template. Set a different storage class or size with `victoriaMetrics.pvc`.
+VictoriaMetrics runs as a StatefulSet that creates its own claim, `chantico-volume-mount-chantico-victoriametrics-0`, from a claim template. Set a different storage class or size with `victoriaMetrics.persistence`.
 
 ```bash
 helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico --create-namespace \
-  --set victoriaMetrics.pvc.storageClassName="STORAGE_CLASS_NAME" \
-  --set victoriaMetrics.pvc.storage="10Gi"
+  --set victoriaMetrics.persistence.storageClass="STORAGE_CLASS_NAME" \
+  --set victoriaMetrics.persistence.size="10Gi"
 ```
 
-To bind the claim to a specific existing volume, set `victoriaMetrics.pvc.volumeName`. The claim is not removed when the StatefulSet or release is deleted, so VictoriaMetrics data is kept. VictoriaMetrics stores its data in the `victoria-metrics/` directory of its claim.
+Set `victoriaMetrics.persistence.enabled=false` to use an `emptyDir` instead, which is cleared on restart. The claim is not removed when the StatefulSet or release is deleted, so VictoriaMetrics data is kept. VictoriaMetrics stores its data in the `victoria-metrics/` directory of its claim.
 
 You can list the storage classes available on your cluster with kubectl.
 
@@ -72,13 +88,57 @@ You can list the storage classes available on your cluster with kubectl.
 kubectl get storageclass
 ```
 
+### Prometheus storage
+
+Prometheus stores its timeseries database on a claim created by the Prometheus Operator from `prometheus.persistence`, so the data survives pod restarts. 
+
+Set a different storage class or size with `prometheus.persistence.storageClass` and `prometheus.persistence.size`.
+
+Using Prometheus without an attached claim is also possible, by using `prometheus.persistence.enabled=false`, which then falls back to an `emptyDir` that is cleared on restart.
+
 ### Multi-node clusters
 
 With the default `ReadWriteOnce` access mode, the shared volume can only be attached to one node. The chart and the controller therefore schedule all pods that use it, including SNMP generator jobs and Prometheus, on the same node. Required pod affinity selects pods using the same claim in the same namespace and uses `kubernetes.io/hostname` as the topology key.
 
 VictoriaMetrics has its own claim and no affinity to the shared volume, so it can run on a different node.
 
-Use a CSI storage class for multi-node deployments. The chart's optional `hostPath` PV remains intended for single-node development.
+Use a CSI storage class for multi-node deployments. The `hostPath` PV is not part of the chart; it only exists in the local development environment (`dev/k8s/pv.yaml`).
+
+## Exposing services with the Gateway API
+
+The chart can expose Grafana, the filebrowser and the visualisation webapp through [Gateway API](https://gateway-api.sigs.k8s.io/) `HTTPRoute` resources. This requires a cluster with the Gateway API CRDs and a `Gateway`. Routes are only rendered when `gateway.enabled=true` and the `gateway.networking.k8s.io/v1` API is available.
+
+```bash
+helm upgrade --install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico \
+  --set gateway.enabled=true \
+  --set gateway.parentRefs[0].name=my-gateway \
+  --set gateway.parentRefs[0].namespace=gateway-system \
+  --set gateway.hostnames[0]=chantico.example.com
+```
+
+Each service is routed on a path prefix configured in `gateway.routes.<name>.path` and can be switched off with `gateway.routes.<name>.enabled=false`. The filebrowser is started with a matching base URL. Grafana must be configured to serve from its sub path, for example with `--set 'kube-prometheus-stack.grafana.grafana\.ini.server.root_url=http://localhost:8080/grafana/'` and `--set 'kube-prometheus-stack.grafana.grafana\.ini.server.serve_from_sub_path=true'`.
+
+Prometheus and VictoriaMetrics can be routed as well (`gateway.routes.prometheus` and `gateway.routes.victoriaMetrics`, both disabled by default). They have no authentication and they do not work from a sub path, so they require a dedicated hostname:
+
+```bash
+  --set gateway.routes.prometheus.enabled=true \
+  --set gateway.routes.prometheus.hostnames[0]=prometheus.example.com
+```
+
+## Exposing services with an Ingress
+
+Alternatively, the same services can be exposed through an [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/), with one Ingress per route. Ingresses are only rendered when `ingress.enabled=true`. Set `ingress.className` to the IngressClass of your ingress controller and optionally add TLS:
+
+```bash
+helm upgrade --install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico \
+  --set ingress.enabled=true \
+  --set ingress.className=nginx \
+  --set ingress.hostnames[0]=chantico.example.com \
+  --set ingress.tls[0].hosts[0]=chantico.example.com \
+  --set ingress.tls[0].secretName=chantico-tls
+```
+
+Routes are configured in `ingress.routes.<name>` in the same way as `gateway.routes`, including their path prefix, `enabled` flag and `hostnames`. Grafana, the filebrowser base URL and the restrictions for Prometheus and VictoriaMetrics apply as described above. A TLS entry is added to a route's Ingress only when one of its hosts matches the route hostnames.
 
 ## Watching resources in different namespaces
 

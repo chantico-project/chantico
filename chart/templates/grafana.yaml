@@ -48,9 +48,11 @@ spec:
 {{ include "grafana.selectorLabels" (index .Subcharts "kube-prometheus-stack").Subcharts.grafana | indent 4 }}
   ports:
     - protocol: TCP
-      port: 3000
+      port: {{ .Values.grafana.service.ports.http }}
       targetPort: 3000
       {{- if eq $grafana.service.type "NodePort" }}
-      nodePort: 30004
+      {{- with .Values.grafana.service.nodePorts.http }}
+      nodePort: {{ . }}
+      {{- end }}
       {{- end }}
 {{- end }}

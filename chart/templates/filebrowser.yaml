@@ -1,3 +1,9 @@
+{{- $basePath := "" }}
+{{- if and .Values.gateway.enabled .Values.gateway.routes.filebrowser.enabled }}
+{{- $basePath = .Values.gateway.routes.filebrowser.path }}
+{{- else if and .Values.ingress.enabled .Values.ingress.routes.filebrowser.enabled }}
+{{- $basePath = .Values.ingress.routes.filebrowser.path }}
+{{- end }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -12,27 +18,36 @@ spec:
     metadata:
       labels:
         app: chantico-filebrowser
-        chantico-project.github.io/data-volume: {{ .Values.persistentVolumeClaimName | quote }}
+        chantico-project.github.io/data-volume: {{ .Values.global.persistentVolumeClaimName | quote }}
     spec:
-      {{- if has "ReadWriteOnce" .Values.pvc.accessModes }}
+      {{- if has "ReadWriteOnce" .Values.persistence.accessModes }}
       affinity:
         podAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
             - labelSelector:
                 matchLabels:
-                  chantico-project.github.io/data-volume: {{ .Values.persistentVolumeClaimName | quote }}
+                  chantico-project.github.io/data-volume: {{ .Values.global.persistentVolumeClaimName | quote }}
               topologyKey: kubernetes.io/hostname
       {{- end }}
+      {{- if .Values.podSecurityContext.enabled }}
       securityContext:
         runAsNonRoot: true
-        runAsUser: {{ .Values.securityContext.runAsUser }}
-        runAsGroup: {{ .Values.securityContext.runAsGroup }}
-        fsGroup: {{ .Values.securityContext.runAsGroup }}
+        runAsUser: {{ .Values.podSecurityContext.runAsUser }}
+        runAsGroup: {{ .Values.podSecurityContext.runAsGroup }}
+        fsGroup: {{ .Values.podSecurityContext.fsGroup }}
         seccompProfile:
           type: RuntimeDefault
+      {{- end }}
+      {{- with concat (.Values.global.imagePullSecrets | default list) (.Values.filebrowser.image.pullSecrets | default list) (.Values.filebrowser.initImage.pullSecrets | default list) | uniq }}
+      imagePullSecrets:
+        {{- range . }}
+        - name: {{ . }}
+        {{- end }}
+      {{- end }}
       initContainers:
       - name: structure-initialization
-        image: docker.io/library/busybox:1.36.1-glibc
+        image: "{{ include "chantico.image" (dict "image" .Values.filebrowser.initImage "global" .Values.global "defaultTag" "") }}"
+        imagePullPolicy: {{ .Values.filebrowser.initImage.pullPolicy }}
         command: ["/bin/sh", "-c", "mkdir -p /srv/snmp/mibs"]
         securityContext:
           allowPrivilegeEscalation: false
@@ -47,7 +62,8 @@ spec:
           mountPath: /srv
       containers:
       - name: filebrowser
-        image: docker.io/filebrowser/filebrowser:v2.32.2
+        image: "{{ include "chantico.image" (dict "image" .Values.filebrowser.image "global" .Values.global "defaultTag" .Chart.AppVersion) }}"
+        imagePullPolicy: {{ .Values.filebrowser.image.pullPolicy }}
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
@@ -67,11 +83,11 @@ spec:
         - |
           /filebrowser config init --database /srv/.filebrowser.db;
           /filebrowser users add admin admin --database /srv/.filebrowser.db;
-          /filebrowser --database /srv/.filebrowser.db
+          /filebrowser --database /srv/.filebrowser.db{{ if and $basePath (ne $basePath "/") }} --baseurl {{ $basePath | quote }}{{ end }}
       volumes:
       - name: chantico-volume-mount
         persistentVolumeClaim:
-          claimName: {{ .Values.persistentVolumeClaimName }}
+          claimName: {{ .Values.global.persistentVolumeClaimName }}
 ---
 apiVersion: v1
 kind: Service
@@ -84,9 +100,11 @@ spec:
     app: chantico-filebrowser
   ports:
     - protocol: TCP
-      port: 80
+      port: {{ .Values.filebrowser.service.ports.http }}
       {{- if eq .Values.filebrowser.service.type "NodePort" }}
-      nodePort: 30000
+      {{- with .Values.filebrowser.service.nodePorts.http }}
+      nodePort: {{ . }}
+      {{- end }}
       {{- else }}
       targetPort: 80    
       {{- end }}

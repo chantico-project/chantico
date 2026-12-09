@@ -1,6 +1,12 @@
-persistentVolumeClaimName: chantico-persistent-volume-claim
-prometheusRetention: 5h
-
+## Global parameters shared by the Chantico components
+global:
+  # Setting the global image registry also affects subcharts. Only set this if you want to override the default registry for all images.
+  imageRegistry: ""
+  imagePullSecrets: []
+  defaultStorageClass: ""
+  persistentVolumeClaimName: chantico-persistent-volume-claim
+  prometheusRetention: 5h
+  
 # These are overrides of the default kube prometheus stack values
 # Required to disable the default kube prometheus stack components that are not needed for Chantico
 # When updating the dependency, be sure to check the default values of the kube prometheus stack and adjust overrides accordingly
@@ -69,60 +75,189 @@ kube-prometheus-stack:
       enabled: false
     serviceMonitor:
       selfMonitor: false
-imagePullSecretName: "" # Set if pulled from private registry, otherwise leave empty
 controller:
-  include: true
+  enabled: true
   image:
-    repository: "ghcr.io/chantico-project/images/chantico"
-    tag: "" # defaults to Chart.version
+    registry: ghcr.io
+    repository: chantico-project/images/chantico
+    tag: "" # defaults to Chart.AppVersion
+    digest: "" # takes precedence over tag when set
+    pullPolicy: IfNotPresent
+    pullSecrets: []
   watchNamespace: "" # defaults to the namespace of the release, "*" to watch resources in all namespaces
+# Settings of the chantico-grafana Service, its type is set by kube-prometheus-stack.grafana.service.type
+grafana:
+  service:
+    ports:
+      http: 3000
+    nodePorts:
+      http: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
 snmp:
+  image:
+    registry: docker.io
+    repository: ricardbejarano/snmp_exporter
+    tag: "0.26.0"
+    digest: ""
+    pullPolicy: IfNotPresent
+    pullSecrets: []
   service:
     type: "ClusterIP"
+    ports:
+      http: 9116
+    nodePorts:
+      http: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
 filebrowser:
+  image:
+    registry: docker.io
+    repository: filebrowser/filebrowser
+    tag: "v2.32.2"
+    digest: ""
+    pullPolicy: IfNotPresent
+    pullSecrets: []
+  # Image of the init container that creates the directory structure on the shared volume
+  initImage:
+    registry: docker.io
+    repository: library/busybox
+    tag: "1.36.1-glibc"
+    digest: ""
+    pullPolicy: IfNotPresent
+    pullSecrets: []
   service:
     type: "ClusterIP"
+    ports:
+      http: 80
+    nodePorts:
+      http: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
 prometheus:
   useOperator: true
-  service:
-    type: "ClusterIP"
-victoriaMetrics:
-  include: true
-  # Long-term retention period (e.g. 12 months)
-  retention: 12
-  # VictoriaMetrics data directory, backed directly by its PVC
-  storagePath: /victoria-metrics-data
-  # Settings of the claim template of the StatefulSet
-  pvc:
-    storageClassName: "" # empty uses the cluster default storage class
-    storage: 3Gi
+  # Pod security context; fsGroup ensures the PVC mounted at /prometheus is writable
+  securityContext:
+    runAsUser: 65534 # nobody, the user the Prometheus image runs as
+    runAsGroup: 65534
+    fsGroup: 65534
+  persistence:
+    enabled: true
+    storageClass: "" # empty uses the global default storage class
     accessModes:
       - ReadWriteOnce
+    size: 3Gi
   service:
     type: "ClusterIP"
-visualisationWebapp:
-  include: false
+    ports:
+      http: 9090
+    nodePorts:
+      http: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
+victoriaMetrics:
+  enabled: true
   image:
-    repository: "ghcr.io/chantico-project/images/chantico-visualisation-webapp"
-    tag: "" # defaults to Chart.version
+    registry: docker.io
+    repository: victoriametrics/victoria-metrics
+    tag: "v1.115.0"
+    digest: ""
     pullPolicy: IfNotPresent
+    pullSecrets: []
+  # vmalert evaluates the recording rules against VictoriaMetrics
+  vmalert:
+    image:
+      registry: docker.io
+      repository: victoriametrics/vmalert
+      tag: "v1.115.0"
+      digest: ""
+      pullPolicy: IfNotPresent
+      pullSecrets: []
+  # Long-term retention period (e.g. 12 months)
+  retention: 12
+  # VictoriaMetrics data directory, backed by its claim when persistence is enabled
+  storagePath: /victoria-metrics-data
+  persistence:
+    enabled: true
+    storageClass: "" # empty uses the global default storage class
+    accessModes:
+      - ReadWriteOnce
+    size: 3Gi
   service:
     type: "ClusterIP"
-pv:
-  include: false
-  name: chantico-persistent-volume
-  storage: "" # should probably match the pvc
-  storageClassName: ""
-  hostPath:
-    path: "/data/chantico-persistent-volume"
+    ports:
+      http: 8428
+    nodePorts:
+      http: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
+visualisationWebapp:
+  enabled: false
+  image:
+    registry: ghcr.io
+    repository: chantico-project/images/chantico-visualisation-webapp
+    tag: "" # defaults to Chart.AppVersion
+    digest: ""
+    pullPolicy: IfNotPresent
+    pullSecrets: []
+  service:
+    type: "ClusterIP"
+    ports:
+      http: 80
+    nodePorts:
+      http: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
+persistence:
+  enabled: true
+  storageClass: "" # empty uses the cluster default storage class
+  volumeName: "" # optionally bind the claim to an existing PersistentVolume
+  size: 3Gi
   accessModes:
     - ReadWriteOnce
-pvc:
-  include: true
-  storageClassName: "" # empty uses the cluster default storage class
-  storage: 3Gi
-  accessModes:
-    - ReadWriteOnce
-securityContext:
+podSecurityContext:
+  enabled: true
   runAsUser: 1000
   runAsGroup: 1000
+  fsGroup: 1000
+# Expose Chantico user interfaces through the Kubernetes Gateway API (successor of Ingress).
+gateway:
+  enabled: false
+  annotations: {}
+  # Gateway(s) to attach the routes to, e.g. [{name: my-gateway, namespace: gateway-system}]
+  parentRefs: []
+  # Hostnames the routes match on, empty matches all hostnames. A route can override them with routes.<name>.hostnames
+  hostnames: []
+  routes:
+    grafana:
+      enabled: true
+      path: /grafana
+    filebrowser:
+      enabled: true
+      path: /filebrowser
+    visualisationWebapp:
+      enabled: true
+      path: /
+    # Prometheus and VictoriaMetrics do not work from a sub path. Also add appropriate security policy.
+    prometheus:
+      enabled: false
+      path: /
+      hostnames: [] # required when enabled.
+    victoriaMetrics:
+      enabled: false
+      path: /
+      hostnames: [] # required when enabled.
+# Expose Chantico user interfaces through Ingress (networking.k8s.io/v1). One Ingress is rendered per enabled route.
+ingress:
+  enabled: false
+  className: "" # name of the IngressClass, empty uses the cluster default
+  annotations: {}
+  tls: []
+  # Hostnames the Ingresses match on, empty matches all hostnames. A route can override them with routes.<name>.hostnames
+  hostnames: []
+  routes:
+    grafana:
+      enabled: true
+      path: /grafana # requires Grafana to serve from this sub path (see gateway.routes.grafana)
+    filebrowser:
+      enabled: true
+      path: /filebrowser
+    visualisationWebapp:
+      enabled: true
+      path: /
+    prometheus:
+      enabled: false
+      path: /
+      hostnames: [] # required when enabled.
+    victoriaMetrics:
+      enabled: false
+      path: /
+      hostnames: [] # required when enabled.
