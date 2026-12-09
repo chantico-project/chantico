@@ -1,0 +1,64 @@
+name: CodeQL
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    # Weekly on Monday at 04:17 UTC
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: actions
+            build-mode: none
+          - language: javascript-typescript
+            build-mode: none
+          - language: go
+            build-mode: manual
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - if: matrix.language == 'go'
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version: "1.27"
+
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+
+      # CodeQL extracts the Go files that this traced command compiles: all
+      # packages of the root module (./...), including those without tests,
+      # plus their _test.go files because the command is `go test` rather
+      # than `go build`. -run='^$' compiles the tests without running any.
+      # It is set via GOFLAGS because the extractor passes command line flags
+      # on to `go list`, which rejects test flags but ignores unknown GOFLAGS.
+      # Modules with their own go.mod are not covered by ./...; add a similar
+      # step with `working-directory: <module dir>` for each module to scan.
+      # tools/ is left out on purpose: it only imports tools behind a build tag.
+      - name: Build Go code
+        if: matrix.language == 'go'
+        env:
+          GOFLAGS: "-run=^$"
+        run: go test ./...
+
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:${{ matrix.language }}
