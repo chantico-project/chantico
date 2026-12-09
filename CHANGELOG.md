@@ -1,3 +1,23 @@
+## 0.30.0 (2026-12-09)
+
+#### Feature
+
+* Helm refactor, move of pv to dev, Gateway/ingress routes and Prometheus PVC (#303) (f6cf9b80)
+
+#### Chores
+
+* **deps:** bump docker/bake-action from 6.10.0 to 7.5.0 (#309) (df838eb9)
+* **deps:** bump golang from 1.26.4 to 1.27.3 (#308) (b711ed7b)
+* **deps:** bump github.com/prometheus/client_golang (#314) (4a1b96b1)
+* **deps:** bump k8s.io/api from 0.37.0 to 0.37.3 (#316) (96647214)
+* **deps:** bump actions/setup-go from 6.5.0 to 7.1.0 (#315) (b7937c81)
+* **deps:** bump https://github.com/golangci/golangci-lint (#313) (e467d34b)
+* **deps:** bump sigs.k8s.io/controller-runtime from 0.25.0 to 0.25.3 (#310) (bc4a25e4)
+* **deps:** bump go.uber.org/zap from 1.27.1 to 1.28.0 (#312) (ca845b66)
+* **deps:** bump actions/checkout from 6.1.0 to 7.0.1 (#311) (f9d9aa89)
+* **deps:** bump go.yaml.in/yaml/v2 from 2.4.4 to 2.4.5 (#307) (7e78dd1d)
+* **deps:** bump goreleaser/goreleaser-action from 7.2.1 to 7.3.0 (#306) (caf4eb2d)
+
 ## 0.29.1 (2026-12-03)
 
 #### Bug Fixes
