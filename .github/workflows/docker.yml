@@ -48,9 +48,11 @@ jobs:
             echo "tag=v$VERSION" >> $GITHUB_OUTPUT
           elif [ -n "$PR" ]; then
             echo "suffix=-pr" >> $GITHUB_OUTPUT
-            echo "tag=pr-$PR" >> $GITHUB_OUTPUT
+            # Keep in sync with the PR chart versions in helm.yml and the Makefile
+            CHART_VERSION=$(sed -nE 's/^version: *//p' chart/Chart.yaml)
+            echo "tag=$CHART_VERSION-pr-$PR" >> $GITHUB_OUTPUT
             if [ -n "$SHA" ]; then
-              echo "sha_tag=pr-$PR-${SHA:0:7}" >> $GITHUB_OUTPUT
+              echo "sha_tag=$CHART_VERSION-pr-$PR-${SHA:0:7}" >> $GITHUB_OUTPUT
             fi
           else
             echo "suffix=" >> $GITHUB_OUTPUT

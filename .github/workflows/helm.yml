@@ -42,6 +42,7 @@ jobs:
             echo "registry=charts" >> $GITHUB_OUTPUT
             echo "versions=$VERSION" >> $GITHUB_OUTPUT
           elif [ -n "$PR" ]; then
+            # Keep in sync with the PR image tags in docker.yml and the Makefile
             CHART_VERSION=$(helm show chart chart/ | sed -nE 's/^version: *//p')
             echo "registry=charts-pr" >> $GITHUB_OUTPUT
             VERSIONS="$CHART_VERSION-pr-$PR"
@@ -66,8 +67,9 @@ jobs:
           helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
           helm dependency build chart/
           helm lint chart/
+          # Setting the app version to the chart version makes the default image tags match the PR images
           for v in $VERSIONS; do
-            helm package chart/ --version "$v" --destination dist
+            helm package chart/ --version "$v" --app-version "$v" --destination dist
           done
 
       - name: Push chart to GHCR

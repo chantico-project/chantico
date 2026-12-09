@@ -33,7 +33,7 @@ jobs:
           # Keep the newest 10 versions
           min-versions-to-keep: 10
 
-          # Match tags like pr-123, keep anything else pushed to these registries
-          ignore-versions: '^(?!pr-).*'
+          # Match tags like 0.0.0-pr-123 or 0.0.0-pr-123-abc1234, keep anything else pushed to these registries
+          ignore-versions: '^(?!\d+\.\d+\.\d+-pr-).*'
 
           token: ${{ secrets.BOT_RELEASE_TOKEN }}
