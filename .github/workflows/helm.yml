@@ -62,10 +62,16 @@ jobs:
         id: package
         env:
           VERSIONS: ${{ steps.meta.outputs.versions }}
+          PR: ${{ inputs.pr }}
         run: |
           make sync-deployment-crds
           helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
           helm dependency build chart/
+          # Replace the image repositories with the PR versions if building for a PR
+          if [ -n "$PR" ]; then
+            # Point the PR chart at the PR image repositories pushed by docker.yml (images/<name>-pr)
+            yq -i '.controller.image.repository += "-pr" | .visualisationWebapp.image.repository += "-pr"' chart/values.yaml
+          fi
           helm lint chart/
           # Setting the app version to the chart version makes the default image tags match the PR images
           for v in $VERSIONS; do
