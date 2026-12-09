@@ -24,3 +24,12 @@ var ManagedResourceLabels = map[string]string{
 	"app.kubernetes.io/managed-by": "chantico",
 	"app.kubernetes.io/part-of":    "chantico",
 }
+
+var ConfigMapTypeLabelKey = "chantico-project.github.io/type"
+
+var ConfigMapTypeValue string
+
+var (
+	ConfigMapTypeValueSNMPFragment = "snmp-fragment"
+	ConfigMapTypeValueMergedSNMP   = "merged-snmp"
+)
