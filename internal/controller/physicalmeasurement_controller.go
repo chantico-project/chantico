@@ -51,6 +51,8 @@ type TargetConfigurer interface {
 type PhysicalMeasurementReconciler struct {
 	client.Client
 	TargetConfigurer TargetConfigurer
+	// Alerting tells whether Alertmanager sends health alerts, so that health conditions are not left Unknown.
+	Alerting bool
 }
 
 func (r *PhysicalMeasurementReconciler) SetupWithManager(mgr ctrl.Manager) error {
@@ -171,7 +173,7 @@ func (r *PhysicalMeasurementReconciler) reconcileTargets(ctx context.Context, ph
 	}
 
 	physicalMeasurement.UpdateStatusCondition(chantico.ConditionApplied, metav1.ConditionTrue, chantico.ReasonReconciled, "Target configuration is up to date")
-	initHealthConditions(physicalMeasurement)
+	initHealthConditions(physicalMeasurement, r.Alerting)
 	return steps.Continue()
 }
 

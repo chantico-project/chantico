@@ -22,7 +22,7 @@ spec:
       name: Reason
       type: string
     - jsonPath: .status.conditions[?(@.type=="RecordingRuleHealthy")].status
-      name: RecordingRuleHealthy
+      name: Recording
       type: string
     - jsonPath: .metadata.creationTimestamp
       name: Age

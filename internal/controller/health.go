@@ -29,12 +29,18 @@ type healthConditionResource interface {
 	UpdateStatusCondition(chantico.ConditionType, metav1.ConditionStatus, chantico.ConditionReason, string)
 }
 
-// initHealthConditions sets missing health conditions to True. Existing ones are left to the alert
-// webhook, so that reconciling a resource does not hide an alert that still fires.
-func initHealthConditions(resource healthConditionResource) {
+// initHealthConditions sets the health conditions to True until alerts arrive, or to Unknown when alerting is
+// disabled. When alerting is enabled, it only sets missing or AlertingDisabled conditions; others are left to the
+// alert webhook, so that reconciling a resource does not hide an alert that still fires.
+func initHealthConditions(resource healthConditionResource, alerting bool) {
 	for _, condition := range resource.HealthConditions() {
-		if meta.FindStatusCondition(resource.GetConditions(), string(condition)) == nil {
-			resource.UpdateStatusCondition(condition, metav1.ConditionTrue, chantico.ReasonReconciled, "No health alert has fired")
+		if !alerting {
+			resource.UpdateStatusCondition(condition, metav1.ConditionUnknown, chantico.ReasonAlertingDisabled, "Alerting is disabled")
+			continue
+		}
+		existing := meta.FindStatusCondition(resource.GetConditions(), string(condition))
+		if existing == nil || existing.Reason == string(chantico.ReasonAlertingDisabled) {
+			resource.UpdateStatusCondition(condition, metav1.ConditionTrue, chantico.ReasonAwaitingAlert, "No health alert has fired")
 		}
 	}
 }

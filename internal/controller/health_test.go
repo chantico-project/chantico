@@ -31,6 +31,7 @@ import (
 
 func TestReconcileTargets_InitializesOnlyMissingHealthConditions(t *testing.T) {
 	_, reconciler := setupPhysicalMeasurementTest(t)
+	reconciler.Alerting = true
 	physicalMeasurement := &chantico.PhysicalMeasurement{
 		ObjectMeta: metav1.ObjectMeta{Name: testPM, Namespace: testNamespace},
 		Spec:       chantico.PhysicalMeasurementSpec{Ip: testIpA, Type: chantico.PhysicalMeasurementTypePrometheusExporter},
@@ -41,8 +42,21 @@ func TestReconcileTargets_InitializesOnlyMissingHealthConditions(t *testing.T) {
 		t.Fatalf("expected Continue, got %v (%v)", res.Action, res.Err)
 	}
 
-	assertPhysicalMeasurementCondition(t, physicalMeasurement, chantico.ConditionScrapeConfigLoaded, metav1.ConditionTrue, chantico.ReasonReconciled)
+	assertPhysicalMeasurementCondition(t, physicalMeasurement, chantico.ConditionScrapeConfigLoaded, metav1.ConditionTrue, chantico.ReasonAwaitingAlert)
 	assertPhysicalMeasurementCondition(t, physicalMeasurement, chantico.ConditionEndpointReachable, metav1.ConditionFalse, chantico.ReasonAlertFiring)
+}
+
+func TestInitHealthConditions_AlertingToggle(t *testing.T) {
+	physicalMeasurement := &chantico.PhysicalMeasurement{}
+	physicalMeasurement.UpdateStatusCondition(chantico.ConditionEndpointReachable, metav1.ConditionFalse, chantico.ReasonAlertFiring, "down")
+
+	initHealthConditions(physicalMeasurement, false)
+	assertPhysicalMeasurementCondition(t, physicalMeasurement, chantico.ConditionScrapeConfigLoaded, metav1.ConditionUnknown, chantico.ReasonAlertingDisabled)
+	assertPhysicalMeasurementCondition(t, physicalMeasurement, chantico.ConditionEndpointReachable, metav1.ConditionUnknown, chantico.ReasonAlertingDisabled)
+
+	initHealthConditions(physicalMeasurement, true)
+	assertPhysicalMeasurementCondition(t, physicalMeasurement, chantico.ConditionScrapeConfigLoaded, metav1.ConditionTrue, chantico.ReasonAwaitingAlert)
+	assertPhysicalMeasurementCondition(t, physicalMeasurement, chantico.ConditionEndpointReachable, metav1.ConditionTrue, chantico.ReasonAwaitingAlert)
 }
 
 func TestControllerPatch_KeepsConcurrentHealthCondition(t *testing.T) {

@@ -196,19 +196,20 @@ overall design.
 
 ### Checking the health
 
-`kubectl get` shows the `RecordingRuleHealthy` condition as a column:
+`kubectl get` shows the `RecordingRuleHealthy` condition as the `RECORDING` 
+column:
 
 ```bash
 kubectl -n chantico get datacenterresources
 ```
 
 ```text
-NAME                                     READY   REASON       RECORDINGRULEHEALTHY   AGE
-datacenterresource-misd-gbm-01           True    Reconciled   True                   3m17s
-datacenterresource-misd-gbm-01-vm-120    True    Reconciled   True                   3m17s
-datacenterresource-misd-gbm-01-vm-121    True    Reconciled   True                   3m17s
-datacenterresource-pdu1                  True    Reconciled   False                  3m17s
-datacenterresource-pdu2                  True    Reconciled   True                   3m17s
+NAME                                     READY   REASON       RECORDING   AGE
+datacenterresource-misd-gbm-01           True    Reconciled   True        3m17s
+datacenterresource-misd-gbm-01-vm-120    True    Reconciled   True        3m17s
+datacenterresource-misd-gbm-01-vm-121    True    Reconciled   True        3m17s
+datacenterresource-pdu1                  True    Reconciled   False       3m17s
+datacenterresource-pdu2                  True    Reconciled   True        3m17s
 ```
 
 `True` means that Prometheus reports no problem with the recording rules of 
@@ -276,7 +277,9 @@ Find a condition by its `type`; `lastTransitionTime` is when its status last
 changed. The reason of the `RecordingRuleHealthy` condition tells where its 
 state comes from:
 
-- `Reconciled`: no alert has fired since the controller set the condition.
+- `AwaitingAlert`: no alert has fired since the controller set the condition.
+- `AlertingDisabled`: the condition is `Unknown`, because the controller runs 
+  with alerting disabled.
 - `AlertFiring`: the condition is `False`; the message lists the summaries of 
   the firing alerts.
 - `AlertResolved`: the alerts fired before and are resolved now.

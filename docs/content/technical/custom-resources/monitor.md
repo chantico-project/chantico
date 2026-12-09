@@ -40,23 +40,25 @@ alerts set two health conditions on the resource:
 | `ScrapeConfigLoaded` | Prometheus has no scrape pool for the `ScrapeConfig` for 15 seconds (`ChanticoScrapeConfigNotLoaded`). |
 | `EndpointReachable` | The scrape of the target fails for 25 seconds (`ChanticoEndpointUnreachable`). |
 
-The controller sets both conditions to `True` when they are missing after the 
-`ScrapeConfig` is applied. Afterwards, only alerts change them; see 
+The controller sets both conditions to `True` with reason `AwaitingAlert` when 
+they are missing after the `ScrapeConfig` is applied. Afterwards, only alerts 
+change them; see 
 [health tracking](../prometheus-operator.md#health-tracking).
 
 ### Checking the health
 
-`kubectl get` shows both health conditions as columns:
+`kubectl get` shows both health conditions as columns, `LOADED` for 
+`ScrapeConfigLoaded` and `REACHABLE` for `EndpointReachable`:
 
 ```bash
 kubectl -n chantico get physicalmeasurements
 ```
 
 ```text
-NAME                           READY   REASON       SCRAPECONFIGLOADED   ENDPOINTREACHABLE   AGE
-physicalmeasurement-bm1        True    Reconciled   True                 True                3m17s
-physicalmeasurement-pdu1-out   True    Reconciled   True                 False               3m17s
-physicalmeasurement-pdu2-out   True    Reconciled   True                 True                3m17s
+NAME                           READY   REASON       LOADED   REACHABLE   AGE
+physicalmeasurement-bm1        True    Reconciled   True     True        3m17s
+physicalmeasurement-pdu1-out   True    Reconciled   True     False       3m17s
+physicalmeasurement-pdu2-out   True    Reconciled   True     True        3m17s
 ```
 
 `True` means that Prometheus reports no problem for that condition. `Ready` 
@@ -113,7 +115,7 @@ status:
   - lastTransitionTime: "2026-12-04T12:47:13Z"
     message: No health alert has fired
     observedGeneration: 1
-    reason: Reconciled
+    reason: AwaitingAlert
     status: "True"
     type: ScrapeConfigLoaded
   - lastTransitionTime: "2026-12-04T12:47:13Z"
@@ -129,7 +131,9 @@ alphabetically, so the last condition in the list is not the most recent one.
 Find a condition by its `type`; `lastTransitionTime` is when its status last 
 changed. The reason of a health condition tells where its state comes from:
 
-- `Reconciled`: no alert has fired since the controller set the condition.
+- `AwaitingAlert`: no alert has fired since the controller set the condition.
+- `AlertingDisabled`: the condition is `Unknown`, because the controller runs 
+  with alerting disabled.
 - `AlertFiring`: the condition is `False`; the message lists the summaries of 
   the firing alerts.
 - `AlertResolved`: the alerts fired before and are resolved now.

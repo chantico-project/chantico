@@ -88,7 +88,7 @@ func configureWatchNamespace() cache.Options {
 	return cacheOpts
 }
 
-func setupDatacenterResourceController(_ context.Context, mgr ctrl.Manager) error {
+func setupDatacenterResourceController(_ context.Context, mgr ctrl.Manager, f flags) error {
 	ruleConfigurer := &datacenterresource.PrometheusRecordingRuleConfigurer{
 		Client: mgr.GetClient(),
 		Scheme: mgr.GetScheme(),
@@ -96,10 +96,11 @@ func setupDatacenterResourceController(_ context.Context, mgr ctrl.Manager) erro
 	return (&controller.DataCenterResourceReconciler{
 		Client:         mgr.GetClient(),
 		RuleConfigurer: ruleConfigurer,
+		Alerting:       f.alerting,
 	}).SetupWithManager(mgr)
 }
 
-func setupMeasurementDeviceController(ctx context.Context, mgr ctrl.Manager) error {
+func setupMeasurementDeviceController(ctx context.Context, mgr ctrl.Manager, _ flags) error {
 	if err := controller.EnsureMergedSNMPConfig(ctx, mgr.GetAPIReader(), mgr.GetClient(), config.ValidatedEnv.PodNamespace); err != nil {
 		return err
 	}
@@ -112,7 +113,7 @@ func setupMeasurementDeviceController(ctx context.Context, mgr ctrl.Manager) err
 	}).SetupWithManager(mgr)
 }
 
-func setupPhysicalMeasurementController(_ context.Context, mgr ctrl.Manager) error {
+func setupPhysicalMeasurementController(_ context.Context, mgr ctrl.Manager, f flags) error {
 	targetConfigurer := &physicalmeasurement.PrometheusTargetConfigurer{
 		Client:              mgr.GetClient(),
 		Scheme:              mgr.GetScheme(),
@@ -122,12 +123,13 @@ func setupPhysicalMeasurementController(_ context.Context, mgr ctrl.Manager) err
 	return (&controller.PhysicalMeasurementReconciler{
 		Client:           mgr.GetClient(),
 		TargetConfigurer: targetConfigurer,
+		Alerting:         f.alerting,
 	}).SetupWithManager(mgr)
 }
 
 var controllerSetupFuncs = []struct {
 	name  string
-	setup func(context.Context, ctrl.Manager) error
+	setup func(context.Context, ctrl.Manager, flags) error
 }{
 	{name: "DataCenterResource", setup: setupDatacenterResourceController},
 	{name: "MeasurementDevice", setup: setupMeasurementDeviceController},
@@ -141,6 +143,7 @@ type flags struct {
 	secureMetrics        bool
 	enableHTTP2          bool
 	webhookCertDir       string
+	alerting             bool
 }
 
 // parseFlags parses the command line flags and sets up the logger.
@@ -159,6 +162,9 @@ func parseFlags() flags {
 	flag.StringVar(&f.webhookCertDir, "webhook-cert-dir", "",
 		"The directory with the tls.crt, tls.key and ca.crt files of the webhook server, which receives "+
 			"Alertmanager notifications. Defaults to the controller-runtime directory, where the chart mounts them.")
+	flag.BoolVar(&f.alerting, "alerting", true,
+		"If set, Alertmanager sends health alerts to the webhook server. Use --alerting=false to mark the health "+
+			"conditions of resources as Unknown with reason AlertingDisabled.")
 
 	opts := zap.Options{
 		Development: true,
@@ -240,9 +246,9 @@ func seedFileStore() {
 	}
 }
 
-func setupControllers(ctx context.Context, mgr ctrl.Manager) {
+func setupControllers(ctx context.Context, mgr ctrl.Manager, f flags) {
 	for _, controllerSetup := range controllerSetupFuncs {
-		if err := controllerSetup.setup(ctx, mgr); err != nil {
+		if err := controllerSetup.setup(ctx, mgr, f); err != nil {
 			setupLog.Error(err, "unable to set up controller", "controller", controllerSetup.name)
 			os.Exit(1)
 		}
@@ -291,7 +297,7 @@ func main() {
 	}
 
 	ctx := ctrl.SetupSignalHandler()
-	setupControllers(ctx, mgr)
+	setupControllers(ctx, mgr, f)
 	setupHealthChecks(mgr)
 
 	setupLog.Info("Starting Chantico manager")

@@ -32,4 +32,6 @@ const (
 	ReasonTemplateResolutionFailed ConditionReason = "TemplateResolutionFailed"
 	ReasonAlertFiring              ConditionReason = "AlertFiring"
 	ReasonAlertResolved            ConditionReason = "AlertResolved"
+	ReasonAwaitingAlert            ConditionReason = "AwaitingAlert"
+	ReasonAlertingDisabled         ConditionReason = "AlertingDisabled"
 )

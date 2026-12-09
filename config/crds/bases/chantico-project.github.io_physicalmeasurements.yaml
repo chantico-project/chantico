@@ -22,10 +22,10 @@ spec:
       name: Reason
       type: string
     - jsonPath: .status.conditions[?(@.type=="ScrapeConfigLoaded")].status
-      name: ScrapeConfigLoaded
+      name: Loaded
       type: string
     - jsonPath: .status.conditions[?(@.type=="EndpointReachable")].status
-      name: EndpointReachable
+      name: Reachable
       type: string
     - jsonPath: .metadata.creationTimestamp
       name: Age

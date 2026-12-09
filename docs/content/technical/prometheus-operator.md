@@ -160,9 +160,13 @@ the cluster uses the server certificate from a directory set with
 
 The condition lifecycle is:
 
-1. The controller sets a missing health condition to `True` after it applied 
-  the `ScrapeConfig` or `PrometheusRule` of the resource. It never changes an 
-  existing health condition.
+1. After it applied the `ScrapeConfig` or `PrometheusRule` of the resource, 
+  the controller sets a missing health condition to `True` with reason 
+  `AwaitingAlert`. It doesn't change an existing health condition, except for 
+  one with reason `AlertingDisabled`. With `--alerting=false`, the controller 
+  sets all health conditions to `Unknown` with reason `AlertingDisabled` 
+  instead. The chart sets this flag to whether Alertmanager sends alerts to a 
+  controller.
 1. When an alert fires, the webhook sets the condition to `False` with reason 
   `AlertFiring` and the alert summaries as message.
 1. When all alerts of the condition are resolved, the webhook sets it to `True` 

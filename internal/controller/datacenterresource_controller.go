@@ -66,6 +66,8 @@ type RecordingRuleConfigurer interface {
 type DataCenterResourceReconciler struct {
 	client.Client
 	RuleConfigurer RecordingRuleConfigurer
+	// Alerting tells whether Alertmanager sends health alerts, so that health conditions are not left Unknown.
+	Alerting bool
 }
 
 func (r *DataCenterResourceReconciler) SetupWithManager(mgr ctrl.Manager) error {
@@ -258,7 +260,7 @@ func (r *DataCenterResourceReconciler) reconcileWriteRule(ctx context.Context, d
 	}
 
 	dataCenterResource.UpdateStatusCondition(chantico.ConditionApplied, metav1.ConditionTrue, chantico.ReasonReconciled, "Recording rule applied successfully")
-	initHealthConditions(dataCenterResource)
+	initHealthConditions(dataCenterResource, r.Alerting)
 	return steps.Continue()
 }
 

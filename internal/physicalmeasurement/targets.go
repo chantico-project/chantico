@@ -27,6 +27,16 @@ func (targets *PrometheusTargetConfigurer) Reconcile(
 	ctx context.Context,
 	measurement *chantico.PhysicalMeasurement,
 ) error {
+	if err := targets.reconcileScrapeConfig(ctx, measurement); err != nil {
+		return err
+	}
+	return targets.reconcileHealthRule(ctx, measurement)
+}
+
+func (targets *PrometheusTargetConfigurer) reconcileScrapeConfig(
+	ctx context.Context,
+	measurement *chantico.PhysicalMeasurement,
+) error {
 	metricsPath := measurement.Spec.MetricsPath
 	if metricsPath == "" {
 		metricsPath = chantico.DefaultMetricsPath(measurement.Spec.Type)
@@ -75,7 +85,7 @@ func (targets *PrometheusTargetConfigurer) Reconcile(
 	if err != nil {
 		return fmt.Errorf("reconcile scrape config: %w", err)
 	}
-	return targets.reconcileHealthRule(ctx, measurement)
+	return nil
 }
 
 func healthRule(measurement *chantico.PhysicalMeasurement) *monitoringv1.PrometheusRule {

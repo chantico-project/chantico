@@ -54,6 +54,7 @@ spec:
           args:
             - --leader-elect
             - --health-probe-bind-address=:8081
+            - --alerting={{ include "chantico.alertWebhookEnabled" . | default "false" }}
           env:
             - name: CHANTICO_DATA_PATH
               value: "/data"
@@ -110,7 +111,6 @@ spec:
         - name: chantico-volume
           persistentVolumeClaim:
             claimName: {{ .Values.global.persistentVolumeClaimName | quote }}
-            claimName: {{ .Values.persistentVolumeClaimName | quote }}
         - name: webhook-certs
           secret:
             secretName: chantico-webhook-server-cert

@@ -132,18 +132,18 @@ If all the resources are created correctly, you should see the following when qu
 
 ```bash
 $ kubectl get datacenterresource,measurementdevice,physicalmeasurement -n chantico
-NAME                                                                           READY   REASON       RECORDINGRULEHEALTHY   AGE
-datacenterresource.chantico-project.github.io/datacenterresource-misd-gbm-01   True    Reconciled   True                   
-datacenterresource.chantico-project.github.io/datacenterresource-pdu1          True    Reconciled   True                   
-datacenterresource.chantico-project.github.io/datacenterresource-pdu2          True    Reconciled   True                   
+NAME                                                                           READY   REASON       RECORDING   AGE
+datacenterresource.chantico-project.github.io/datacenterresource-misd-gbm-01   True    Reconciled   True        2m48s
+datacenterresource.chantico-project.github.io/datacenterresource-pdu1          True    Reconciled   True        2m48s
+datacenterresource.chantico-project.github.io/datacenterresource-pdu2          True    Reconciled   True        2m48s
 
 NAME                                                 READY   REASON       AGE
-measurementdevice.chantico-project.github.io/tno     True    Reconciled   
-measurementdevice.chantico-project.github.io/tno-2   True    Reconciled   
+measurementdevice.chantico-project.github.io/tno     True    Reconciled   3m35s
+measurementdevice.chantico-project.github.io/tno-2   True    Reconciled   3m35s
 
-NAME                                                                          READY   REASON       SCRAPECONFIGLOADED   ENDPOINTREACHABLE   AGE
-physicalmeasurement.chantico-project.github.io/physicalmeasurement-pdu1-out   True    Reconciled   True                 True                
-physicalmeasurement.chantico-project.github.io/physicalmeasurement-pdu2-out   True    Reconciled   True                 True                
+NAME                                                                          READY   REASON       LOADED   REACHABLE   AGE
+physicalmeasurement.chantico-project.github.io/physicalmeasurement-pdu1-out   True    Reconciled   True     True        3m12s
+physicalmeasurement.chantico-project.github.io/physicalmeasurement-pdu2-out   True    Reconciled   True     True        3m12s
 ```
 
 Additionally, you can verify in [Prometheus](http://localhost:19090) that the metrics are being scraped from the mock SNMP devices and aggregated into the `DataCenterResource` metrics. These will show up in the "Rule health" section as the following rules containing the subsequent metrics:

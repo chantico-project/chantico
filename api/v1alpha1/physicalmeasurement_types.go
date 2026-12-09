@@ -78,8 +78,8 @@ type PhysicalMeasurementStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:printcolumn:name="Ready",type=string,JSONPath=`.status.conditions[?(@.type=="Ready")].status`
 // +kubebuilder:printcolumn:name="Reason",type=string,JSONPath=`.status.conditions[?(@.type=="Ready")].reason`
-// +kubebuilder:printcolumn:name="ScrapeConfigLoaded",type=string,JSONPath=`.status.conditions[?(@.type=="ScrapeConfigLoaded")].status`
-// +kubebuilder:printcolumn:name="EndpointReachable",type=string,JSONPath=`.status.conditions[?(@.type=="EndpointReachable")].status`
+// +kubebuilder:printcolumn:name="Loaded",type=string,JSONPath=`.status.conditions[?(@.type=="ScrapeConfigLoaded")].status`
+// +kubebuilder:printcolumn:name="Reachable",type=string,JSONPath=`.status.conditions[?(@.type=="EndpointReachable")].status`
 // +kubebuilder:printcolumn:name="Age",type=date,JSONPath=`.metadata.creationTimestamp`
 
 // PhysicalMeasurement is the Schema for the physicalmeasurements API
