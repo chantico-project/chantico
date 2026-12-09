@@ -32,6 +32,11 @@ metadata:
   namespace: {{ .Release.Namespace }}
 spec:
   serviceAccountName: prometheus
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: {{ .Values.prometheus.securityContext.runAsUser }}
+    runAsGroup: {{ .Values.prometheus.securityContext.runAsGroup }}
+    fsGroup: {{ .Values.prometheus.securityContext.fsGroup }}
   {{- with .Values.global.imagePullSecrets }}
   imagePullSecrets:
     {{- range . }}

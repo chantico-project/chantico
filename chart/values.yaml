@@ -129,6 +129,11 @@ filebrowser:
       http: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
 prometheus:
   useOperator: true
+  # Pod security context; fsGroup ensures the PVC mounted at /prometheus is writable
+  securityContext:
+    runAsUser: 65534 # nobody, the user the Prometheus image runs as
+    runAsGroup: 65534
+    fsGroup: 65534
   persistence:
     enabled: true
     storageClass: "" # empty uses the global default storage class
