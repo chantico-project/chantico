@@ -13,7 +13,7 @@ The system overview shows the main components of Chantico, while the SNMP lifecy
 
 Start with the three custom resources above the controller and follow the flow downward. 
 Solid arrows show configuration or metric flow and dashed arrows show reconciliation triggers or lifecycle actions.
-Green highlights SNMP configuration and export, the generation lifecycle is detailed in the next diagram.
+Blue highlights the controller.
 
 ```kroki {_type=d2 _output=embed}
 direction: down
@@ -57,17 +57,10 @@ snmp: "" {
   style.fill: transparent
   style.stroke: transparent
 
-  configuration: "SNMP configuration\n+ exporter" {
-    class: resource
-    style: {
-      fill: "#e5f4ed"
-      stroke: "#2f6d5a"
-      font-color: "#214c3f"
-      bold: true
-      border-radius: 8
-    }
-  }
   file_browser: "File Browser\n<pod>" { class: resource }
+  mibs: "MIBs volume\n<pvc>" { class: resource }
+  configuration: "SNMP config Secret" { class: resource }
+  exporter: "SNMP Exporter\n<pod>" { class: resource }
 }
 prometheus: "Prometheus\n<pod>" { class: resource }
 victoria_metrics: "VictoriaMetrics\n<pod>" { class: resource }
@@ -77,9 +70,11 @@ physical_measurement -> controller: "Reconciles" { class: action }
 datacenter_resource -> controller: "Reconciles" { class: action }
 templates -> controller: "Reads"
 controller -> snmp: { style.opacity: 0 }
-controller -> snmp.configuration: "Reconciles" { class: action }
-snmp.file_browser -> snmp.configuration: "MIBs"
-snmp.configuration -> prometheus: "Scraped metrics"
+controller -> snmp.configuration: "Writes merged config" { class: action }
+snmp.file_browser -> snmp.mibs: "Manages MIBs"
+snmp.configuration -> snmp.exporter: "Reads config"
+snmp.mibs -> snmp.exporter: "Reads MIBs"
+snmp.exporter -> prometheus: "Scraped metrics"
 snmp -> prometheus: { style.opacity: 0 }
 controller -> prometheus: "Targets / rules"
 prometheus -> victoria_metrics: "Remote write"
@@ -99,8 +94,8 @@ Changes to a directly referenced template ConfigMap trigger reconciliation of th
 ## SNMP configuration lifecycle
 
 Read from top to bottom for step-by-step SNMP configuration procedure. Each arrow points from the participant performing an action to its target. 
-The ConfigMaps participant represents the three distinct configurations listed below the diagram.
-The Job reads a mounted ConfigMap; it does not write ConfigMaps or need Kubernetes API credentials.
+The Secrets participant represents the three distinct Secrets listed below the diagram.
+The Job reads a mounted Secret; it does not write Secrets or need Kubernetes API credentials.
 
 ```kroki {_type=d2 _output=embed}
 shape: sequence_diagram
@@ -108,7 +103,7 @@ controller: "Chantico controller" {
   style.fill: "#e8f0fb"
   style.stroke: "#326CE5"
 }
-configmaps: "ConfigMaps" {
+secrets: "Secrets" {
   style.fill: "#ffffff"
   style.stroke: "#94a3b8"
 }
@@ -116,7 +111,7 @@ generator: "Generator Job" {
   style.fill: "#ffffff"
   style.stroke: "#94a3b8"
 }
-volume: "Shared data PVC" {
+mibs: "MIBs volume" {
   style.fill: "#ffffff"
   style.stroke: "#94a3b8"
 }
@@ -124,30 +119,28 @@ exporter: "SNMP Exporter" {
   style.fill: "#ffffff"
   style.stroke: "#94a3b8"
 }
-controller -> configmaps: "1. Write generator input"
+controller -> secrets: "1. Write generator input"
 controller -> generator: "2. Create Job"
-generator -> configmaps: "3. Read mounted input"
-generator -> volume: "4. Read MIBs"
-generator -> volume: "5. Write generated file"
+generator -> secrets: "3. Read mounted input"
+generator -> mibs: "4. Read MIBs"
+generator -> secrets: "5. Apply per-device fragment"
 generator -> controller: "6. Job completion observed"
-controller -> volume: "7. Read and validate output"
-controller -> configmaps: "8. Store per-device SNMP fragment"
-controller -> volume: "9. Remove persisted output"
-controller -> configmaps: "10. Read fragments and write merged config"
-controller -> exporter: "11. Reload exporter"
-exporter -> configmaps: "12. Mount merged config"
+controller -> secrets: "7. Check UID label and adopt fragment"
+controller -> secrets: "8. Read fragments and write merged config"
+controller -> exporter: "9. Reload exporter"
+exporter -> secrets: "10. Mount merged config"
+exporter -> mibs: "11. Read MIBs"
 ```
 
 ### Configuration and storage
 
-| Configuration | ConfigMap | Written by | Read by |
+| Configuration | Kind and name | Written by | Read by |
 | --- | --- | --- | --- |
-| Generator input | `<device>-generator` | Controller | Generator Job, through its read-only mount |
-| Per-device SNMP fragment | `<device>-snmp` | Controller | Controller, when merging |
-| Merged SNMP config | `chantico-snmp-config` | Controller | SNMP exporter, through its read-only mount |
+| Generator input | Secret `chantico-snmp-generator-<device>` | Controller | Generator Job, through its read-only mount |
+| Per-device SNMP fragment | Secret `chantico-snmp-fragment-<device>`, labelled with the device UID | Generator Job (uploader), adopted by the MeasurementDevice | Controller, when merging |
+| Merged SNMP config | Secret `chantico-snmp-config` | Controller | SNMP exporter, through its read-only mount |
 
-1. The file browser manages MIBs in `snmp/mibs/` on the shared data PVC. The generator mounts that directory read-only.
-2. The Job writes to `snmp/output/<device-uid>/<generation>.yml` on the same PVC. The device UID and generation keep results separate.
-3. After Job completion, the controller validates the file and persists the fragment ConfigMap before deleting the temporary output. 
-   Missing or invalid output does not replace the previous fragment; a failed ConfigMap write leaves the file available for retry.
-4. The controller merges the fragments and triggers an exporter rollout when the merged configuration changes. The exporter mounts only the merged ConfigMap, not the shared PVC or the individual fragments.
+1. The file browser manages MIBs in `snmp/mibs/` on the MIBs volume. The generator mounts that directory read-only.
+2. The generator writes its output to an emptyDir shared only with the uploader container in the same pod. The uploader applies the fragment Secret directly and labels it with the device UID. The MIBs volume is not written to by the generator.
+3. After Job success, the controller checks the UID label and adopts the fragment by setting the MeasurementDevice as its controller. A fragment without the matching label is not adopted.
+4. The controller merges the fragments and triggers an exporter rollout when the merged configuration changes. The exporter mounts only the merged Secret, not the individual fragments.

@@ -2,50 +2,36 @@ package measurementdevice
 
 import (
 	"fmt"
-	"path"
-	"strconv"
-
-	chantico "chantico/api/v1alpha1"
 )
 
 const (
-	GenerationAnnotation      = "chantico-project.github.io/generation"
-	GeneratorOutputAnnotation = "chantico-project.github.io/generator-output"
-	ConfigHashAnnotation      = "chantico-project.github.io/config-hash"
-	SnmpFragmentLabel         = "chantico-project.github.io/snmp-fragment"
+	GenerationAnnotation = "chantico-project.github.io/generation"
+	ConfigHashAnnotation = "chantico-project.github.io/config-hash"
+	// MeasurementDeviceUIDLabel holds the UID of the MeasurementDevice that wrote a fragment.
+	// It is used to verify ownership before a fragment is adopted or deleted.
+	MeasurementDeviceUIDLabel = "chantico-project.github.io/measurement-device-uid"
 )
 
 // Subdirectories under the chantico data volume.
 const (
-	GeneratorSubDir       = "snmp/generators/"
-	GeneratorOutputSubDir = "snmp/output/"
-	MibsSubDir            = "snmp/mibs/"
+	GeneratorSubDir = "snmp/generators/"
+	MibsSubDir      = "snmp/mibs/"
 )
 
-// ConfigMap names and keys. The merged ConfigMap lives in the namespace of the controller.
+// Secret names and keys. The merged Secret lives in the namespace of the controller.
 const (
-	GeneratorTemplate = "%s-generator"
-	SnmpTemplate      = "%s-snmp"
+	GeneratorTemplate    = "chantico-snmp-generator-%s"
+	SnmpFragmentTemplate = "chantico-snmp-fragment-%s"
 
-	MergedConfigMapName = "chantico-snmp-config"
+	MergedSecretName = "chantico-snmp-config"
 
 	GeneratorConfigKey = "generator.yml"
 	SnmpConfigKey      = "snmp.yml"
 )
 
-func GeneratorConfigMapName(deviceName string) string {
+func GeneratorSecretName(deviceName string) string {
 	return fmt.Sprintf(GeneratorTemplate, deviceName)
 }
-func SnmpFragmentConfigMapName(deviceName string) string {
-	return fmt.Sprintf(SnmpTemplate, deviceName)
-}
-
-// GeneratorOutputDir isolates a device's generated files on the shared volume.
-func GeneratorOutputDir(device *chantico.MeasurementDevice) string {
-	return path.Join(GeneratorOutputSubDir, string(device.UID))
-}
-
-// GeneratorOutputPath identifies the output for one device generation.
-func GeneratorOutputPath(device *chantico.MeasurementDevice) string {
-	return path.Join(GeneratorOutputDir(device), strconv.FormatInt(device.Generation, 10)+".yml")
+func SnmpFragmentSecretName(deviceName string) string {
+	return fmt.Sprintf(SnmpFragmentTemplate, deviceName)
 }

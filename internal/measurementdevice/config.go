@@ -53,27 +53,20 @@ func BuildGeneratorJob(measurementDevice *chantico.MeasurementDevice) (*batchv1.
 	sharedDir := fs.Resolve("shared")
 	sharedVolumeName := "sharedvolume"
 	outputFile := path.Join(sharedDir, SnmpConfigKey)
-	outputPath := fs.Resolve(GeneratorOutputPath(measurementDevice))
-	script := `set -eu
-umask 077
-mkdir -p "$1"
-shift
-exec /bin/generator "$@"`
 	claim := volume.PersistentVolumeClaim.ClaimName
 	backoffLimit := int32(3)
 	uid := int64(os.Getuid())
 	gid := int64(os.Getgid())
 	runAsNonRoot := uid != 0
 
-	configMapName := measurementDevice.GetName() + "-snmp"
+	fragmentName := SnmpFragmentSecretName(measurementDevice.GetName())
 
 	job := &batchv1.Job{
 		ObjectMeta: metav1.ObjectMeta{
 			Name:      measurementDevice.GetName(),
 			Namespace: measurementDevice.GetNamespace(),
 			Annotations: map[string]string{
-				GenerationAnnotation:      strconv.FormatInt(measurementDevice.GetGeneration(), 10),
-				GeneratorOutputAnnotation: GeneratorOutputPath(measurementDevice),
+				GenerationAnnotation: strconv.FormatInt(measurementDevice.GetGeneration(), 10),
 			},
 		},
 		Spec: batchv1.JobSpec{
@@ -99,11 +92,11 @@ exec /bin/generator "$@"`
 						{
 							Name:  "snmp-generator",
 							Image: img.SnmpGenerator,
+							// The umask keeps the generated output, which holds credentials, private to the job user.
 							Command: []string{
-								"/bin/sh", "-c", script, "generator",
+								"/bin/sh", "-c", `umask 077 && exec /bin/generator "$@"`, "generator",
 							},
 							Args: []string{
-								path.Dir(outputPath),
 								"generate",
 								"--output-path", outputFile,
 								"--generator-path", generatorPath,
@@ -124,12 +117,6 @@ exec /bin/generator "$@"`
 								{
 									Name:      sharedVolumeName,
 									MountPath: sharedDir,
-									ReadOnly:  false,
-								},
-								{
-									Name:      vol.ChanticoVolumeMount,
-									MountPath: fs.Resolve(GeneratorOutputSubDir),
-									SubPath:   path.Clean(GeneratorOutputSubDir),
 								},
 							},
 						},
@@ -139,22 +126,21 @@ exec /bin/generator "$@"`
 							Name:  "snmp-uploader",
 							Image: "bitnami/kubectl:latest",
 							Command: []string{
+								// `--server-side` means that the job doesn't need read access to secrets
 								"/bin/sh", "-c", fmt.Sprintf(
-									"kubectl create configmap %s --from-file=%s --dry-run=client -o yaml | kubectl label --local -f - %s=%s -o yaml | kubectl apply -f -",
-									configMapName,
+									"kubectl create secret generic %s --from-file=%s --dry-run=client -o yaml | kubectl label --local -f - %s=%s %s=%s -o yaml | kubectl apply --server-side -f -",
+									fragmentName,
 									outputFile,
-									k8s.ConfigMapTypeLabelKey,
-									k8s.ConfigMapTypeValueSNMPFragment,
+									k8s.TypeLabelKey,
+									k8s.TypeValueSNMPFragment,
+									MeasurementDeviceUIDLabel,
+									measurementDevice.GetUID(),
 								),
 							},
-							// Args: []string{
-							// 	"kubectl", "create", "configmap", configMapName, "--from-file=" + outputFile, "--dry-run=client", "-o", "yaml", "|", "kubectl", "apply", "-f", "-",
-							// },
 							VolumeMounts: []corev1.VolumeMount{
 								{
 									Name:      sharedVolumeName,
 									MountPath: sharedDir,
-									ReadOnly:  false,
 								},
 							},
 						},
@@ -171,7 +157,7 @@ exec /bin/generator "$@"`
 							Name: generatorVolumeName,
 							VolumeSource: corev1.VolumeSource{
 								Secret: &corev1.SecretVolumeSource{
-									SecretName: GeneratorConfigMapName(measurementDevice.GetName()),
+									SecretName: GeneratorSecretName(measurementDevice.GetName()),
 								},
 							},
 						},

@@ -17,12 +17,8 @@ limitations under the License.
 package controller
 
 import (
-	"bytes"
 	"context"
-	"errors"
 	"fmt"
-	"log/slog"
-	"os"
 	"strconv"
 
 	chantico "chantico/api/v1alpha1"
@@ -32,7 +28,6 @@ import (
 	corev1 "k8s.io/api/core/v1"
 
 	config "chantico/internal/configuration"
-	"chantico/internal/filestore"
 	"chantico/internal/k8s"
 	md "chantico/internal/measurementdevice"
 	"chantico/internal/snmp"
@@ -54,7 +49,7 @@ import (
 // +kubebuilder:rbac:groups=chantico-project.github.io,resources=measurementdevices/status,verbs=get;update;patch
 // +kubebuilder:rbac:groups=chantico-project.github.io,resources=measurementdevices/finalizers,verbs=create;update;patch
 // +kubebuilder:rbac:groups=batch,resources=jobs,verbs=get;list;watch;create;patch;update;delete
-// +kubebuilder:rbac:groups="",resources=configmaps,verbs=get;list;watch;create;update;delete
+// +kubebuilder:rbac:groups="",resources=secrets,verbs=get;list;watch;create;update;patch;delete
 // +kubebuilder:rbac:groups=apps,resources=deployments,verbs=get;list;watch;update;patch
 
 // MeasurementDeviceReconciler reconciles a MeasurementDevice
@@ -62,29 +57,32 @@ type MeasurementDeviceReconciler struct {
 	client.Client
 	Scheme *runtime.Scheme
 	Jobs   md.GeneratorJobBuilder
-	Files  filestore.FileStore
 }
 
-// EnsureMergedSNMPConfig creates the merged SNMP ConfigMap if it does not exist.
+// EnsureMergedSNMPConfig creates the merged SNMP Secret if it does not exist.
 func EnsureMergedSNMPConfig(ctx context.Context, reader client.Reader, writer client.Writer, namespace string) error {
-	key := client.ObjectKey{Name: md.MergedConfigMapName, Namespace: namespace}
-	configMap := &corev1.ConfigMap{}
-	if err := reader.Get(ctx, key, configMap); err == nil {
+	key := client.ObjectKey{Name: md.MergedSecretName, Namespace: namespace}
+	secret := &corev1.Secret{}
+	if err := reader.Get(ctx, key, secret); err == nil {
 		return nil
 	} else if !apierrors.IsNotFound(err) {
-		return fmt.Errorf("get merged SNMP ConfigMap %s: %w", key, err)
+		return fmt.Errorf("get merged SNMP Secret %s: %w", key, err)
 	}
 
 	emptyConfig, err := snmp.MergeSortedSNMPConfigs(nil)
 	if err != nil {
 		return fmt.Errorf("build initial merged SNMP config: %w", err)
 	}
-	configMap = &corev1.ConfigMap{
-		ObjectMeta: metav1.ObjectMeta{Name: key.Name, Namespace: key.Namespace},
-		Data:       map[string]string{md.SnmpConfigKey: string(emptyConfig)},
+	secret = &corev1.Secret{
+		ObjectMeta: metav1.ObjectMeta{
+			Name:      key.Name,
+			Namespace: key.Namespace,
+			Labels:    map[string]string{k8s.TypeLabelKey: k8s.TypeValueMergedSNMP},
+		},
+		Data: map[string][]byte{md.SnmpConfigKey: emptyConfig},
 	}
-	if err := writer.Create(ctx, configMap); err != nil && !apierrors.IsAlreadyExists(err) {
-		return fmt.Errorf("create merged SNMP ConfigMap %s: %w", key, err)
+	if err := writer.Create(ctx, secret); err != nil && !apierrors.IsAlreadyExists(err) {
+		return fmt.Errorf("create merged SNMP Secret %s: %w", key, err)
 	}
 	return nil
 }
@@ -93,7 +91,7 @@ func (r *MeasurementDeviceReconciler) SetupWithManager(mgr ctrl.Manager) error {
 	return ctrl.NewControllerManagedBy(mgr).
 		For(&chantico.MeasurementDevice{}).
 		Owns(&batchv1.Job{}).
-		Owns(&corev1.ConfigMap{}).
+		Owns(&corev1.Secret{}).
 		WithOptions(ctrlcontroller.Options{MaxConcurrentReconciles: 1}). // Race conditions might occur when multiple generator jobs run simultaneously, so only allow one at a time.
 		WithLogConstructor(controllerLogConstructor(mgr, "MeasurementDeviceController")).
 		Complete(r)
@@ -123,9 +121,9 @@ func (r *MeasurementDeviceReconciler) Reconcile(ctx context.Context, req ctrl.Re
 	return steps.Run(ctx, measurementDevice,
 		r.reconcileDeletion,
 		r.ensureFinalizerIsSet,
-		r.reconcileGeneratorConfigMap,
+		r.reconcileGeneratorSecret,
 		r.reconcileSNMPGeneratorJob,
-		// r.reconcileSNMPFragment,
+		r.adoptSNMPFragment,
 		r.reconcileMergedSNMPFile,
 		r.reconcileExporterReload,
 		r.reconcileReady,
@@ -157,17 +155,12 @@ func (r *MeasurementDeviceReconciler) reconcileDeletion(ctx context.Context, mea
 	if len(jobs) > 0 {
 		return steps.Stop()
 	}
-	if err := r.cleanupGeneratorOutput(ctx, measurementDevice); err != nil {
-		measurementDevice.UpdateStatusCondition(chantico.ConditionApplied, metav1.ConditionFalse, chantico.ReasonCleanupFailed, "Failed to remove generated files: "+err.Error())
-		return steps.Error(err)
-	}
-
-	fragment := &corev1.ConfigMap{ObjectMeta: metav1.ObjectMeta{
-		Name:      md.SnmpFragmentConfigMapName(measurementDevice.GetName()),
+	fragment := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{
+		Name:      md.SnmpFragmentSecretName(measurementDevice.GetName()),
 		Namespace: measurementDevice.GetNamespace(),
 	}}
 	if err := r.Delete(ctx, fragment); client.IgnoreNotFound(err) != nil {
-		measurementDevice.UpdateStatusCondition(chantico.ConditionApplied, metav1.ConditionFalse, chantico.ReasonCleanupFailed, "Error while removing SNMP fragment ConfigMap: "+err.Error())
+		measurementDevice.UpdateStatusCondition(chantico.ConditionApplied, metav1.ConditionFalse, chantico.ReasonCleanupFailed, "Error while removing SNMP fragment Secret: "+err.Error())
 		return steps.Error(err)
 	}
 
@@ -190,7 +183,7 @@ func (r *MeasurementDeviceReconciler) ensureFinalizerIsSet(ctx context.Context, 
 	return steps.Stop()
 }
 
-func (r *MeasurementDeviceReconciler) reconcileGeneratorConfigMap(ctx context.Context, measurementDevice *chantico.MeasurementDevice) steps.StepResult {
+func (r *MeasurementDeviceReconciler) reconcileGeneratorSecret(ctx context.Context, measurementDevice *chantico.MeasurementDevice) steps.StepResult {
 	desired, err := r.desiredGeneratorConfig(ctx, measurementDevice)
 	if err != nil {
 		measurementDevice.UpdateStatusCondition(chantico.ConditionGenerated, metav1.ConditionFalse, chantico.ReasonGenerationFailed, "Failed to build generator config: "+err.Error())
@@ -199,8 +192,12 @@ func (r *MeasurementDeviceReconciler) reconcileGeneratorConfigMap(ctx context.Co
 
 	configMap := &corev1.Secret{
 		ObjectMeta: metav1.ObjectMeta{
-			Name:      md.GeneratorConfigMapName(measurementDevice.GetName()),
+			Name:      md.GeneratorSecretName(measurementDevice.GetName()),
 			Namespace: measurementDevice.GetNamespace(),
+			Labels: map[string]string{
+				k8s.TypeLabelKey:             k8s.TypeValueGenerator,
+				md.MeasurementDeviceUIDLabel: string(measurementDevice.GetUID()),
+			},
 		},
 		Data: map[string][]byte{md.GeneratorConfigKey: []byte(desired)},
 	}
@@ -219,9 +216,7 @@ func (r *MeasurementDeviceReconciler) reconcileGeneratorConfigMap(ctx context.Co
 }
 
 func (r *MeasurementDeviceReconciler) desiredGeneratorConfig(ctx context.Context, measurementDevice *chantico.MeasurementDevice) ([]byte, error) {
-	//  TODO: SNMP COnfig Should be moved to a secret since we are currently storing sensitive information in a ConfigMap
 	authString, err := measurementDevice.Spec.AuthFrom.Resolve(ctx, r.Client, measurementDevice.Namespace)
-
 	if err != nil {
 		return []byte{}, err
 	}
@@ -229,7 +224,6 @@ func (r *MeasurementDeviceReconciler) desiredGeneratorConfig(ctx context.Context
 	var ga snmp.GeneratorAuth
 
 	err = yaml.Unmarshal([]byte(authString), &ga)
-
 	if err != nil {
 		return []byte{}, err
 	}
@@ -288,7 +282,7 @@ func (r *MeasurementDeviceReconciler) createGeneratorJob(
 func (r *MeasurementDeviceReconciler) evaluateGeneratorJob(ctx context.Context, measurementDevice *chantico.MeasurementDevice, job *batchv1.Job) steps.StepResult {
 	l := log.FromContext(ctx)
 
-	if jobGeneration(job) != measurementDevice.GetGeneration() || job.Annotations[md.GeneratorOutputAnnotation] != md.GeneratorOutputPath(measurementDevice) {
+	if jobGeneration(job) != measurementDevice.GetGeneration() {
 		l.Info("Stale SNMP Generator job, deleting...", "job", job.Name)
 		if err := r.Delete(ctx, job, client.PropagationPolicy(metav1.DeletePropagationForeground)); client.IgnoreNotFound(err) != nil {
 			measurementDevice.UpdateStatusCondition(chantico.ConditionGenerated, metav1.ConditionFalse, chantico.ReasonGenerationFailed, "Failed to delete stale SNMP Generator job "+job.Name+": "+err.Error())
@@ -313,109 +307,67 @@ func (r *MeasurementDeviceReconciler) evaluateGeneratorJob(ctx context.Context, 
 	}
 }
 
-// reconcileSNMPFragment stores the config generated by the Job in the fragment ConfigMap of the device.
-// The file is only read when the fragment does not hold the config of this generation yet.
-// func (r *MeasurementDeviceReconciler) reconcileSNMPFragment(ctx context.Context, measurementDevice *chantico.MeasurementDevice) steps.StepResult {
-// 	generation := strconv.FormatInt(measurementDevice.GetGeneration(), 10)
-// 	fragment := &corev1.ConfigMap{ObjectMeta: metav1.ObjectMeta{
-// 		Name:      md.SnmpFragmentConfigMapName(measurementDevice.GetName()),
-// 		Namespace: measurementDevice.GetNamespace(),
-// 	}}
-
-// 	current := &corev1.ConfigMap{}
-// 	getErr := r.Get(ctx, client.ObjectKeyFromObject(fragment), current)
-// 	if client.IgnoreNotFound(getErr) != nil {
-// 		measurementDevice.UpdateStatusCondition(chantico.ConditionGenerated, metav1.ConditionFalse, chantico.ReasonGenerationFailed, "Failed to read SNMP fragment ConfigMap "+fragment.Name+": "+getErr.Error())
-// 		return steps.Error(getErr)
-// 	}
-
-// 	content := current.Data[md.SnmpConfigKey]
-// 	if getErr != nil || current.Annotations[md.GenerationAnnotation] != generation {
-// 		output, err := r.generatedSNMPConfig(ctx, measurementDevice)
-// 		if err != nil {
-// 			measurementDevice.UpdateStatusCondition(chantico.ConditionGenerated, metav1.ConditionFalse, chantico.ReasonGenerationFailed, "Failed to read generated SNMP config: "+err.Error())
-// 			return steps.Error(err)
-// 		}
-
-// 		if _, err := util.CreateOrUpdate(ctx, r.Client, fragment, func() error {
-// 			fragment.Labels = map[string]string{md.SnmpFragmentLabel: "true"}
-// 			fragment.Annotations = map[string]string{md.GenerationAnnotation: generation}
-// 			fragment.Data = map[string]string{md.SnmpConfigKey: string(output)}
-// 			return util.SetControllerReference(measurementDevice, fragment, r.Scheme)
-// 		}); err != nil {
-// 			measurementDevice.UpdateStatusCondition(chantico.ConditionGenerated, metav1.ConditionFalse, chantico.ReasonGenerationFailed, "Failed to apply SNMP fragment ConfigMap "+fragment.Name+": "+err.Error())
-// 			return steps.Error(err)
-// 		}
-// 		content = string(output)
-// 	}
-
-// 	if err := r.cleanupGeneratorOutput(ctx, measurementDevice); err != nil {
-// 		measurementDevice.UpdateStatusCondition(chantico.ConditionGenerated, metav1.ConditionFalse, chantico.ReasonCleanupFailed, "Failed to remove generated files: "+err.Error())
-// 		return steps.Error(err)
-// 	}
-
-// 	configHash := snmp.Hash([]byte(content))
-
-// 	if measurementDevice.Status.ConfigHash == configHash {
-// 		measurementDevice.UpdateStatusCondition(chantico.ConditionGenerated, metav1.ConditionTrue, chantico.ReasonReconciled, "ConfigHash matches with SNMP configuration")
-// 		return steps.Continue()
-// 	}
-
-// 	measurementDevice.Status.ConfigHash = configHash
-// 	measurementDevice.UpdateStatusCondition(chantico.ConditionGenerated, metav1.ConditionTrue, chantico.ReasonReconciled, "ConfigHash has been updated to match with SNMP configuration")
-// 	return steps.Continue()
-// }
-
-// generatedSNMPConfig validates shared-volume output before it can replace the active fragment.
-func (r *MeasurementDeviceReconciler) generatedSNMPConfig(ctx context.Context, measurementDevice *chantico.MeasurementDevice) ([]byte, error) {
-	output, err := r.Files.ReadAll(ctx, md.GeneratorOutputPath(measurementDevice))
-	if err != nil {
-		return nil, fmt.Errorf("read generated SNMP config: %w", err)
-	}
-
-	// A broken config would break the merged config of all devices.
-	if len(bytes.TrimSpace(output)) == 0 {
-		return nil, errors.New("the generator result is empty")
-	}
-	if err := yaml.Unmarshal(output, &snmp.MergedConfig{}); err != nil {
-		return nil, fmt.Errorf("the generator result is not a valid SNMP config: %w", err)
-	}
-	return output, nil
+// isFragmentOf reports whether the SNMP fragment was written for the given device. The UID label
+// is set by the generator Job and is what ties a fragment to its device, whether or not the
+// fragment has been adopted yet.
+func isFragmentOf(fragment *corev1.Secret, device *chantico.MeasurementDevice) bool {
+	return device.GetUID() != "" && fragment.Labels[md.MeasurementDeviceUIDLabel] == string(device.GetUID())
 }
 
-func (r *MeasurementDeviceReconciler) cleanupGeneratorOutput(ctx context.Context, device *chantico.MeasurementDevice) error {
-	if device.UID == "" {
-		return errors.New("measurement device UID is required for generator output cleanup")
+// adoptSNMPFragment makes the device the controller of the fragment its generator Job wrote, so
+// Kubernetes garbage collection removes it together with the device. Only fragments carrying the
+// device's UID label are adopted.
+func (r *MeasurementDeviceReconciler) adoptSNMPFragment(ctx context.Context, measurementDevice *chantico.MeasurementDevice) steps.StepResult {
+	key := client.ObjectKey{Name: md.SnmpFragmentSecretName(measurementDevice.GetName()), Namespace: measurementDevice.GetNamespace()}
+	fragment := &corev1.Secret{}
+	if err := r.Get(ctx, key, fragment); err != nil {
+		measurementDevice.UpdateStatusCondition(chantico.ConditionApplied, metav1.ConditionFalse, chantico.ReasonApplyFailed, "Failed to read SNMP fragment Secret "+key.Name+": "+err.Error())
+		return steps.Error(err)
 	}
-	directory := md.GeneratorOutputDir(device)
-	files, err := r.Files.CollectSubFiles(ctx, directory)
-	if os.IsNotExist(err) {
+
+	if !isFragmentOf(fragment, measurementDevice) {
+		err := fmt.Errorf("SNMP fragment %s does not carry the UID of measurement device %s", key.Name, measurementDevice.GetUID())
+		measurementDevice.UpdateStatusCondition(chantico.ConditionApplied, metav1.ConditionFalse, chantico.ReasonApplyFailed, err.Error())
+		return steps.Error(err)
+	}
+	if metav1.IsControlledBy(fragment, measurementDevice) {
+		return steps.Continue()
+	}
+
+	patch := client.MergeFrom(fragment.DeepCopy())
+	if err := util.SetControllerReference(measurementDevice, fragment, r.Scheme); err != nil {
+		measurementDevice.UpdateStatusCondition(chantico.ConditionApplied, metav1.ConditionFalse, chantico.ReasonApplyFailed, "Failed to adopt SNMP fragment Secret "+key.Name+": "+err.Error())
+		return steps.Error(err)
+	}
+	if err := r.Patch(ctx, fragment, patch); err != nil {
+		measurementDevice.UpdateStatusCondition(chantico.ConditionApplied, metav1.ConditionFalse, chantico.ReasonApplyFailed, "Failed to patch SNMP fragment Secret "+key.Name+": "+err.Error())
+		return steps.Error(err)
+	}
+	log.FromContext(ctx).Info("Adopted SNMP fragment", "secret", key.Name)
+	return steps.Continue()
+}
+
+// deleteSNMPFragment removes the fragment of the device. A Secret that does not carry the device's
+// UID label is left alone.
+func (r *MeasurementDeviceReconciler) deleteSNMPFragment(ctx context.Context, measurementDevice *chantico.MeasurementDevice) error {
+	fragment := &corev1.Secret{}
+	key := client.ObjectKey{Name: md.SnmpFragmentSecretName(measurementDevice.GetName()), Namespace: measurementDevice.GetNamespace()}
+	if err := r.Get(ctx, key, fragment); err != nil {
+		return client.IgnoreNotFound(err)
+	}
+	if !isFragmentOf(fragment, measurementDevice) {
 		return nil
 	}
-	if err != nil {
-		return err
-	}
-	for _, file := range files {
-		if err := r.Files.Remove(ctx, file); err != nil && !os.IsNotExist(err) {
-			return err
-		}
-	}
-	if err := r.Files.Remove(ctx, directory); err != nil && !os.IsNotExist(err) {
-		return err
-	}
-	return nil
+	return client.IgnoreNotFound(r.Delete(ctx, fragment))
 }
 
 // mergedSNMPConfig merges the SNMP fragments of all devices. When the given device is being
 // deleted its fragment is left out, whether or not it has been removed from the cache yet.
 func (r *MeasurementDeviceReconciler) mergedSNMPConfig(ctx context.Context, measurementDevice *chantico.MeasurementDevice) ([]byte, error) {
-	fragments := &corev1.ConfigMapList{}
-	if err := r.List(ctx, fragments, client.MatchingLabels{k8s.ConfigMapTypeLabelKey: k8s.ConfigMapTypeValueSNMPFragment}); err != nil {
+	fragments := &corev1.SecretList{}
+	if err := r.List(ctx, fragments, client.MatchingLabels{k8s.TypeLabelKey: k8s.TypeValueSNMPFragment}); err != nil {
 		return nil, err
 	}
-
-	// Log count of fragments found
-	slog.Info("Found SNMP fragments", "count", len(fragments.Items))
 
 	configs := map[string][]byte{}
 	for i := range fragments.Items {
@@ -423,20 +375,12 @@ func (r *MeasurementDeviceReconciler) mergedSNMPConfig(ctx context.Context, meas
 		if fragment.GetDeletionTimestamp() != nil {
 			continue
 		}
-		if measurementDevice.GetDeletionTimestamp() != nil && metav1.IsControlledBy(fragment, measurementDevice) {
+		if measurementDevice.GetDeletionTimestamp() != nil && isFragmentOf(fragment, measurementDevice) {
 			continue
 		}
 		configs[fragment.Namespace+"/"+fragment.Name] = []byte(fragment.Data[md.SnmpConfigKey])
-		slog.Info("Including SNMP fragment", "namespace", fragment.Namespace, "name", fragment.Name)
 	}
 	return snmp.MergeSortedSNMPConfigs(configs)
-	// merged, err := snmp.MergeSortedSNMPConfigs(configs)
-	// mergedConfigs, _ := yaml.Marshal(configs)
-	// slog.Info("Merged SNMP configs", "configs", string(mergedConfigs))
-	// if err != nil {
-	// 	return nil, fmt.Errorf("failed to merge SNMP configs: %w", err)
-	// }
-	// return merged, nil
 }
 
 func (r *MeasurementDeviceReconciler) reconcileMergedSNMPFile(ctx context.Context, measurementDevice *chantico.MeasurementDevice) steps.StepResult {
@@ -446,25 +390,29 @@ func (r *MeasurementDeviceReconciler) reconcileMergedSNMPFile(ctx context.Contex
 		return steps.Error(err)
 	}
 
-	configMap := &corev1.ConfigMap{ObjectMeta: metav1.ObjectMeta{
-		Name:      md.MergedConfigMapName,
+	secret := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{
+		Name:      md.MergedSecretName,
 		Namespace: config.ValidatedEnv.PodNamespace,
 	}}
-	result, err := util.CreateOrUpdate(ctx, r.Client, configMap, func() error {
-		configMap.Data = map[string]string{md.SnmpConfigKey: string(merged)}
+	result, err := util.CreateOrUpdate(ctx, r.Client, secret, func() error {
+		if secret.Labels == nil {
+			secret.Labels = map[string]string{}
+		}
+		secret.Labels[k8s.TypeLabelKey] = k8s.TypeValueMergedSNMP
+		secret.Data = map[string][]byte{md.SnmpConfigKey: merged}
 		return nil
 	})
 	if err != nil {
-		measurementDevice.UpdateStatusCondition(chantico.ConditionApplied, metav1.ConditionFalse, chantico.ReasonApplyFailed, "Failed to apply merged SNMP ConfigMap "+configMap.Name+": "+err.Error())
+		measurementDevice.UpdateStatusCondition(chantico.ConditionApplied, metav1.ConditionFalse, chantico.ReasonApplyFailed, "Failed to apply merged SNMP Secret "+secret.Name+": "+err.Error())
 		return steps.Error(err)
 	}
 
 	if result == util.OperationResultNone {
-		measurementDevice.UpdateStatusCondition(chantico.ConditionApplied, metav1.ConditionUnknown, chantico.ReasonReconciling, "Merged SNMP ConfigMap is up to date; exporter reload is being verified")
+		measurementDevice.UpdateStatusCondition(chantico.ConditionApplied, metav1.ConditionUnknown, chantico.ReasonReconciling, "Merged SNMP Secret is up to date; exporter reload is being verified")
 		return steps.Continue()
 	}
 
-	measurementDevice.UpdateStatusCondition(chantico.ConditionApplied, metav1.ConditionUnknown, chantico.ReasonReconciling, "Merged SNMP ConfigMap has been applied successfully; exporter reload is pending")
+	measurementDevice.UpdateStatusCondition(chantico.ConditionApplied, metav1.ConditionUnknown, chantico.ReasonReconciling, "Merged SNMP Secret has been applied successfully; exporter reload is pending")
 	return steps.Continue()
 }
 

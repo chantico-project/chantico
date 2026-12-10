@@ -44,8 +44,6 @@ import (
 	config "chantico/internal/configuration"
 	"chantico/internal/controller"
 	"chantico/internal/datacenterresource"
-	"chantico/internal/filestore"
-	md "chantico/internal/measurementdevice"
 	"chantico/internal/physicalmeasurement"
 
 	monitoringv1 "github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring/v1"
@@ -109,7 +107,6 @@ func setupMeasurementDeviceController(ctx context.Context, mgr ctrl.Manager, _ f
 		Client: mgr.GetClient(),
 		Scheme: mgr.GetScheme(),
 		Jobs:   md.SNMPGeneratorJobBuilder{},
-		Files:  filestore.VolumeFileStore{Root: config.ValidatedEnv.VolumeLocation},
 	}).SetupWithManager(mgr)
 }
 
@@ -231,21 +228,6 @@ func validateEnv() {
 	}
 }
 
-// seedFileStore creates the directories that MIB uploads and the generator Jobs expect on the data volume.
-func seedFileStore() {
-	fileStore := filestore.VolumeFileStore{Root: config.ValidatedEnv.VolumeLocation}
-	mibsDir := fileStore.Resolve(md.MibsSubDir)
-	if err := os.MkdirAll(mibsDir, 0777); err != nil {
-		setupLog.Error(err, "unable to create MIB directory", "path", mibsDir)
-		os.Exit(1)
-	}
-	outputDir := fileStore.Resolve(md.GeneratorOutputSubDir)
-	if err := os.MkdirAll(outputDir, 0750); err != nil {
-		setupLog.Error(err, "unable to create generator output directory", "path", outputDir)
-		os.Exit(1)
-	}
-}
-
 func setupControllers(ctx context.Context, mgr ctrl.Manager, f flags) {
 	for _, controllerSetup := range controllerSetupFuncs {
 		if err := controllerSetup.setup(ctx, mgr, f); err != nil {
@@ -277,7 +259,6 @@ func main() {
 	f := parseFlags()
 	tlsOpts := tlsOptions(f.enableHTTP2)
 	validateEnv()
-	seedFileStore()
 
 	mgr, err := ctrl.NewManager(ctrl.GetConfigOrDie(), ctrl.Options{
 		Scheme:  scheme,

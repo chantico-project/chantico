@@ -13,8 +13,8 @@ func TestPaths(t *testing.T) {
 	}{
 		"MIBsDir":      {filestore.Resolve(MibsSubDir), "/data/snmp/mibs"},
 		"GeneratorDir": {filestore.Resolve(GeneratorSubDir), "/data/snmp/generators"},
-		"GeneratorMap": {GeneratorConfigMapName("test"), "test-generator"},
-		"FragmentMap":  {SnmpFragmentConfigMapName("test"), "test-snmp"},
+		"GeneratorMap": {GeneratorSecretName("test"), "chantico-snmp-generator-test"},
+		"FragmentMap":  {SnmpFragmentSecretName("test"), "chantico-snmp-fragment-test"},
 	}
 	for name, c := range cases {
 		if c.got != c.want {
