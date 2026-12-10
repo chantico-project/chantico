@@ -60,10 +60,10 @@ In our First use-case (see `goal.md`) this corresponds to the `registerPDU` phas
         ```sh
         kubectl wait -n chantico --for=condition=complete --timeout=5m job/example-measurement-device
         ```
-    1. The Job runs an upstream SNMP generator container. It reads MIBs and the generator ConfigMap and writes `snmp/output/<device-uid>/<generation>.yml` on the PVC.
-    1. On start, the operator creates the empty `chantico-snmp-config` ConfigMap if it does not already exist. After the Job completes, it reads the file for that device UID and generation, validates the YAML, and reconciles `<device>-snmp`. Missing or invalid output leaves the previous fragment unchanged. Generated files are removed only after the fragment is persisted, or when the device is deleted after its Jobs have terminated. Device fragments are merged into `chantico-snmp-config`, which the SNMP exporter mounts. The operator owns this ConfigMap.
+    1. The Job runs an upstream SNMP generator container. It reads MIBs and the generator Secret and writes its output to a pod-local volume shared with the uploader container. The data PVC is not written to.
+    1. On start, the operator creates the empty `chantico-snmp-config` Secret if it does not already exist. After the Job completes, the uploader applies the `chantico-snmp-fragment-<device>` Secret, labelled with the device UID, and the operator adopts it. Device fragments are merged into `chantico-snmp-config`, which the SNMP exporter mounts. The operator owns this Secret.
         ```sh
-        kubectl get configmap -n chantico chantico-snmp-config -o yaml
+        kubectl get secret -n chantico chantico-snmp-config -o yaml
         ```
     1. Port-forward the SNMP exporter
         ```sh

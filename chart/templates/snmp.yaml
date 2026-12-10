@@ -53,8 +53,8 @@ spec:
             type: RuntimeDefault
       volumes:
       - name: snmp-config
-        configMap:
-          name: chantico-snmp-config
+        secret:
+          secretName: chantico-snmp-config
       restartPolicy: Always
 ---
 apiVersion: v1

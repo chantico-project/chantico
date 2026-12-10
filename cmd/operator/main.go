@@ -43,7 +43,6 @@ import (
 	config "chantico/internal/configuration"
 	"chantico/internal/controller"
 	"chantico/internal/datacenterresource"
-	"chantico/internal/filestore"
 	md "chantico/internal/measurementdevice"
 	"chantico/internal/physicalmeasurement"
 
@@ -107,7 +106,6 @@ func setupMeasurementDeviceController(ctx context.Context, mgr ctrl.Manager) err
 		Client: mgr.GetClient(),
 		Scheme: mgr.GetScheme(),
 		Jobs:   md.SNMPGeneratorJobBuilder{},
-		Files:  filestore.VolumeFileStore{Root: config.ValidatedEnv.VolumeLocation},
 	}).SetupWithManager(mgr)
 }
 
@@ -208,19 +206,6 @@ func main() {
 		for _, err := range errs {
 			setupLog.Error(err, "error reading environment variable")
 		}
-		os.Exit(1)
-	}
-
-	// MIB uploads and the generator Jobs expect this directory on the data volume.
-	fileStore := filestore.VolumeFileStore{Root: config.ValidatedEnv.VolumeLocation}
-	mibsDir := fileStore.Resolve(md.MibsSubDir)
-	if err := os.MkdirAll(mibsDir, 0777); err != nil {
-		setupLog.Error(err, "unable to create MIB directory", "path", mibsDir)
-		os.Exit(1)
-	}
-	outputDir := fileStore.Resolve(md.GeneratorOutputSubDir)
-	if err := os.MkdirAll(outputDir, 0750); err != nil {
-		setupLog.Error(err, "unable to create generator output directory", "path", outputDir)
 		os.Exit(1)
 	}
 

@@ -19,13 +19,11 @@ package controller
 import (
 	"context"
 	"errors"
-	"os"
 	"reflect"
 	"strings"
 	"testing"
 
 	chantico "chantico/api/v1alpha1"
-	"chantico/internal/filestore"
 	ch "chantico/internal/k8s"
 	"chantico/internal/snmp"
 	"chantico/internal/steps"
@@ -71,11 +69,10 @@ func newReconciler(t *testing.T, objs ...runtime.Object) *MeasurementDeviceRecon
 		Client: c,
 		Scheme: c.Scheme(),
 		Jobs:   md.SNMPGeneratorJobBuilder{},
-		Files:  filestore.VolumeFileStore{Root: t.TempDir()},
 	}
 }
 
-func TestReconcileGeneratorConfigMap(t *testing.T) {
+func TestReconcileGeneratorSecret(t *testing.T) {
 	measurementDevice := &chantico.MeasurementDevice{
 		ObjectMeta: metav1.ObjectMeta{
 			Name: TestMeasurementDeviceName, Namespace: ChanticoNamespace,
@@ -87,58 +84,64 @@ func TestReconcileGeneratorConfigMap(t *testing.T) {
 		},
 	}
 	r := newReconciler(t, measurementDevice)
-	key := types.NamespacedName{Name: md.GeneratorConfigMapName(measurementDevice.Name), Namespace: ChanticoNamespace}
+	key := types.NamespacedName{Name: md.GeneratorSecretName(measurementDevice.Name), Namespace: ChanticoNamespace}
 
-	// First run: creates the ConfigMap, owned by the device.
-	res := r.reconcileGeneratorConfigMap(context.Background(), measurementDevice)
+	// First run: creates the Secret, owned by the device.
+	res := r.reconcileGeneratorSecret(context.Background(), measurementDevice)
 	if res.Action == steps.ActionError {
-		t.Fatalf("first reconcileGeneratorConfigMap errored: %v", res.Err)
+		t.Fatalf("first reconcileGeneratorSecret errored: %v", res.Err)
 	}
-	first := &corev1.ConfigMap{}
+	first := &corev1.Secret{}
 	if err := r.Get(context.Background(), key, first); err != nil {
-		t.Fatalf("expected ConfigMap %s: %v", key, err)
+		t.Fatalf("expected Secret %s: %v", key, err)
 	}
-	if first.Data[md.GeneratorConfigKey] == "" {
-		t.Fatalf("ConfigMap has no %q entry: %+v", md.GeneratorConfigKey, first.Data)
+	if string(first.Data[md.GeneratorConfigKey]) == "" {
+		t.Fatalf("Secret has no %q entry: %+v", md.GeneratorConfigKey, first.Data)
 	}
 	if len(first.Data) != 1 {
-		t.Fatal("generator ConfigMap must contain only the generator configuration")
+		t.Fatal("generator Secret must contain only the generator configuration")
 	}
 	if !metav1.IsControlledBy(first, measurementDevice) {
-		t.Fatalf("ConfigMap is not controlled by the measurement device: %+v", first.OwnerReferences)
+		t.Fatalf("Secret is not controlled by the measurement device: %+v", first.OwnerReferences)
 	}
-	first.Labels = map[string]string{"external-label": "preserved"}
+	if first.Labels[ch.TypeLabelKey] != ch.TypeValueGenerator {
+		t.Fatalf("generator Secret misses type label: %v", first.Labels)
+	}
+	if first.Labels[md.MeasurementDeviceUIDLabel] != string(measurementDevice.UID) {
+		t.Fatalf("generator Secret misses device UID label: %v", first.Labels)
+	}
+	first.Labels["external-label"] = "preserved"
 	if err := r.Update(context.Background(), first); err != nil {
 		t.Fatal(err)
 	}
 
 	// Second run should not change anything.
-	res = r.reconcileGeneratorConfigMap(context.Background(), measurementDevice)
+	res = r.reconcileGeneratorSecret(context.Background(), measurementDevice)
 	if res.Action == steps.ActionError {
-		t.Fatalf("second reconcileGeneratorConfigMap errored: %v", res.Err)
+		t.Fatalf("second reconcileGeneratorSecret errored: %v", res.Err)
 	}
-	second := &corev1.ConfigMap{}
+	second := &corev1.Secret{}
 	if err := r.Get(context.Background(), key, second); err != nil {
 		t.Fatal(err)
 	}
 	if first.ResourceVersion != second.ResourceVersion {
-		t.Fatalf("ConfigMap changed on idempotent run: %q -> %q", first.ResourceVersion, second.ResourceVersion)
+		t.Fatalf("Secret changed on idempotent run: %q -> %q", first.ResourceVersion, second.ResourceVersion)
 	}
 	if second.Labels["external-label"] != "preserved" {
-		t.Fatal("ConfigMap application must preserve external labels")
+		t.Fatal("Secret application must preserve external labels")
 	}
 
-	// A changed spec updates the ConfigMap.
+	// A changed spec updates the Secret.
 	measurementDevice.Spec.Walks = []string{"1.3.6.1", "1.3.6.2"}
-	if res = r.reconcileGeneratorConfigMap(context.Background(), measurementDevice); res.Action == steps.ActionError {
-		t.Fatalf("third reconcileGeneratorConfigMap errored: %v", res.Err)
+	if res = r.reconcileGeneratorSecret(context.Background(), measurementDevice); res.Action == steps.ActionError {
+		t.Fatalf("third reconcileGeneratorSecret errored: %v", res.Err)
 	}
-	third := &corev1.ConfigMap{}
+	third := &corev1.Secret{}
 	if err := r.Get(context.Background(), key, third); err != nil {
 		t.Fatal(err)
 	}
-	if third.Data[md.GeneratorConfigKey] == second.Data[md.GeneratorConfigKey] {
-		t.Fatalf("ConfigMap not updated after spec change: %q", third.Data[md.GeneratorConfigKey])
+	if string(third.Data[md.GeneratorConfigKey]) == string(second.Data[md.GeneratorConfigKey]) {
+		t.Fatalf("Secret not updated after spec change: %q", string(third.Data[md.GeneratorConfigKey]))
 	}
 	third.OwnerReferences[0].Name = "another-device"
 	third.OwnerReferences[0].UID = "another-device"
@@ -146,19 +149,111 @@ func TestReconcileGeneratorConfigMap(t *testing.T) {
 		t.Fatal(err)
 	}
 	var ownerError *controllerutil.AlreadyOwnedError
-	if res = r.reconcileGeneratorConfigMap(context.Background(), measurementDevice); res.Action != steps.ActionError || !errors.As(res.Err, &ownerError) {
-		t.Fatalf("expected ConfigMap ownership conflict: %+v", res)
+	if res = r.reconcileGeneratorSecret(context.Background(), measurementDevice); res.Action != steps.ActionError || !errors.As(res.Err, &ownerError) {
+		t.Fatalf("expected Secret ownership conflict: %+v", res)
 	}
 }
 
-func snmpFragment(name, namespace string, content string) *corev1.ConfigMap {
-	return &corev1.ConfigMap{
+// snmpFragment returns a fragment Secret as written by the generator Job. Its UID label is "uid-<name>".
+func snmpFragment(name, namespace string, content string) *corev1.Secret {
+	return &corev1.Secret{
 		ObjectMeta: metav1.ObjectMeta{
-			Name:      md.SnmpFragmentConfigMapName(name),
+			Name:      md.SnmpFragmentSecretName(name),
 			Namespace: namespace,
-			Labels:    map[string]string{md.SnmpFragmentLabel: "true"},
+			Labels: map[string]string{
+				ch.TypeLabelKey:              ch.TypeValueSNMPFragment,
+				md.MeasurementDeviceUIDLabel: "uid-" + name,
+			},
 		},
-		Data: map[string]string{md.SnmpConfigKey: content},
+		Data: map[string][]byte{md.SnmpConfigKey: []byte(content)},
+	}
+}
+
+func TestAdoptSNMPFragment(t *testing.T) {
+	ctx := context.Background()
+	device := &chantico.MeasurementDevice{ObjectMeta: metav1.ObjectMeta{
+		Name: TestMeasurementDeviceName, Namespace: ChanticoNamespace, UID: "uid-tno",
+	}}
+	fragment := snmpFragment(TestMeasurementDeviceName, ChanticoNamespace, "auths: {foo: {version: 3}}\n")
+	r := newReconciler(t, fragment)
+	key := client.ObjectKeyFromObject(fragment)
+
+	if res := r.adoptSNMPFragment(ctx, device); res.Action != steps.ActionContinue {
+		t.Fatalf("adopt: %+v", res)
+	}
+	stored := &corev1.Secret{}
+	if err := r.Get(ctx, key, stored); err != nil {
+		t.Fatal(err)
+	}
+	if !metav1.IsControlledBy(stored, device) {
+		t.Fatalf("fragment not controlled by device: %+v", stored.OwnerReferences)
+	}
+	if string(stored.Data[md.SnmpConfigKey]) != "auths: {foo: {version: 3}}\n" {
+		t.Fatalf("adoption must not change fragment content: %q", stored.Data[md.SnmpConfigKey])
+	}
+
+	// Adopting again is a no-op.
+	if res := r.adoptSNMPFragment(ctx, device); res.Action != steps.ActionContinue {
+		t.Fatalf("second adopt: %+v", res)
+	}
+}
+
+func TestAdoptSNMPFragmentErrors(t *testing.T) {
+	ctx := context.Background()
+	device := &chantico.MeasurementDevice{ObjectMeta: metav1.ObjectMeta{
+		Name: TestMeasurementDeviceName, Namespace: ChanticoNamespace, UID: "uid-tno",
+	}}
+
+	t.Run("missing fragment", func(t *testing.T) {
+		r := newReconciler(t)
+		res := r.adoptSNMPFragment(ctx, device)
+		if res.Action != steps.ActionError || !apierrors.IsNotFound(res.Err) {
+			t.Fatalf("expected NotFound error, got %+v", res)
+		}
+	})
+
+	t.Run("foreign UID label", func(t *testing.T) {
+		foreign := snmpFragment(TestMeasurementDeviceName, ChanticoNamespace, "auths: {}\n")
+		foreign.Labels[md.MeasurementDeviceUIDLabel] = "another-device"
+		r := newReconciler(t, foreign)
+		if res := r.adoptSNMPFragment(ctx, device); res.Action != steps.ActionError {
+			t.Fatalf("expected ownership error, got %+v", res)
+		}
+		stored := &corev1.Secret{}
+		if err := r.Get(ctx, client.ObjectKeyFromObject(foreign), stored); err != nil {
+			t.Fatal(err)
+		}
+		if len(stored.OwnerReferences) != 0 {
+			t.Fatalf("foreign fragment must not be adopted: %+v", stored.OwnerReferences)
+		}
+	})
+
+	t.Run("controlled by another owner", func(t *testing.T) {
+		owned := snmpFragment(TestMeasurementDeviceName, ChanticoNamespace, "auths: {}\n")
+		owned.OwnerReferences = []metav1.OwnerReference{{
+			APIVersion: "v1", Kind: "Other", Name: "other", UID: "other-uid", Controller: ptr.To(true),
+		}}
+		r := newReconciler(t, owned)
+		var ownerError *controllerutil.AlreadyOwnedError
+		if res := r.adoptSNMPFragment(ctx, device); res.Action != steps.ActionError || !errors.As(res.Err, &ownerError) {
+			t.Fatalf("expected AlreadyOwned error, got %+v", res)
+		}
+	})
+}
+
+func TestReconcileDeletionRejectsForeignFragment(t *testing.T) {
+	ctx := context.Background()
+	device := &chantico.MeasurementDevice{ObjectMeta: metav1.ObjectMeta{
+		Name: TestMeasurementDeviceName, Namespace: ChanticoNamespace, UID: "uid-tno",
+	}}
+	foreign := snmpFragment(TestMeasurementDeviceName, ChanticoNamespace, "auths: {}\n")
+	foreign.Labels[md.MeasurementDeviceUIDLabel] = "another-device"
+	r := newReconciler(t, foreign)
+	if err := r.deleteSNMPFragment(ctx, device); err != nil {
+		t.Fatalf("deleteSNMPFragment: %v", err)
+	}
+	if err := r.Get(ctx, client.ObjectKeyFromObject(foreign), &corev1.Secret{}); err != nil {
+		t.Fatalf("fragment of another device was deleted: %v", err)
 	}
 }
 
@@ -167,9 +262,13 @@ func TestReconcileMergedSNMPFile(t *testing.T) {
 		snmpFragment("a", ChanticoNamespace, "auths: {foo: {version: 3}}\nmodules: {foo: {walk: [1.3]}}\n"),
 		snmpFragment("b", ChanticoNamespace, "auths: {bar: {version: 3}}\nmodules: {bar: {walk: [1.4]}}\n"),
 		// Not a fragment: must not end up in the merged config.
-		&corev1.ConfigMap{
-			ObjectMeta: metav1.ObjectMeta{Name: "a-generator", Namespace: ChanticoNamespace},
-			Data:       map[string]string{md.GeneratorConfigKey: "auths: {other: {version: 3}}\n"},
+		&corev1.Secret{
+			ObjectMeta: metav1.ObjectMeta{
+				Name:      md.GeneratorSecretName("a"),
+				Namespace: ChanticoNamespace,
+				Labels:    map[string]string{ch.TypeLabelKey: ch.TypeValueGenerator},
+			},
+			Data: map[string][]byte{md.GeneratorConfigKey: []byte("auths: {other: {version: 3}}\n")},
 		},
 	)
 
@@ -178,13 +277,16 @@ func TestReconcileMergedSNMPFile(t *testing.T) {
 		t.Fatalf("reconcileMergedSNMPFile errored: %v", res.Err)
 	}
 
-	key := types.NamespacedName{Name: md.MergedConfigMapName, Namespace: ChanticoNamespace}
-	merged := &corev1.ConfigMap{}
+	key := types.NamespacedName{Name: md.MergedSecretName, Namespace: ChanticoNamespace}
+	merged := &corev1.Secret{}
 	if err := r.Get(context.Background(), key, merged); err != nil {
-		t.Fatalf("expected merged ConfigMap %s: %v", key, err)
+		t.Fatalf("expected merged Secret %s: %v", key, err)
+	}
+	if merged.Labels[ch.TypeLabelKey] != ch.TypeValueMergedSNMP {
+		t.Fatalf("merged Secret misses type label: %v", merged.Labels)
 	}
 	var out snmp.MergedConfig
-	if err := yaml.Unmarshal([]byte(merged.Data[md.SnmpConfigKey]), &out); err != nil {
+	if err := yaml.Unmarshal(merged.Data[md.SnmpConfigKey], &out); err != nil {
 		t.Fatalf("unmarshal merged config: %v", err)
 	}
 	for _, name := range []string{"foo", "bar"} {
@@ -201,8 +303,8 @@ func TestReconcileMergedSNMPFile(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if snmp.Hash([]byte(merged.Data[md.SnmpConfigKey])) != snmp.Hash(want) {
-		t.Fatalf("merged ConfigMap content does not match mergedSNMPConfig output")
+	if snmp.Hash(merged.Data[md.SnmpConfigKey]) != snmp.Hash(want) {
+		t.Fatalf("merged Secret content does not match mergedSNMPConfig output")
 	}
 }
 
@@ -214,33 +316,36 @@ func TestEnsureMergedSNMPConfig(t *testing.T) {
 		t.Fatalf("EnsureMergedSNMPConfig: %v", err)
 	}
 
-	key := types.NamespacedName{Name: md.MergedConfigMapName, Namespace: ChanticoNamespace}
-	configMap := &corev1.ConfigMap{}
-	if err := r.Get(ctx, key, configMap); err != nil {
-		t.Fatalf("get initial merged ConfigMap: %v", err)
+	key := types.NamespacedName{Name: md.MergedSecretName, Namespace: ChanticoNamespace}
+	secret := &corev1.Secret{}
+	if err := r.Get(ctx, key, secret); err != nil {
+		t.Fatalf("get initial merged Secret: %v", err)
 	}
-	if configMap.Data[md.SnmpConfigKey] == "" {
-		t.Fatal("initial merged ConfigMap has no SNMP config")
+	if secret.Labels[ch.TypeLabelKey] != ch.TypeValueMergedSNMP {
+		t.Fatalf("initial merged Secret misses type label: %v", secret.Labels)
+	}
+	if len(secret.Data[md.SnmpConfigKey]) == 0 {
+		t.Fatal("initial merged Secret has no SNMP config")
 	}
 	var merged snmp.MergedConfig
-	if err := yaml.Unmarshal([]byte(configMap.Data[md.SnmpConfigKey]), &merged); err != nil {
+	if err := yaml.Unmarshal(secret.Data[md.SnmpConfigKey], &merged); err != nil {
 		t.Fatalf("unmarshal initial SNMP config: %v", err)
 	}
 	if len(merged.Auths) != 0 || len(merged.Modules) != 0 {
 		t.Fatalf("initial SNMP config should be empty, got %+v", merged)
 	}
 
-	configMap.Data[md.SnmpConfigKey] = "existing config"
-	if err := r.Update(ctx, configMap); err != nil {
+	secret.Data[md.SnmpConfigKey] = []byte("existing config")
+	if err := r.Update(ctx, secret); err != nil {
 		t.Fatalf("set existing SNMP config: %v", err)
 	}
 	if err := EnsureMergedSNMPConfig(ctx, r.Client, r.Client, ChanticoNamespace); err != nil {
-		t.Fatalf("EnsureMergedSNMPConfig on existing ConfigMap: %v", err)
+		t.Fatalf("EnsureMergedSNMPConfig on existing Secret: %v", err)
 	}
-	if err := r.Get(ctx, key, configMap); err != nil {
-		t.Fatalf("get existing merged ConfigMap: %v", err)
+	if err := r.Get(ctx, key, secret); err != nil {
+		t.Fatalf("get existing merged Secret: %v", err)
 	}
-	if got := configMap.Data[md.SnmpConfigKey]; got != "existing config" {
+	if got := string(secret.Data[md.SnmpConfigKey]); got != "existing config" {
 		t.Fatalf("existing SNMP config was overwritten: %q", got)
 	}
 }
@@ -258,7 +363,7 @@ func TestCreateGeneratorJob(t *testing.T) {
 	if err := reconciler.Get(ctx, client.ObjectKeyFromObject(device), stored); err != nil {
 		t.Fatal(err)
 	}
-	if !metav1.IsControlledBy(stored, device) || stored.Annotations[md.GeneratorOutputAnnotation] != md.GeneratorOutputPath(device) {
+	if !metav1.IsControlledBy(stored, device) || stored.Annotations[md.GenerationAnnotation] != "7" {
 		t.Fatalf("unexpected stored job: %+v", stored.ObjectMeta)
 	}
 	if len(stored.Labels) != 0 {
@@ -354,160 +459,6 @@ func TestCreateGeneratorJobErrors(t *testing.T) {
 	}
 }
 
-func writeGeneratorOutput(t *testing.T, reconciler *MeasurementDeviceReconciler, device *chantico.MeasurementDevice, content string) string {
-	t.Helper()
-	outputPath := md.GeneratorOutputPath(device)
-	if err := reconciler.Files.Write(context.Background(), outputPath, strings.NewReader(content)); err != nil {
-		t.Fatal(err)
-	}
-	return outputPath
-}
-
-func TestReconcileSNMPFragment(t *testing.T) {
-	measurementDevice := &chantico.MeasurementDevice{
-		ObjectMeta: metav1.ObjectMeta{
-			Name: TestMeasurementDeviceName, Namespace: ChanticoNamespace,
-			UID: types.UID("dev-1"), Generation: 1,
-		},
-	}
-	content := "auths: {foo: {version: 3}}\n"
-	key := types.NamespacedName{Name: md.SnmpFragmentConfigMapName(measurementDevice.Name), Namespace: ChanticoNamespace}
-	ctx := context.Background()
-
-	r := newReconciler(t)
-	outputPath := writeGeneratorOutput(t, r, measurementDevice, content)
-	stale := measurementDevice.DeepCopy()
-	stale.Generation = 0
-	stalePath := writeGeneratorOutput(t, r, stale, "partial previous output")
-
-	if res := r.reconcileSNMPFragment(ctx, measurementDevice); res.Action == steps.ActionError {
-		t.Fatalf("first reconcileSNMPFragment errored: %v", res.Err)
-	}
-	fragment := &corev1.ConfigMap{}
-	if err := r.Get(ctx, key, fragment); err != nil {
-		t.Fatalf("expected fragment %s: %v", key, err)
-	}
-	if fragment.Data[md.SnmpConfigKey] != content {
-		t.Fatalf("fragment content = %q, want %q", fragment.Data[md.SnmpConfigKey], content)
-	}
-	if fragment.Labels[md.SnmpFragmentLabel] != "true" {
-		t.Fatalf("fragment misses label %s: %v", md.SnmpFragmentLabel, fragment.Labels)
-	}
-	if fragment.Annotations[md.GenerationAnnotation] != "1" {
-		t.Fatalf("fragment generation = %q, want 1", fragment.Annotations[md.GenerationAnnotation])
-	}
-	if !metav1.IsControlledBy(fragment, measurementDevice) {
-		t.Fatalf("fragment is not controlled by the measurement device: %+v", fragment.OwnerReferences)
-	}
-	if want := snmp.Hash([]byte(content)); measurementDevice.Status.ConfigHash != want {
-		t.Fatalf("ConfigHash = %q, want %q", measurementDevice.Status.ConfigHash, want)
-	}
-
-	for _, filename := range []string{outputPath, stalePath} {
-		if _, err := r.Files.ReadAll(ctx, filename); !os.IsNotExist(err) {
-			t.Fatalf("generated file %s was not cleaned up: %v", filename, err)
-		}
-	}
-	if res := r.reconcileSNMPFragment(ctx, measurementDevice); res.Action == steps.ActionError {
-		t.Fatalf("second reconcileSNMPFragment errored: %v", res.Err)
-	}
-
-	// New generation: the fragment is updated.
-	measurementDevice.Generation = 2
-	content = "auths: {bar: {version: 3}}\n"
-	writeGeneratorOutput(t, r, measurementDevice, content)
-	if res := r.reconcileSNMPFragment(ctx, measurementDevice); res.Action == steps.ActionError {
-		t.Fatalf("third reconcileSNMPFragment errored: %v", res.Err)
-	}
-	if err := r.Get(ctx, key, fragment); err != nil {
-		t.Fatal(err)
-	}
-	if fragment.Data[md.SnmpConfigKey] != content || fragment.Annotations[md.GenerationAnnotation] != "2" {
-		t.Fatalf("fragment not updated: %v %v", fragment.Data, fragment.Annotations)
-	}
-}
-
-func TestReconcileSNMPFragmentFailures(t *testing.T) {
-	measurementDevice := &chantico.MeasurementDevice{
-		ObjectMeta: metav1.ObjectMeta{
-			Name: TestMeasurementDeviceName, Namespace: ChanticoNamespace,
-			UID: types.UID("dev-1"), Generation: 1,
-		},
-	}
-	tests := []struct {
-		name       string
-		content    string
-		uid        types.UID
-		generation int64
-	}{
-		{"missing file", "", "", 0},
-		{"empty file", " \n", "dev-1", 1},
-		{"invalid yaml", "auths: [\n", "dev-1", 1},
-		{"stale generation", "auths: {}\n", "dev-1", 0},
-		{"foreign device", "auths: {}\n", "another-device", 1},
-	}
-	for _, test := range tests {
-		t.Run(test.name, func(t *testing.T) {
-			device := measurementDevice.DeepCopy()
-			previous := snmpFragment(device.Name, device.Namespace, "auths: {previous: {version: 3}}\n")
-			previous.Annotations = map[string]string{md.GenerationAnnotation: "0"}
-			reconciler := newReconciler(t, previous)
-			if test.uid != "" {
-				source := device.DeepCopy()
-				source.UID = test.uid
-				source.Generation = test.generation
-				writeGeneratorOutput(t, reconciler, source, test.content)
-			}
-
-			if res := reconciler.reconcileSNMPFragment(context.Background(), device); res.Action != steps.ActionError {
-				t.Fatalf("expected error, got %v", res.Action)
-			}
-			stored := &corev1.ConfigMap{}
-			if err := reconciler.Get(context.Background(), client.ObjectKeyFromObject(previous), stored); err != nil {
-				t.Fatal(err)
-			}
-			if stored.Data[md.SnmpConfigKey] != previous.Data[md.SnmpConfigKey] || stored.Annotations[md.GenerationAnnotation] != "0" {
-				t.Fatal("failed generation must preserve previous active fragment")
-			}
-		})
-	}
-}
-
-type configMapCreateErrorClient struct {
-	client.Client
-	failure error
-}
-
-func (failing configMapCreateErrorClient) Create(context.Context, client.Object, ...client.CreateOption) error {
-	return failing.failure
-}
-
-func TestReconcileSNMPFragmentRetry(t *testing.T) {
-	ctx := context.Background()
-	device := &chantico.MeasurementDevice{ObjectMeta: metav1.ObjectMeta{
-		Name: TestMeasurementDeviceName, Namespace: ChanticoNamespace, UID: "device-1", Generation: 1,
-	}}
-	reconciler := newReconciler(t)
-	content := "auths: {tno: {version: 3}}\n"
-	outputPath := writeGeneratorOutput(t, reconciler, device, content)
-	kubeClient := reconciler.Client
-	failure := errors.New("ConfigMap write unavailable")
-	reconciler.Client = configMapCreateErrorClient{Client: kubeClient, failure: failure}
-	if result := reconciler.reconcileSNMPFragment(ctx, device); !errors.Is(result.Err, failure) {
-		t.Fatalf("expected persistence error, got %+v", result)
-	}
-	if output, err := reconciler.Files.ReadAll(ctx, outputPath); err != nil || string(output) != content {
-		t.Fatalf("failed persistence must retain generated output: %q, %v", output, err)
-	}
-	reconciler.Client = kubeClient
-	if result := reconciler.reconcileSNMPFragment(ctx, device); result.Err != nil {
-		t.Fatalf("retry after API recovery: %v", result.Err)
-	}
-	if _, err := reconciler.Files.ReadAll(ctx, outputPath); !os.IsNotExist(err) {
-		t.Fatalf("successful persistence must clean generated output: %v", err)
-	}
-}
-
 func TestReconcileDeletion(t *testing.T) {
 	now := metav1.Now()
 	measurementDevice := &chantico.MeasurementDevice{
@@ -546,13 +497,10 @@ func TestReconcileDeletion(t *testing.T) {
 	}
 	// Fragment of the device and of another device.
 	fragment := snmpFragment(measurementDevice.Name, ChanticoNamespace, "auths: {gone: {version: 3}}\n")
+	fragment.Labels[md.MeasurementDeviceUIDLabel] = string(measurementDevice.UID)
 	fragment.OwnerReferences = job.OwnerReferences
 	other := snmpFragment("other", ChanticoNamespace, "auths: {kept: {version: 3}}\n")
 	r := newReconciler(t, measurementDevice, job, exporter, fragment, other)
-	outputPath := writeGeneratorOutput(t, r, measurementDevice, "unfinished output")
-	otherDevice := measurementDevice.DeepCopy()
-	otherDevice.UID = "other-device"
-	otherPath := writeGeneratorOutput(t, r, otherDevice, "other output")
 
 	// Start deletion of measurementDevice.
 	res := r.reconcileDeletion(context.Background(), measurementDevice)
@@ -565,29 +513,20 @@ func TestReconcileDeletion(t *testing.T) {
 	if !controllerutil.ContainsFinalizer(measurementDevice, chantico.SNMPUpdateFinalizer) {
 		t.Fatal("finalizer must remain until job deletion completes")
 	}
-	if _, err := r.Files.ReadAll(context.Background(), outputPath); err != nil {
-		t.Fatalf("output removed before job deletion completes: %v", err)
-	}
 	if res = r.reconcileDeletion(context.Background(), measurementDevice); res.Action == steps.ActionError {
 		t.Fatalf("finish deletion: %v", res.Err)
 	}
-	if _, err := r.Files.ReadAll(context.Background(), outputPath); !os.IsNotExist(err) {
-		t.Fatalf("deleted device output remains: %v", err)
-	}
-	if _, err := r.Files.ReadAll(context.Background(), otherPath); err != nil {
-		t.Fatalf("other device output was removed: %v", err)
-	}
 
 	// Fragment must be removed and left out of the merged config.
-	err := r.Get(context.Background(), client.ObjectKeyFromObject(fragment), &corev1.ConfigMap{})
+	err := r.Get(context.Background(), client.ObjectKeyFromObject(fragment), &corev1.Secret{})
 	if !apierrors.IsNotFound(err) {
 		t.Fatalf("expected fragment to be deleted, got err=%v", err)
 	}
-	merged := &corev1.ConfigMap{}
-	if err := r.Get(context.Background(), types.NamespacedName{Name: md.MergedConfigMapName, Namespace: ChanticoNamespace}, merged); err != nil {
-		t.Fatalf("expected merged ConfigMap: %v", err)
+	merged := &corev1.Secret{}
+	if err := r.Get(context.Background(), types.NamespacedName{Name: md.MergedSecretName, Namespace: ChanticoNamespace}, merged); err != nil {
+		t.Fatalf("expected merged Secret: %v", err)
 	}
-	if got := merged.Data[md.SnmpConfigKey]; strings.Contains(got, "gone") || !strings.Contains(got, "kept") {
+	if got := string(merged.Data[md.SnmpConfigKey]); strings.Contains(got, "gone") || !strings.Contains(got, "kept") {
 		t.Fatalf("unexpected merged config after deletion:\n%s", got)
 	}
 
