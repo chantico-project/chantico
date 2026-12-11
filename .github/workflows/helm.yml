@@ -38,7 +38,8 @@ jobs:
           SHA="${{ inputs.sha }}"
           SHA_SHORT="${SHA:0:7}"
           VERSION="pr-${PR}-${SHA_SHORT}"
-          sed -Ei "s|org.opencontainers.image.description: \"(.*)--version.*\`\"|org.opencontainers.image.description: \"\1--version $VERSION\`\"|" chart/Chart.yaml
+          ESCAPED_VERSION=$(printf '%s\n' "$VERSION" | sed -e 's/[\/&]/\\&/g')
+          yq -i ".annotations[\"org.opencontainers.image.description\"] |= sub(\"--version [^\`]*\"; \"--version ${ESCAPED_VERSION}\")" chart/Chart.yaml
 
       - name: Set tags
         id: meta
