@@ -75,7 +75,7 @@ jobs:
           helm lint chart/
           # Setting the app version to the chart version makes the default image tags match the PR images
           for v in $VERSIONS; do
-            helm package chart/ --version "v$v" --app-version "$v" --destination dist
+            helm package chart/ --version "$v" --app-version "v$v" --destination dist
           done
 
       - name: Push chart to GHCR
