@@ -31,19 +31,11 @@ jobs:
           ref: ${{ inputs.ref }}
           persist-credentials: false
 
-      - name: Update chart description with PR version
-        if: inputs.pr != ''
-        env:
-          PR: ${{ inputs.pr }}
-          SHA: ${{ inputs.sha }}
-        run: |
-          SHA_SHORT="${SHA:0:7}"
-          VERSION="pr-${PR}-${SHA_SHORT}"
-          ESCAPED_VERSION=$(printf '%s\n' "$VERSION" | sed -e 's/[\/&]/\\&/g')
-          yq -i ".annotations[\"org.opencontainers.image.description\"] |= sub(\"--version [^\`]*\"; \"--version ${ESCAPED_VERSION}\")" chart/Chart.yaml
+      - name: Setup Helm
+        uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
 
-      - name: Set tags
-        id: meta
+      - name: Determine versions
+        id: versions
         env:
           VERSION: ${{ inputs.version }}
           PR: ${{ inputs.pr }}
@@ -52,27 +44,36 @@ jobs:
           if [ -n "$VERSION" ]; then
             echo "registry=charts" >> $GITHUB_OUTPUT
             echo "versions=$VERSION" >> $GITHUB_OUTPUT
+            echo "description-version=$VERSION" >> $GITHUB_OUTPUT
           elif [ -n "$PR" ]; then
             # Keep in sync with the PR image tags in docker.yml and the Makefile
             CHART_VERSION=$(helm show chart chart/ | sed -nE 's/^version: *//p')
             echo "registry=charts-pr" >> $GITHUB_OUTPUT
+            echo "chart-version=$CHART_VERSION" >> $GITHUB_OUTPUT
             VERSIONS="$CHART_VERSION-pr-$PR"
+            DESCRIPTION_VERSION="$CHART_VERSION-pr-$PR"
             if [ -n "$SHA" ]; then
               VERSIONS="$VERSIONS $CHART_VERSION-pr-$PR-${SHA:0:7}"
             fi
             echo "versions=$VERSIONS" >> $GITHUB_OUTPUT
+            echo "description-version=$DESCRIPTION_VERSION" >> $GITHUB_OUTPUT
           else
             echo "One of 'version' or 'pr' input parameters must be provided." >&2
             exit 1
           fi
 
-      - name: Setup Helm
-        uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+      - name: Update chart description with version
+        if: inputs.pr != ''
+        env:
+          DESCRIPTION_VERSION: ${{ steps.versions.outputs.description-version }}
+        run: |
+          ESCAPED_VERSION=$(printf '%s\n' "$DESCRIPTION_VERSION" | sed -e 's/[\/&]/\\&/g')
+          yq -i ".annotations[\"org.opencontainers.image.description\"] |= sub(\"--version [^\`]*\"; \"--version ${ESCAPED_VERSION}\")" chart/Chart.yaml
 
       - name: Package and lint chart
         id: package
         env:
-          VERSIONS: ${{ steps.meta.outputs.versions }}
+          VERSIONS: ${{ steps.versions.outputs.versions }}
           PR: ${{ inputs.pr }}
         run: |
           make sync-deployment-crds
@@ -93,7 +94,7 @@ jobs:
         if: github.repository == 'chantico-project/chantico' && github.actor != 'dependabot[bot]'
         env:
           REGISTRY_TOKEN: ${{ github.token }}
-          DESTINATION: oci://ghcr.io/${{ github.repository_owner }}/${{ steps.meta.outputs.registry }}
+          DESTINATION: oci://ghcr.io/${{ github.repository_owner }}/${{ steps.versions.outputs.registry }}
         run: |
           echo "$REGISTRY_TOKEN" | helm registry login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           for chart in dist/chantico-*.tgz; do
