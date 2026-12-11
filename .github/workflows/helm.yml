@@ -33,9 +33,10 @@ jobs:
 
       - name: Update chart description with PR version
         if: inputs.pr != ''
+        env:
+          PR: ${{ inputs.pr }}
+          SHA: ${{ inputs.sha }}
         run: |
-          PR="${{ inputs.pr }}"
-          SHA="${{ inputs.sha }}"
           SHA_SHORT="${SHA:0:7}"
           VERSION="pr-${PR}-${SHA_SHORT}"
           ESCAPED_VERSION=$(printf '%s\n' "$VERSION" | sed -e 's/[\/&]/\\&/g')
