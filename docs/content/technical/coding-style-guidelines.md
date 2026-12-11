@@ -60,6 +60,10 @@ pre-commit install                                    # Install pre-commit hooks
 git commit                                            # Run checks upon commit
 ```
 
+As an alternative without Python, [prek](https://prek.j178.dev/) is a drop-in 
+replacement for pre-commit that uses the same configuration: install it and run 
+`prek install` instead.
+
 The hooks also add your [DCO sign-off]({{% relref 
 "technical/dco-sign-off.md" %}}) to commits you author. The `golangci-lint` hook 
 is advisory: it reports issues in changed code but does not block the commit or 
