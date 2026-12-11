@@ -38,7 +38,7 @@ helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico
 
 See [Prometheus Operator integration](/technical/prometheus-operator.md) for details.
 
-## Using an alternative storage class
+## Configurating storage
 
 The Chantico chart creates two persistent volumes:
 
@@ -104,7 +104,23 @@ VictoriaMetrics has its own claim and no affinity to the shared volume, so it ca
 
 Use a CSI storage class for multi-node deployments. The `hostPath` PV is not part of the chart; it only exists in the local development environment (`dev/k8s/pv.yaml`).
 
-## Exposing services with the Gateway API
+## Exposing Chantico services
+
+Kubernetes provides several ways to expose Chantico and its related services to the outside world, and the best approach depends on what kind of cluster Chantico will be deployed on. The following sections outline the best practices and caveats of the several approaches.
+
+### Exposing with port forwarding
+
+Port forwarding tunnels a local port to a Service through the Kubernetes API, for as long as the command runs, and only for the user running it:
+
+```bash
+kubectl -n chantico port-forward svc/chantico-prometheus 9090:9090
+kubectl -n chantico port-forward svc/chantico-victoriametrics 8428:8428
+kubectl -n chantico port-forward svc/chantico-grafana 3000:3000
+```
+
+The services are then available at `http://localhost:<port>`.
+
+### Exposing with the Gateway API
 
 The chart can expose Grafana, the filebrowser and the visualisation webapp through [Gateway API](https://gateway-api.sigs.k8s.io/) `HTTPRoute` resources. This requires a cluster with the Gateway API CRDs and a `Gateway`. Routes are only rendered when `gateway.enabled=true` and the `gateway.networking.k8s.io/v1` API is available.
 
@@ -125,7 +141,7 @@ Prometheus and VictoriaMetrics can be routed as well (`gateway.routes.prometheus
   --set gateway.routes.prometheus.hostnames[0]=prometheus.example.com
 ```
 
-## Exposing services with an Ingress
+### Exposing with an Ingress
 
 Alternatively, the same services can be exposed through an [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/), with one Ingress per route. Ingresses are only rendered when `ingress.enabled=true`. Set `ingress.className` to the IngressClass of your ingress controller and optionally add TLS:
 
@@ -139,6 +155,103 @@ helm upgrade --install chantico oci://ghcr.io/chantico-project/charts/chantico -
 ```
 
 Routes are configured in `ingress.routes.<name>` in the same way as `gateway.routes`, including their path prefix, `enabled` flag and `hostnames`. Grafana, the filebrowser base URL and the restrictions for Prometheus and VictoriaMetrics apply as described above. A TLS entry is added to a route's Ingress only when one of its hosts matches the route hostnames.
+
+### Exposing with an internal load balancer
+
+Prometheus and VictoriaMetrics can also be exposed in your private network with a `LoadBalancer` Service, without making them reachable from the outside.
+
+The load balancer Services are configured the same way for both, under `prometheus.service` and `victoriaMetrics.service`:
+
+- `annotations`: Use these to request an internal load balancer.
+- `labels`: Extra labels, for example to match the service selector of an IP pool. The Services always have the label `app: chantico-prometheus` or `app: chantico-victoriametrics`.
+- `loadBalancerIP`: Requested IP address of the load balancer.
+- `loadBalancerClass`: Load balancer implementation to use.
+- `loadBalancerSourceRanges`: CIDRs that are allowed to reach the load balancer.
+
+`loadBalancerIP`, `loadBalancerClass` and `loadBalancerSourceRanges` are only applied when the Service type is `LoadBalancer`. `loadBalancerIP` is deprecated since Kubernetes 1.24, so prefer the annotation of your load balancer implementation to request a specific IP.
+
+#### MetalLB and Cilium
+
+In clusters without a cloud provider, [MetalLB](https://metallb.io/usage/) and [Cilium LB IPAM](https://docs.cilium.io/en/stable/network/lb-ipam/) assign addresses from IP pools to `LoadBalancer` Services. Both are configured with the values above:
+
+| Purpose | MetalLB | Cilium |
+|---------|---------|--------|
+| Request specific IPs | `annotations`: `metallb.io/loadBalancerIPs: <ip>` | `annotations`: `lbipam.cilium.io/ips: <ip>` |
+| Select an IP pool | `annotations`: `metallb.io/address-pool: <pool>` | `labels` matching the `serviceSelector` of a `CiliumLoadBalancerIPPool` |
+| Share one IP between Prometheus and VictoriaMetrics | `annotations`: `metallb.io/allow-shared-ip: <key>`, same key on both | `annotations`: `lbipam.cilium.io/sharing-key: <key>`, same key on both |
+| Select how the IP is announced | `labels` matching the `serviceSelectors` of an `L2Advertisement` or `BGPAdvertisement` | `loadBalancerClass`: `io.cilium/l2-announcer` or `io.cilium/bgp-control-plane` |
+
+For example, to expose both on one IP address from a MetalLB pool named `chantico`:
+
+```yaml
+prometheus:
+  service: &lb
+    type: LoadBalancer
+    annotations:
+      metallb.io/address-pool: chantico
+      metallb.io/allow-shared-ip: chantico
+    loadBalancerSourceRanges: [10.0.0.0/8]
+victoriaMetrics:
+  service: *lb
+```
+
+With Cilium, the same is done with labels for the pool and the sharing key annotation:
+
+```yaml
+prometheus:
+  service: &lb
+    type: LoadBalancer
+    labels:
+      lb-pool: chantico # matched by the serviceSelector of the CiliumLoadBalancerIPPool
+    annotations:
+      lbipam.cilium.io/sharing-key: chantico
+    loadBalancerSourceRanges: [10.0.0.0/8]
+victoriaMetrics:
+  service: *lb
+```
+
+Cilium ignores Services with a `loadBalancerClass` that it does not handle, without reporting a condition.
+
+#### Finding the load balancer address
+
+The load balancer implementation writes the assigned address to the standard `status.loadBalancer.ingress` field of the Service. MetalLB, Cilium and cloud providers all use this field, so external components can discover the address through the Kubernetes API:
+
+```bash
+kubectl -n chantico get svc chantico-prometheus chantico-victoriametrics
+kubectl -n chantico get svc chantico-prometheus -o jsonpath='{.status.loadBalancer.ingress[0].ip}'
+```
+
+```yaml
+status:
+  loadBalancer:
+    ingress:
+      - ip: 192.168.1.240
+        ipMode: VIP
+```
+
+- Some cloud providers, such as AWS, set `hostname` instead of `ip`.
+- `ipMode` is `VIP` when traffic is delivered to the nodes with the address as destination, and `Proxy` when the load balancer proxies it.
+- An `EXTERNAL-IP` of `<pending>` means that no address has been assigned. Check the events with `kubectl -n chantico describe svc <name>` (MetalLB) or the `io.cilium/lb-ipam-request-satisfied` entry in `status.conditions` (Cilium).
+
+## High availability
+
+Some of the Chantico components can run with multiple replicas, which keeps them available when a pod is restarted or deleted. All replicas are 1 by default.
+
+| Component | Value | Behavior with more replicas |
+|-----------|-------|-----------------------------|
+| Controller | `controller.replicas` | Replicas are standbys. One is elected leader and another takes over when it fails. |
+| SNMP exporter | `snmp.replicas` | All replicas serve requests behind the `chantico-snmp` Service. |
+| Visualisation webapp | `visualisationWebapp.replicas` | All replicas serve requests behind the Service. |
+| Prometheus | `prometheus.replicas` | Every replica scrapes all targets and has its own claim. The `chantico-prometheus` Service balances queries over the replicas. |
+
+When Prometheus has more than one replica, the chart removes the per-replica label from its time series and starts VictoriaMetrics with `-dedup.minScrapeInterval=10s`, so VictoriaMetrics stores one sample for the data that each replica forwards.
+
+The following components do not support high availability:
+
+- **VictoriaMetrics** is a single instance. It keeps working after a pod restart, but is unavailable while its pod is down. Running more replicas does not replicate its data.
+- **Filebrowser** has a local database and always runs a single replica.
+- **Grafana** is configured through `kube-prometheus-stack.grafana`.
+- **Node failures.** With the default `ReadWriteOnce` access mode, the pods that use the shared volume run on the same node (see [Multi-node clusters](#multi-node-clusters)), so replicas of the controller do not protect against that node failing. Use a `ReadWriteMany` storage class with `persistence.accessModes` for that.
 
 ## Watching resources in different namespaces
 
@@ -155,7 +268,7 @@ After Chantico is successfully deployed on your cluster, you can start making us
 
 1. [How to register an SNMP device type](how-to-register-an-snmp-device-type.md) - Upload the MIB files to use and make `.yaml` files for measurement devices. Also see the example at `config/samples/chantico_v1alpha1_measurementdevice_mock.yaml`.
 1. [How to register a physical SNMP device](how-to-register-a-physical-snmp-device.md) - Define IP address(es) of interest in physical measurement `.yaml` file. Example at `config/samples/chantico_v1alpha1_physicalmeasurement.yaml`.
-1. With the MIB files, measurement devices and physical measurements in place, the targets should be accessible and scrapeable in Prometheus. Perform port forwarding on the Prometheus deployment to validate the result of this setup. If done successful one should see a timeseries of the requested value(s).
+1. With the MIB files, measurement devices and physical measurements in place, the targets should be accessible and scrapeable in Prometheus. [Port forward](#exposing-with-port-forwarding) the Prometheus service to validate the result of this setup. If done successful one should see a timeseries of the requested value(s).
 1. [How to register data center resources](how-to-register-data-center-resources.md) When desired, encapsulate data center structure using data center resources.
 
 ### Uninstall Chantico on K8s cluster

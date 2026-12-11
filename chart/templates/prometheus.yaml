@@ -5,9 +5,25 @@ metadata:
   name: chantico-prometheus
   namespace: {{ .Release.Namespace }}
   labels:
-    app: chantico-prometheus
+    {{- toYaml (merge (dict "app" "chantico-prometheus") .Values.prometheus.service.labels) | nindent 4 }}
+  {{- with .Values.prometheus.service.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 spec:
   type: {{ .Values.prometheus.service.type }}
+  {{- if eq .Values.prometheus.service.type "LoadBalancer" }}
+  {{- with .Values.prometheus.service.loadBalancerIP }}
+  loadBalancerIP: {{ . | quote }}
+  {{- end }}
+  {{- with .Values.prometheus.service.loadBalancerClass }}
+  loadBalancerClass: {{ . | quote }}
+  {{- end }}
+  {{- with .Values.prometheus.service.loadBalancerSourceRanges }}
+  loadBalancerSourceRanges:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- end }}
   selector:
     {{- if .Values.prometheus.useOperator }}
     app.kubernetes.io/name: prometheus
@@ -32,6 +48,11 @@ metadata:
   namespace: {{ .Release.Namespace }}
 spec:
   serviceAccountName: prometheus
+  replicas: {{ .Values.prometheus.replicas }}
+  {{- if gt (int .Values.prometheus.replicas) 1 }}
+  # Prevents a per-replica label, so VictoriaMetrics can deduplicate the replicas' samples
+  replicaExternalLabelName: ""
+  {{- end }}
   securityContext:
     runAsNonRoot: true
     runAsUser: {{ .Values.prometheus.securityContext.runAsUser }}

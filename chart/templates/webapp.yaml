@@ -37,7 +37,7 @@ kind: Deployment
 metadata:
   name: chantico-visualisation-webapp
 spec:
-  replicas: 1
+  replicas: {{ .Values.visualisationWebapp.replicas }}
   selector:
     matchLabels:
       app: chantico-visualisation-webapp

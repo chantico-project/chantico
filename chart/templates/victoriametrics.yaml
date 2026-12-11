@@ -59,6 +59,10 @@ spec:
           - -storageDataPath={{ .Values.victoriaMetrics.storagePath }}
           - -retentionPeriod={{ .Values.victoriaMetrics.retention }}
           - -httpListenAddr=:8428
+          {{- if gt (int .Values.prometheus.replicas) 1 }}
+          # Keeps one sample per scrape interval of the samples forwarded by the Prometheus replicas
+          - -dedup.minScrapeInterval=10s
+          {{- end }}
         volumeMounts:
         - mountPath: {{ .Values.victoriaMetrics.storagePath | quote }}
           name: chantico-volume-mount
@@ -125,18 +129,35 @@ kind: Service
 metadata:
   name: chantico-victoriametrics
   namespace: {{ .Release.Namespace }}
+  labels:
+    {{- toYaml (merge (dict "app" "chantico-victoriametrics") .Values.victoriaMetrics.service.labels) | nindent 4 }}
+  {{- with .Values.victoriaMetrics.service.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 spec:
   type: {{ .Values.victoriaMetrics.service.type }}
+  {{- if eq .Values.victoriaMetrics.service.type "LoadBalancer" }}
+  {{- with .Values.victoriaMetrics.service.loadBalancerIP }}
+  loadBalancerIP: {{ . | quote }}
+  {{- end }}
+  {{- with .Values.victoriaMetrics.service.loadBalancerClass }}
+  loadBalancerClass: {{ . | quote }}
+  {{- end }}
+  {{- with .Values.victoriaMetrics.service.loadBalancerSourceRanges }}
+  loadBalancerSourceRanges:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- end }}
   selector:
     app: chantico-victoriametrics
   ports:
     - protocol: TCP
       port: {{ .Values.victoriaMetrics.service.ports.http }}
+      targetPort: 8428
       {{- if eq .Values.victoriaMetrics.service.type "NodePort" }}
       {{- with .Values.victoriaMetrics.service.nodePorts.http }}
       nodePort: {{ . }}
       {{- end }}
-      {{- else }}
-      targetPort: 8428
       {{- end }}
 {{- end }}
