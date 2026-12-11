@@ -60,6 +60,11 @@ pre-commit install                                    # Install pre-commit hooks
 git commit                                            # Run checks upon commit
 ```
 
+The hooks also add your [DCO sign-off]({{% relref 
+"technical/dco-sign-off.md" %}}) to commits you author. The `golangci-lint` hook 
+is advisory: it reports issues in changed code but does not block the commit or 
+fix files. Skip a hook for one commit with `SKIP=<hook-id> git commit`.
+
 #### Integration
 
 Several editors support automatic formatting on save. We recommend configuring 

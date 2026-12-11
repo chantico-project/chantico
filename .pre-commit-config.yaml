@@ -1,5 +1,8 @@
-# Golang Pre-Commit Hooks | https://github.com/tekwizely/pre-commit-golang
+default_install_hook_types: [pre-commit, prepare-commit-msg]
+# Hooks without explicit stages would otherwise also run on commit messages
+default_stages: [pre-commit]
 repos:
+  # Golang Pre-Commit Hooks | https://github.com/tekwizely/pre-commit-golang
   - repo: https://github.com/tekwizely/pre-commit-golang
     # See 'pre-commit help autoupdate'
     rev: v1.0.0-rc.4
@@ -15,3 +18,13 @@ repos:
     rev: v2.15.0
     hooks:
       - id: golangci-lint
+        # Advisory: report issues without fixing files or blocking the commit
+        args: [--fix=false, --issues-exit-code=0]
+        verbose: true
+  - repo: local
+    hooks:
+      - id: signoff
+        name: DCO sign-off
+        entry: dev/signoff.sh
+        language: script
+        stages: [prepare-commit-msg]

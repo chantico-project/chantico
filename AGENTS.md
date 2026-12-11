@@ -20,7 +20,7 @@ and documentation that is not compatible with these respective licenses.
   guide](how-to-setup-the-local-development-environment.md) to set up a local 
   kind cluster and install the Chantico deployment on it.
 - Requirements: Go, kind, docker, helm, make and kubectl.
-- Install: `./dev/setup.sh`
+- Install: `make cluster-up` and `make cluster-configure`
 - Run the controllers locally: `make run`
 
 ## Testing
