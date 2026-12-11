@@ -6,8 +6,6 @@
 VERSION ?= 0.30.0
 
 # PR_NUMBER selects the images built by CI for a pull request (repository suffix -pr, tag 0.0.0-pr-<number>).
-# The tag matches the PR chart version, so the development chart uses these images by default.
-CHART_VERSION := $(shell sed -nE 's/^version: *//p' chart/Chart.yaml)
 # Set it to a number, or to "auto" to look up the PR of the current branch with the gh CLI.
 # When unset (or no PR is found), the regular images with the latest tag are used.
 PR_NUMBER ?=
@@ -16,6 +14,9 @@ override PR_NUMBER := $(shell command -v gh >/dev/null 2>&1 && gh pr view --json
 endif
 IMAGE_SUFFIX ?= $(if $(PR_NUMBER),-pr)
 IMAGE_TAG ?= $(if $(PR_NUMBER),$(CHART_VERSION)-pr-$(PR_NUMBER),latest)
+
+# The tag matches the PR chart version, so the development chart uses these images by default.
+CHART_VERSION ?= $(shell sed -nE 's/^version: *//p' chart/Chart.yaml)
 
 # Image REPOSITORY_URL to use all building/pushing image targets
 REPO ?= ghcr.io/chantico-project/images/chantico$(IMAGE_SUFFIX)
