@@ -59,6 +59,10 @@ spec:
           - -storageDataPath={{ .Values.victoriaMetrics.storagePath }}
           - -retentionPeriod={{ .Values.victoriaMetrics.retention }}
           - -httpListenAddr=:8428
+          {{- if gt (int .Values.prometheus.replicas) 1 }}
+          # Keeps one sample per scrape interval of the samples forwarded by the Prometheus replicas
+          - -dedup.minScrapeInterval=10s
+          {{- end }}
         volumeMounts:
         - mountPath: {{ .Values.victoriaMetrics.storagePath | quote }}
           name: chantico-volume-mount
@@ -125,6 +129,8 @@ kind: Service
 metadata:
   name: chantico-victoriametrics
   namespace: {{ .Release.Namespace }}
+  labels:
+    {{- toYaml (merge (dict "app" "chantico-victoriametrics") .Values.victoriaMetrics.service.labels) | nindent 4 }}
   {{- with .Values.victoriaMetrics.service.annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}

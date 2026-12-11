@@ -77,6 +77,8 @@ kube-prometheus-stack:
       selfMonitor: false
 controller:
   enabled: true
+  # Extra replicas are standbys, one replica is elected leader (--leader-elect)
+  replicas: 1
   image:
     registry: ghcr.io
     repository: chantico-project/images/chantico
@@ -93,6 +95,7 @@ grafana:
     nodePorts:
       http: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
 snmp:
+  replicas: 1
   image:
     registry: docker.io
     repository: ricardbejarano/snmp_exporter
@@ -130,6 +133,9 @@ filebrowser:
       http: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
 prometheus:
   useOperator: true
+  # With more than one replica, every replica scrapes all targets. The replica label is dropped and
+  # VictoriaMetrics deduplicates the samples that are written to it (when enabled).
+  replicas: 1
   # Pod security context; fsGroup ensures the PVC mounted at /prometheus is writable
   securityContext:
     runAsUser: 65534 # nobody, the user the Prometheus image runs as
@@ -145,6 +151,8 @@ prometheus:
     type: "ClusterIP"
     # Annotations of the Service, e.g. to request an internal load balancer from your cloud provider.
     annotations: {}
+    # Extra labels of the Service, e.g. to match the service selector of a load balancer IP pool.
+    labels: {}
     # The fields below are only used when type is LoadBalancer
     loadBalancerIP: ""
     loadBalancerClass: ""
@@ -155,6 +163,7 @@ prometheus:
       http: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
 victoriaMetrics:
   enabled: true
+  # VictoriaMetrics runs as a single instance and is not replicated
   image:
     registry: docker.io
     repository: victoriametrics/victoria-metrics
@@ -185,6 +194,8 @@ victoriaMetrics:
     type: "ClusterIP"
     # Annotations of the Service, e.g. to request an internal load balancer from your cloud provider.
     annotations: {}
+    # Extra labels of the Service, e.g. to match the service selector of a load balancer IP pool.
+    labels: {}
     # The fields below are only used when type is LoadBalancer
     loadBalancerIP: ""
     loadBalancerClass: ""
@@ -195,6 +206,7 @@ victoriaMetrics:
       http: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
 visualisationWebapp:
   enabled: false
+  replicas: 1
   image:
     registry: ghcr.io
     repository: chantico-project/images/chantico-visualisation-webapp
