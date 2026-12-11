@@ -6,8 +6,24 @@ metadata:
   namespace: {{ .Release.Namespace }}
   labels:
     app: chantico-prometheus
+  {{- with .Values.prometheus.service.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 spec:
   type: {{ .Values.prometheus.service.type }}
+  {{- if eq .Values.prometheus.service.type "LoadBalancer" }}
+  {{- with .Values.prometheus.service.loadBalancerIP }}
+  loadBalancerIP: {{ . | quote }}
+  {{- end }}
+  {{- with .Values.prometheus.service.loadBalancerClass }}
+  loadBalancerClass: {{ . | quote }}
+  {{- end }}
+  {{- with .Values.prometheus.service.loadBalancerSourceRanges }}
+  loadBalancerSourceRanges:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- end }}
   selector:
     {{- if .Values.prometheus.useOperator }}
     app.kubernetes.io/name: prometheus

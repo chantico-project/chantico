@@ -143,6 +143,12 @@ prometheus:
     size: 3Gi
   service:
     type: "ClusterIP"
+    # Annotations of the Service, e.g. to request an internal load balancer from your cloud provider.
+    annotations: {}
+    # The fields below are only used when type is LoadBalancer
+    loadBalancerIP: ""
+    loadBalancerClass: ""
+    loadBalancerSourceRanges: []
     ports:
       http: 9090
     nodePorts:
@@ -177,6 +183,12 @@ victoriaMetrics:
     size: 3Gi
   service:
     type: "ClusterIP"
+    # Annotations of the Service, e.g. to request an internal load balancer from your cloud provider.
+    annotations: {}
+    # The fields below are only used when type is LoadBalancer
+    loadBalancerIP: ""
+    loadBalancerClass: ""
+    loadBalancerSourceRanges: []
     ports:
       http: 8428
     nodePorts:

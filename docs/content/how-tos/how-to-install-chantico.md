@@ -38,7 +38,7 @@ helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico
 
 See [Prometheus Operator integration](/technical/prometheus-operator.md) for details.
 
-## Using an alternative storage class
+## Configurating storage for Chantico
 
 The Chantico chart creates two persistent volumes:
 
@@ -104,7 +104,23 @@ VictoriaMetrics has its own claim and no affinity to the shared volume, so it ca
 
 Use a CSI storage class for multi-node deployments. The `hostPath` PV is not part of the chart; it only exists in the local development environment (`dev/k8s/pv.yaml`).
 
-## Exposing services with the Gateway API
+## Exposing Chantico services
+
+Kubernetes provides several ways to expose Chantico and its related services to the outside world, and the best approach depends on what kind of cluster Chantico will be deployed on. The following sections outline the best practices and caveats of the several approaches:
+
+### Exposing with port forwarding
+
+Port forwarding tunnels a local port to a Service through the Kubernetes API, for as long as the command runs, and only for the user running it:
+
+```bash
+kubectl -n chantico port-forward svc/chantico-prometheus 9090:9090
+kubectl -n chantico port-forward svc/chantico-victoriametrics 8428:8428
+kubectl -n chantico port-forward svc/chantico-grafana 3000:3000
+```
+
+The services are then available at `http://localhost:<port>`.
+
+### Exposing with the Gateway API
 
 The chart can expose Grafana, the filebrowser and the visualisation webapp through [Gateway API](https://gateway-api.sigs.k8s.io/) `HTTPRoute` resources. This requires a cluster with the Gateway API CRDs and a `Gateway`. Routes are only rendered when `gateway.enabled=true` and the `gateway.networking.k8s.io/v1` API is available.
 
@@ -125,7 +141,7 @@ Prometheus and VictoriaMetrics can be routed as well (`gateway.routes.prometheus
   --set gateway.routes.prometheus.hostnames[0]=prometheus.example.com
 ```
 
-## Exposing services with an Ingress
+### Exposing with an Ingress
 
 Alternatively, the same services can be exposed through an [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/), with one Ingress per route. Ingresses are only rendered when `ingress.enabled=true`. Set `ingress.className` to the IngressClass of your ingress controller and optionally add TLS:
 
@@ -139,6 +155,19 @@ helm upgrade --install chantico oci://ghcr.io/chantico-project/charts/chantico -
 ```
 
 Routes are configured in `ingress.routes.<name>` in the same way as `gateway.routes`, including their path prefix, `enabled` flag and `hostnames`. Grafana, the filebrowser base URL and the restrictions for Prometheus and VictoriaMetrics apply as described above. A TLS entry is added to a route's Ingress only when one of its hosts matches the route hostnames.
+
+### Exposing with an internal load balancer
+
+Prometheus and VictoriaMetrics can also be exposed in your private network with a `LoadBalancer` Service, without making them reachable from the outside.
+
+The load balancer Services are configured the same way for both, under `prometheus.service` and `victoriaMetrics.service`:
+
+- `annotations`: Use these to request an internal load balancer.
+- `loadBalancerIP`: Requested IP address of the load balancer.
+- `loadBalancerClass`: Load balancer implementation to use.
+- `loadBalancerSourceRanges`: CIDRs that are allowed to reach the load balancer.
+
+`loadBalancerIP`, `loadBalancerClass` and `loadBalancerSourceRanges` are only applied when the Service type is `LoadBalancer`.
 
 ## Watching resources in different namespaces
 
@@ -155,7 +184,7 @@ After Chantico is successfully deployed on your cluster, you can start making us
 
 1. [How to register an SNMP device type](how-to-register-an-snmp-device-type.md) - Upload the MIB files to use and make `.yaml` files for measurement devices. Also see the example at `config/samples/chantico_v1alpha1_measurementdevice_mock.yaml`.
 1. [How to register a physical SNMP device](how-to-register-a-physical-snmp-device.md) - Define IP address(es) of interest in physical measurement `.yaml` file. Example at `config/samples/chantico_v1alpha1_physicalmeasurement.yaml`.
-1. With the MIB files, measurement devices and physical measurements in place, the targets should be accessible and scrapeable in Prometheus. Perform port forwarding on the Prometheus deployment to validate the result of this setup. If done successful one should see a timeseries of the requested value(s).
+1. With the MIB files, measurement devices and physical measurements in place, the targets should be accessible and scrapeable in Prometheus. [Port forward](#exposing-with-port-forwarding) the Prometheus service to validate the result of this setup. If done successful one should see a timeseries of the requested value(s).
 1. [How to register data center resources](how-to-register-data-center-resources.md) When desired, encapsulate data center structure using data center resources.
 
 ### Uninstall Chantico on K8s cluster
