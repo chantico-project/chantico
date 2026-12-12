@@ -27,6 +27,7 @@ func (f *PrometheusRecordingRuleConfigurer) Reconcile(ctx context.Context, resou
 	}
 
 	rule := convertPrometheusRuleSpec(resource, generatedRules)
+	rule.Spec.Groups = append(rule.Spec.Groups, HealthRuleGroup(resource))
 
 	err = k8s.ApplyWithOwner(ctx, f.Client, f.Scheme, resource, &rule, func(existing, desired *monitoringv1.PrometheusRule) {
 		existing.Spec = desired.Spec

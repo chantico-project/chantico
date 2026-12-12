@@ -40,6 +40,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/webhook"
 
 	chanticov1alpha1 "chantico/api/v1alpha1"
+	"chantico/internal/alerts"
 	config "chantico/internal/configuration"
 	"chantico/internal/controller"
 	"chantico/internal/datacenterresource"
@@ -87,7 +88,7 @@ func configureWatchNamespace() cache.Options {
 	return cacheOpts
 }
 
-func setupDatacenterResourceController(_ context.Context, mgr ctrl.Manager) error {
+func setupDatacenterResourceController(_ context.Context, mgr ctrl.Manager, f flags) error {
 	ruleConfigurer := &datacenterresource.PrometheusRecordingRuleConfigurer{
 		Client: mgr.GetClient(),
 		Scheme: mgr.GetScheme(),
@@ -95,10 +96,11 @@ func setupDatacenterResourceController(_ context.Context, mgr ctrl.Manager) erro
 	return (&controller.DataCenterResourceReconciler{
 		Client:         mgr.GetClient(),
 		RuleConfigurer: ruleConfigurer,
+		Alerting:       f.alerting,
 	}).SetupWithManager(mgr)
 }
 
-func setupMeasurementDeviceController(ctx context.Context, mgr ctrl.Manager) error {
+func setupMeasurementDeviceController(ctx context.Context, mgr ctrl.Manager, _ flags) error {
 	if err := controller.EnsureMergedSNMPConfig(ctx, mgr.GetAPIReader(), mgr.GetClient(), config.ValidatedEnv.PodNamespace); err != nil {
 		return err
 	}
@@ -111,7 +113,7 @@ func setupMeasurementDeviceController(ctx context.Context, mgr ctrl.Manager) err
 	}).SetupWithManager(mgr)
 }
 
-func setupPhysicalMeasurementController(_ context.Context, mgr ctrl.Manager) error {
+func setupPhysicalMeasurementController(_ context.Context, mgr ctrl.Manager, f flags) error {
 	targetConfigurer := &physicalmeasurement.PrometheusTargetConfigurer{
 		Client:              mgr.GetClient(),
 		Scheme:              mgr.GetScheme(),
@@ -121,35 +123,48 @@ func setupPhysicalMeasurementController(_ context.Context, mgr ctrl.Manager) err
 	return (&controller.PhysicalMeasurementReconciler{
 		Client:           mgr.GetClient(),
 		TargetConfigurer: targetConfigurer,
+		Alerting:         f.alerting,
 	}).SetupWithManager(mgr)
 }
 
 var controllerSetupFuncs = []struct {
 	name  string
-	setup func(context.Context, ctrl.Manager) error
+	setup func(context.Context, ctrl.Manager, flags) error
 }{
 	{name: "DataCenterResource", setup: setupDatacenterResourceController},
 	{name: "MeasurementDevice", setup: setupMeasurementDeviceController},
 	{name: "PhysicalMeasurement", setup: setupPhysicalMeasurementController},
 }
 
-func main() {
-	var metricsAddr string
-	var enableLeaderElection bool
-	var probeAddr string
-	var secureMetrics bool
-	var enableHTTP2 bool
-	var tlsOpts []func(*tls.Config)
-	flag.StringVar(&metricsAddr, "metrics-bind-address", "0", "The address the metrics endpoint binds to. "+
+type flags struct {
+	metricsAddr          string
+	enableLeaderElection bool
+	probeAddr            string
+	secureMetrics        bool
+	enableHTTP2          bool
+	webhookCertDir       string
+	alerting             bool
+}
+
+// parseFlags parses the command line flags and sets up the logger.
+func parseFlags() flags {
+	var f flags
+	flag.StringVar(&f.metricsAddr, "metrics-bind-address", "0", "The address the metrics endpoint binds to. "+
 		"Use :8443 for HTTPS or :8080 for HTTP, or leave as 0 to disable the metrics service.")
-	flag.StringVar(&probeAddr, "health-probe-bind-address", ":8081", "The address the probe endpoint binds to.")
-	flag.BoolVar(&enableLeaderElection, "leader-elect", false,
+	flag.StringVar(&f.probeAddr, "health-probe-bind-address", ":8081", "The address the probe endpoint binds to.")
+	flag.BoolVar(&f.enableLeaderElection, "leader-elect", false,
 		"Enable leader election for controller manager. "+
 			"Enabling this will ensure there is only one active controller manager.")
-	flag.BoolVar(&secureMetrics, "metrics-secure", true,
+	flag.BoolVar(&f.secureMetrics, "metrics-secure", true,
 		"If set, the metrics endpoint is served securely via HTTPS. Use --metrics-secure=false to use HTTP instead.")
-	flag.BoolVar(&enableHTTP2, "enable-http2", false,
+	flag.BoolVar(&f.enableHTTP2, "enable-http2", false,
 		"If set, HTTP/2 will be enabled for the metrics and webhook servers")
+	flag.StringVar(&f.webhookCertDir, "webhook-cert-dir", "",
+		"The directory with the tls.crt, tls.key and ca.crt files of the webhook server, which receives "+
+			"Alertmanager notifications. Defaults to the controller-runtime directory, where the chart mounts them.")
+	flag.BoolVar(&f.alerting, "alerting", true,
+		"If set, Alertmanager sends health alerts to the webhook server. Use --alerting=false to mark the health "+
+			"conditions of resources as Unknown with reason AlertingDisabled.")
 
 	opts := zap.Options{
 		Development: true,
@@ -158,7 +173,13 @@ func main() {
 	opts.BindFlags(flag.CommandLine)
 	flag.Parse()
 	ctrl.SetLogger(zap.New(zap.UseFlagOptions(&opts)))
+	return f
+}
 
+func tlsOptions(enableHTTP2 bool) []func(*tls.Config) {
+	if enableHTTP2 {
+		return nil
+	}
 	// if the enable-http2 flag is false (the default), http/2 should be disabled
 	// due to its vulnerabilities. More specifically, disabling http/2 will
 	// prevent from being vulnerable to the HTTP/2 Stream Cancellation and
@@ -169,22 +190,17 @@ func main() {
 		setupLog.Info("disabling http/2")
 		c.NextProtos = []string{"http/1.1"}
 	}
+	return []func(*tls.Config){disableHTTP2}
+}
 
-	if !enableHTTP2 {
-		tlsOpts = append(tlsOpts, disableHTTP2)
-	}
-
-	webhookServer := webhook.NewServer(webhook.Options{
-		TLSOpts: tlsOpts,
-	})
-
+func metricsOptions(f flags, tlsOpts []func(*tls.Config)) metricsserver.Options {
 	// Metrics endpoint is enabled in 'config/default/kustomization.yaml'. The Metrics options configure the server.
 	// More info:
 	// - https://pkg.go.dev/sigs.k8s.io/controller-runtime@v0.19.0/pkg/metrics/server
 	// - https://book.kubebuilder.io/reference/metrics.html
 	metricsServerOptions := metricsserver.Options{
-		BindAddress:   metricsAddr,
-		SecureServing: secureMetrics,
+		BindAddress:   f.metricsAddr,
+		SecureServing: f.secureMetrics,
 		// TODO(user): TLSOpts is used to allow configuring the TLS config used for the server. If certificates are
 		// not provided, self-signed certificates will be generated by default. This option is not recommended for
 		// production environments as self-signed certificates do not offer the same level of trust and security
@@ -194,14 +210,17 @@ func main() {
 		TLSOpts: tlsOpts,
 	}
 
-	if secureMetrics {
+	if f.secureMetrics {
 		// FilterProvider is used to protect the metrics endpoint with authn/authz.
 		// These configurations ensure that only authorized users and service accounts
 		// can access the metrics endpoint. The RBAC are configured in 'config/rbac/kustomization.yaml'. More info:
 		// https://pkg.go.dev/sigs.k8s.io/controller-runtime@v0.19.0/pkg/metrics/filters#WithAuthenticationAndAuthorization
 		metricsServerOptions.FilterProvider = filters.WithAuthenticationAndAuthorization
 	}
+	return metricsServerOptions
+}
 
+func validateEnv() {
 	var errs []error
 	config.ValidatedEnv, errs = config.ValidateEnv()
 	if errs != nil {
@@ -210,8 +229,10 @@ func main() {
 		}
 		os.Exit(1)
 	}
+}
 
-	// MIB uploads and the generator Jobs expect this directory on the data volume.
+// seedFileStore creates the directories that MIB uploads and the generator Jobs expect on the data volume.
+func seedFileStore() {
 	fileStore := filestore.VolumeFileStore{Root: config.ValidatedEnv.VolumeLocation}
 	mibsDir := fileStore.Resolve(md.MibsSubDir)
 	if err := os.MkdirAll(mibsDir, 0777); err != nil {
@@ -223,13 +244,50 @@ func main() {
 		setupLog.Error(err, "unable to create generator output directory", "path", outputDir)
 		os.Exit(1)
 	}
+}
+
+func setupControllers(ctx context.Context, mgr ctrl.Manager, f flags) {
+	for _, controllerSetup := range controllerSetupFuncs {
+		if err := controllerSetup.setup(ctx, mgr, f); err != nil {
+			setupLog.Error(err, "unable to set up controller", "controller", controllerSetup.name)
+			os.Exit(1)
+		}
+	}
+	// +kubebuilder:scaffold:builder
+
+	mgr.GetWebhookServer().Register(alerts.WebhookPath, &alerts.Handler{
+		Client:   mgr.GetClient(),
+		Log:      ctrl.Log.WithName("AlertWebhook"),
+		Recorder: mgr.GetEventRecorder("chantico-alert-webhook"),
+	})
+}
+
+func setupHealthChecks(mgr ctrl.Manager) {
+	if err := mgr.AddHealthzCheck("healthz", healthz.Ping); err != nil {
+		setupLog.Error(err, "unable to set up health check")
+		os.Exit(1)
+	}
+	if err := mgr.AddReadyzCheck("readyz", healthz.Ping); err != nil {
+		setupLog.Error(err, "unable to set up ready check")
+		os.Exit(1)
+	}
+}
+
+func main() {
+	f := parseFlags()
+	tlsOpts := tlsOptions(f.enableHTTP2)
+	validateEnv()
+	seedFileStore()
 
 	mgr, err := ctrl.NewManager(ctrl.GetConfigOrDie(), ctrl.Options{
-		Scheme:                 scheme,
-		Metrics:                metricsServerOptions,
-		WebhookServer:          webhookServer,
-		HealthProbeBindAddress: probeAddr,
-		LeaderElection:         enableLeaderElection,
+		Scheme:  scheme,
+		Metrics: metricsOptions(f, tlsOpts),
+		WebhookServer: alerts.NewServer(webhook.Options{
+			TLSOpts: tlsOpts,
+			CertDir: f.webhookCertDir,
+		}, ctrl.Log.WithName("AlertWebhook")),
+		HealthProbeBindAddress: f.probeAddr,
+		LeaderElection:         f.enableLeaderElection,
 		LeaderElectionID:       "c8b0fb2f.chantico-project.github.io",
 		Cache:                  configureWatchNamespace(),
 	})
@@ -239,23 +297,8 @@ func main() {
 	}
 
 	ctx := ctrl.SetupSignalHandler()
-	for _, controllerSetup := range controllerSetupFuncs {
-		if err := controllerSetup.setup(ctx, mgr); err != nil {
-			setupLog.Error(err, "unable to set up controller", "controller", controllerSetup.name)
-			os.Exit(1)
-		}
-	}
-
-	// +kubebuilder:scaffold:builder
-
-	if err := mgr.AddHealthzCheck("healthz", healthz.Ping); err != nil {
-		setupLog.Error(err, "unable to set up health check")
-		os.Exit(1)
-	}
-	if err := mgr.AddReadyzCheck("readyz", healthz.Ping); err != nil {
-		setupLog.Error(err, "unable to set up ready check")
-		os.Exit(1)
-	}
+	setupControllers(ctx, mgr, f)
+	setupHealthChecks(mgr)
 
 	setupLog.Info("Starting Chantico manager")
 	if err := mgr.Start(ctx); err != nil {

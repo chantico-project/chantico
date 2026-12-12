@@ -23,10 +23,12 @@ import (
 	chantico "chantico/api/v1alpha1"
 	"chantico/internal/steps"
 
+	monitoringv1 "github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring/v1"
 	monitoringv1alpha1 "github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring/v1alpha1"
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/types"
+	"sigs.k8s.io/cluster-api/util/patch"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	util "sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
@@ -43,17 +45,21 @@ type TargetConfigurer interface {
 // +kubebuilder:rbac:groups=chantico-project.github.io,resources=physicalmeasurements/finalizers,verbs=create;update;patch
 // +kubebuilder:rbac:groups=chantico-project.github.io,resources=measurementdevices,verbs=get;list;watch
 // +kubebuilder:rbac:groups=monitoring.coreos.com,resources=scrapeconfigs,verbs=get;list;watch;create;update;patch;delete
+// +kubebuilder:rbac:groups=monitoring.coreos.com,resources=prometheusrules,verbs=get;list;watch;create;update;patch;delete
 
 // PhysicalMeasurementReconciler reconciles a PhysicalMeasurement object
 type PhysicalMeasurementReconciler struct {
 	client.Client
 	TargetConfigurer TargetConfigurer
+	// Alerting tells whether Alertmanager sends health alerts, so that health conditions are not left Unknown.
+	Alerting bool
 }
 
 func (r *PhysicalMeasurementReconciler) SetupWithManager(mgr ctrl.Manager) error {
 	return ctrl.NewControllerManagedBy(mgr).
 		For(&chantico.PhysicalMeasurement{}).
 		Owns(&monitoringv1alpha1.ScrapeConfig{}).
+		Owns(&monitoringv1.PrometheusRule{}).
 		WithLogConstructor(controllerLogConstructor(mgr, "PhysicalMeasurementController")).
 		Complete(r)
 }
@@ -72,7 +78,7 @@ func (r *PhysicalMeasurementReconciler) Reconcile(ctx context.Context, req ctrl.
 	l = l.WithValues("generation", physicalMeasurement.GetGeneration())
 	ctx = log.IntoContext(ctx, l)
 
-	patchStatus, err := newStatusPatcher(ctx, r.Client, physicalMeasurement)
+	patchStatus, err := newStatusPatcher(ctx, r.Client, physicalMeasurement, patch.WithOwnedConditions{Conditions: chantico.ControllerConditions})
 	if err != nil {
 		return ctrl.Result{}, err
 	}
@@ -167,6 +173,7 @@ func (r *PhysicalMeasurementReconciler) reconcileTargets(ctx context.Context, ph
 	}
 
 	physicalMeasurement.UpdateStatusCondition(chantico.ConditionApplied, metav1.ConditionTrue, chantico.ReasonReconciled, "Target configuration is up to date")
+	initHealthConditions(physicalMeasurement, r.Alerting)
 	return steps.Continue()
 }
 
