@@ -81,7 +81,7 @@ that only selects the resources managed by Chantico:
 ```yaml
 ruleSelector:
   matchLabels:
-    app.kubernetes.io/managed-by: chantico
+    chantico-project.io/prometheus-rule: "true"
 ruleNamespaceSelector:
   matchLabels:
     kubernetes.io/metadata.name: <release namespace>
@@ -98,6 +98,13 @@ The retention, scrape and evaluation intervals, and the VictoriaMetrics
 resource. The timeseries database is stored on a claim created from `prometheus.persistence` (enabled by
 default), so it is kept across restarts. The `chantico-prometheus` Service routes to the Prometheus pods
 created by the operator.
+
+Prometheus rules carry the `chantico-project.io/prometheus-rule: "true"` label,
+which the instance uses to select both the chart's static overhead rules and
+rules generated for `DataCenterResource`s. The static rule is installed in the
+watched namespace; when `controller.watchNamespace` is `*`, it is installed in
+the release namespace and the Prometheus instance selects rules from all
+namespaces.
 
 ## Grafana
 
