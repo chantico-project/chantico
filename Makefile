@@ -334,38 +334,38 @@ $(DOCS_CHANGELOG_OUTPUT_PATH): CHANGELOG.md
 		CHANGELOG.md >> $(DOCS_CHANGELOG_OUTPUT_PATH)
 
 DOCS_RELEASES_OUTPUT_PATH := $(DOCS_DIRECTORY)/content/releases.md
-DOCS_BASE_URL := https://chantico-project.github.io/chantico
+DOCS_RELEASES_TAG ?= $(shell git describe --tags --abbrev=0)
 
 .PHONY: docs-releases-page
-docs-releases-page: ## Generate the releases page listing all versions with links to their documentation
+docs-releases-page: ## Generate the releases page listing versions up to DOCS_RELEASES_TAG with links to their documentation
 	@echo "Generating $(DOCS_RELEASES_OUTPUT_PATH)..."
 	@{ \
-		tags=$$(git for-each-ref --sort=-v:refname --format='%(refname:short) %(creatordate:short)' 'refs/tags/v*'); \
-		latest=$$(printf '%s\n' "$$tags" | head -n 1 | cut -d' ' -f1); \
 		printf '%s\n' \
 			'---' \
 			'title: "Releases"' \
 			'weight: 5' \
+			'menus:' \
+			'  main:' \
+			'    name: "Releases"' \
+			'    weight: 5' \
 			'---' \
 			'' \
-			'All Chantico releases are listed below, newest first.' \
+			'[Latest Chantico documentation](./../../latest/)' \
 			'' \
-			'## Latest' \
-			'' \
-			"To return to the latest documentation, go to [the latest documentation]($(DOCS_BASE_URL)/)." \
-			'' \
-			'## All releases' \
-			'' \
-			'| Version | Date |' \
-			'| ------- | ---- |'; \
-		printf '%s\n' "$$tags" | while read -r tag date; do \
-			printf '| [%s]($(REPOSITORY_URL)/releases/tag/%s) | %s |\n' "$$tag" "$$tag" "$$date"; \
+			'| Version | Release | Source | Documentation |' \
+			'| ------- | ------- | ------ | ------------- |'; \
+		started=0; \
+		git for-each-ref --sort=-v:refname --format='%(refname:short)' 'refs/tags/v*' | \
+		while read -r version; do \
+			if [ "$$version" = "$(DOCS_RELEASES_TAG)" ]; then started=1; fi; \
+			[ "$$started" = 1 ] || continue; \
+			echo "| $$version | [release]($(REPOSITORY_URL)/releases/tag/$$version) | [source]($(REPOSITORY_URL)/tree/$$version) | [docs](./../../$$version/) |"; \
 		done; \
 	} > $(DOCS_RELEASES_OUTPUT_PATH)
 
 
 .PHONY: docs-sources
-docs-sources: docs-api docs-changelog docs-releases-page ## Generate changelog, releases page and API references
+docs-sources: docs-api docs-changelog ## Generate changelog and API references
 
 .PHONY: docs-mod-download
 docs-mod-download: hugo ## Download Hugo modules used by the documentation
@@ -376,6 +376,13 @@ docs-mod-download: hugo ## Download Hugo modules used by the documentation
 docs-build: docs-sources hugo ## Build the documentation with Hugo
 	@echo "Building docs with Hugo..."
 	@$(HUGO) build --source $(DOCS_DIRECTORY)
+
+.PHONY: docs-build-full
+docs-build-full: docs-sources docs-releases-page hugo ## Build the documentation with Hugo, including the releases page
+	@$(HUGO) build --source $(DOCS_DIRECTORY) --baseURL "" $(if $(DOCS_HUGO_DESTINATION),--destination $(DOCS_HUGO_DESTINATION))
+
+.PHONY: docs-serve-full
+docs-serve-full: docs-build-full docs-serve-only ## Build including the releases page and run the documentation
 
 .PHONY: docs-serve
 docs-serve: docs-build docs-serve-only ## Build and run the documentation

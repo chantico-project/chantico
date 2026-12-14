@@ -196,7 +196,7 @@ jobs:
     if: needs.release.outputs.version != ''
     needs: release
     permissions:
-      contents: read
+      contents: write
       pages: write
       id-token: write
     uses: $/.github/workflows/docs.yml
