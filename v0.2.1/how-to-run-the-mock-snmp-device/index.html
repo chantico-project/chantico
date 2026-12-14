@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>How to run the mock snmp device | Chantico</title>
+<meta name="keywords" content="">
+<meta name="description" content="The SNMP mock
+The snmp mock is an UDP server mocking a device using SNMP with an mock MIB file (./dev/TNO-PDU-MIB.txt) and providing the following metrics tnoPduEnergyValue and tnoPduPowerValue.
+Running locally
+Requirements
+
+net-snmp
+
+Running the server
+Running the following command will start the mock snmp server locally.
+go run ./dev/mock_snmp.go
+This will start a upd server on port 1161.
+Running the latest version with docker
+Running the following command will start the mock snmp server within docker and expose the port">
+<meta name="author" content="">
+<link rel="canonical" href="../how-to-run-the-mock-snmp-device/">
+<link crossorigin="anonymous" href="../assets/css/stylesheet.01de0cf7a606abfce8ed6089ab89e1538996376aac8ff05d3c7d2340f377b07c.css" integrity="sha256-Ad4M96YGq/zo7WCJq4nhU4mWN2qsj/BdPH0jQPN3sHw=" rel="preload stylesheet" as="style">
+<link rel="icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="mask-icon" href="../safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="../how-to-run-the-mock-snmp-device/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="/how-to-run-the-mock-snmp-device/">
+  <meta property="og:site_name" content="Chantico">
+  <meta property="og:title" content="How to run the mock snmp device">
+  <meta property="og:description" content="The SNMP mock The snmp mock is an UDP server mocking a device using SNMP with an mock MIB file (./dev/TNO-PDU-MIB.txt) and providing the following metrics tnoPduEnergyValue and tnoPduPowerValue.
+Running locally Requirements net-snmp Running the server Running the following command will start the mock snmp server locally.
+go run ./dev/mock_snmp.go This will start a upd server on port 1161.
+Running the latest version with docker Running the following command will start the mock snmp server within docker and expose the port">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How to run the mock snmp device">
+<meta name="twitter:description" content="The SNMP mock
+The snmp mock is an UDP server mocking a device using SNMP with an mock MIB file (./dev/TNO-PDU-MIB.txt) and providing the following metrics tnoPduEnergyValue and tnoPduPowerValue.
+Running locally
+Requirements
+
+net-snmp
+
+Running the server
+Running the following command will start the mock snmp server locally.
+go run ./dev/mock_snmp.go
+This will start a upd server on port 1161.
+Running the latest version with docker
+Running the following command will start the mock snmp server within docker and expose the port">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "How to run the mock snmp device",
+      "item": "/how-to-run-the-mock-snmp-device/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to run the mock snmp device",
+  "name": "How to run the mock snmp device",
+  "description": "The SNMP mock The snmp mock is an UDP server mocking a device using SNMP with an mock MIB file (./dev/TNO-PDU-MIB.txt) and providing the following metrics tnoPduEnergyValue and tnoPduPowerValue.\nRunning locally Requirements net-snmp Running the server Running the following command will start the mock snmp server locally.\ngo run ./dev/mock_snmp.go This will start a upd server on port 1161.\nRunning the latest version with docker Running the following command will start the mock snmp server within docker and expose the port\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "The SNMP mock The snmp mock is an UDP server mocking a device using SNMP with an mock MIB file (./dev/TNO-PDU-MIB.txt) and providing the following metrics tnoPduEnergyValue and tnoPduPowerValue.\nRunning locally Requirements net-snmp Running the server Running the following command will start the mock snmp server locally.\ngo run ./dev/mock_snmp.go This will start a upd server on port 1161.\nRunning the latest version with docker Running the following command will start the mock snmp server within docker and expose the port\ndocker run -p 1161:1161/udp ci.tno.nl/ipcei-cis-misd-sustainable-datacenters/wp2/energy-domain-controller/chantico/chantico-snmp-mock:latest Querying the server Get the values of the server\n# To get tnoPduEnergyValue snmpget -v2c -c public -M +./dev -m +TNO-PDU-MIB localhost:1161 tnoPduEnergyValue # Output: TNO-PDU-MIB::tnoPduPowerValue = INTEGER: 825 # To get tnoPduPowerValue snmpget -v2c -c public -M +./dev -m +TNO-PDU-MIB localhost:1161 tnoPduPowerValue # Output: TNO-PDU-MIB::tnoPduPowerValue = INTEGER: 68 Querying the chantico-snmp-mock running in the development setup If the development kind cluster is running the chantico-snmp-mock service is a Node Port that visible on port 31161. It can be queried as follow:\nsnmpget -v2c -c public -M +./dev -m +TNO-PDU-MIB localhost:31161 tnoPduEnergyValue Adding the snmp-mock in chantico (in custruction) Port forward chantico-filebrowser kubectl port-forward -n chantico svc/chantico-filebrowser 18888:80 Login in the web UI, localhost:18888 and Upload ./dev/TNO-PDU-MIB.txt to ./snmp/mibs/TNO-PDU-MIB.txt (The following steps are temporary until the MeasurementDevice operator is rolled out)\nIn the web UI, Upload the following yaml file at the following location ./snmp/yml/snmp.yml auths: default: community: public version: 2 modules: init: get: - 1.3.6.1.4.1.99999.1.0 metrics: - name: tnoPduEnergyValue oid: 1.3.6.1.4.1.99999.1 type: gauge help: A random energy value (in J) - 1.3.6.1.4.1.99999.1 Restart chantico-snmp service: kubectl rollout restart -n chantico deployment/chantico-snmp Port forward the snmp_exporter kubectl port-forward -n chantico svc/chantico-snmp 9116:9116 Curl the module (optionally this can be done via the web UI) curl -X GET 'http://localhost:9116/snmp?target='$(kubectl get -n chantico svc/chantico-snmp-mock -o jsonpath='{.spec.clusterIP}')':1161\u0026auth=default\u0026module=init' ",
+  "wordCount" : "300",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "/how-to-run-the-mock-snmp-device/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Chantico",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="../" accesskey="h" title="Chantico (Alt + H)">Chantico</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="../" title="Chantico">
+                    <span>Chantico</span>
+                </a>
+            </li>
+            <li>
+                <a href="../releases/" title="Releases">
+                    <span>Releases</span>
+                </a>
+            </li>
+            <li>
+                <a href="../use-cases/" title="Use-cases">
+                    <span>Use-cases</span>
+                </a>
+            </li>
+            <li>
+                <a href="../#how-tos" title="How to(s)">
+                    <span>How to(s)</span>
+                </a>
+            </li>
+            <li>
+                <a href="../" title="API Reference">
+                    <span>API Reference</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      How to run the mock snmp device
+    </h1>
+    <div class="post-meta">
+
+</div>
+  </header> 
+  <div class="post-content"><h2 id="the-snmp-mock">The SNMP mock<a hidden class="anchor" aria-hidden="true" href="#the-snmp-mock">#</a></h2>
+<p>The snmp mock is an UDP server mocking a device using SNMP with an mock MIB file (<code>./dev/TNO-PDU-MIB.txt</code>) and providing the following metrics <code>tnoPduEnergyValue</code> and <code>tnoPduPowerValue</code>.</p>
+<h2 id="running-locally">Running locally<a hidden class="anchor" aria-hidden="true" href="#running-locally">#</a></h2>
+<h3 id="requirements">Requirements<a hidden class="anchor" aria-hidden="true" href="#requirements">#</a></h3>
+<ul>
+<li><a href="https://www.net-snmp.org/">net-snmp</a></li>
+</ul>
+<h3 id="running-the-server">Running the server<a hidden class="anchor" aria-hidden="true" href="#running-the-server">#</a></h3>
+<p>Running the following command will start the mock snmp server locally.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-go" data-lang="go"><span style="display:flex;"><span><span style="color:#66d9ef">go</span> <span style="color:#a6e22e">run</span> .<span style="color:#f92672">/</span><span style="color:#a6e22e">dev</span><span style="color:#f92672">/</span><span style="color:#a6e22e">mock_snmp</span>.<span style="color:#66d9ef">go</span>
+</span></span></code></pre></div><p>This will start a upd server on port <code>1161</code>.</p>
+<h3 id="running-the-latest-version-with-docker">Running the latest version with docker<a hidden class="anchor" aria-hidden="true" href="#running-the-latest-version-with-docker">#</a></h3>
+<p>Running the following command will start the mock snmp server within docker and expose the port</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker run -p 1161:1161/udp ci.tno.nl/ipcei-cis-misd-sustainable-datacenters/wp2/energy-domain-controller/chantico/chantico-snmp-mock:latest
+</span></span></code></pre></div><h3 id="querying-the-server">Querying the server<a hidden class="anchor" aria-hidden="true" href="#querying-the-server">#</a></h3>
+<p>Get the values of the server</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># To get tnoPduEnergyValue</span>
+</span></span><span style="display:flex;"><span>snmpget -v2c -c public -M +./dev -m +TNO-PDU-MIB localhost:1161 tnoPduEnergyValue
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Output: TNO-PDU-MIB::tnoPduPowerValue = INTEGER: 825</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># To get tnoPduPowerValue</span>
+</span></span><span style="display:flex;"><span>snmpget -v2c -c public -M +./dev -m +TNO-PDU-MIB localhost:1161 tnoPduPowerValue
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Output: TNO-PDU-MIB::tnoPduPowerValue = INTEGER: 68</span>
+</span></span></code></pre></div><h2 id="querying-the-chantico-snmp-mock-running-in-the-development-setup">Querying the chantico-snmp-mock running in the development setup<a hidden class="anchor" aria-hidden="true" href="#querying-the-chantico-snmp-mock-running-in-the-development-setup">#</a></h2>
+<p>If the development kind cluster is running the <code>chantico-snmp-mock</code> service is a Node Port that visible on port <code>31161</code>.
+It can be queried as follow:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>snmpget -v2c -c public -M +./dev -m +TNO-PDU-MIB localhost:31161 tnoPduEnergyValue
+</span></span></code></pre></div><h2 id="adding-the-snmp-mock-in-chantico-in-custruction">Adding the snmp-mock in chantico (in custruction)<a hidden class="anchor" aria-hidden="true" href="#adding-the-snmp-mock-in-chantico-in-custruction">#</a></h2>
+<ul>
+<li>Port forward <code>chantico-filebrowser</code></li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>    kubectl port-forward -n chantico svc/chantico-filebrowser 18888:80
+</span></span></code></pre></div><ul>
+<li>Login in the web UI, <code>localhost:18888</code> and Upload <code>./dev/TNO-PDU-MIB.txt</code> to <code>./snmp/mibs/TNO-PDU-MIB.txt</code></li>
+</ul>
+<p>(The following steps are temporary until the MeasurementDevice operator is rolled out)</p>
+<ul>
+<li>In the web UI, Upload the following yaml file at the following location <code>./snmp/yml/snmp.yml</code></li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">auths</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">default</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">community</span>: <span style="color:#ae81ff">public</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">version</span>: <span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">modules</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">init</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">get</span>:
+</span></span><span style="display:flex;"><span>    - <span style="color:#ae81ff">1.3.6.1.4.1.99999.1.0</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">metrics</span>:
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">tnoPduEnergyValue</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">oid</span>: <span style="color:#ae81ff">1.3.6.1.4.1.99999.1</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">type</span>: <span style="color:#ae81ff">gauge</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">help</span>: <span style="color:#ae81ff">A random energy value (in J) - 1.3.6.1.4.1.99999.1</span>
+</span></span></code></pre></div><ul>
+<li>Restart <code>chantico-snmp</code> service:</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>kubectl rollout restart -n chantico deployment/chantico-snmp
+</span></span></code></pre></div><ul>
+<li>Port forward the snmp_exporter</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>    kubectl port-forward -n chantico svc/chantico-snmp 9116:9116
+</span></span></code></pre></div><ul>
+<li>Curl the module (optionally this can be done via the web UI)</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -X GET <span style="color:#e6db74">&#39;http://localhost:9116/snmp?target=&#39;</span><span style="color:#66d9ef">$(</span>kubectl get -n chantico svc/chantico-snmp-mock -o jsonpath<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;{.spec.clusterIP}&#39;</span><span style="color:#66d9ef">)</span><span style="color:#e6db74">&#39;:1161&amp;auth=default&amp;module=init&#39;</span>
+</span></span></code></pre></div>
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="../">Chantico</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

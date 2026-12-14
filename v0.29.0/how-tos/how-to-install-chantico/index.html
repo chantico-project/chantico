@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.164.0">
+    <meta name="generator" content="Relearn 9.0.3+36307e4ed23582638ab689240ac7b427217803ee">
+    <meta name="description" content="Installation of Chantico from OCI Registry The easiest option to install Chantico into your k8s cluster is by using the helm package from the OCI Registry.
+helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico --create-namespace # Latest version The command above installs the latest version of Chantico. See available chart versions. Also check out the releases or the changelog on the documentation website for the list of changes throughout the version history.">
+    <meta name="author" content="TNO">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="How to install Chantico :: Chantico">
+    <meta name="twitter:description" content="Installation of Chantico from OCI Registry The easiest option to install Chantico into your k8s cluster is by using the helm package from the OCI Registry.
+helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico --create-namespace # Latest version The command above installs the latest version of Chantico. See available chart versions. Also check out the releases or the changelog on the documentation website for the list of changes throughout the version history.">
+    <meta property="og:url" content="/how-tos/how-to-install-chantico/index.html">
+    <meta property="og:site_name" content="Chantico">
+    <meta property="og:title" content="How to install Chantico :: Chantico">
+    <meta property="og:description" content="Installation of Chantico from OCI Registry The easiest option to install Chantico into your k8s cluster is by using the helm package from the OCI Registry.
+helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico --create-namespace # Latest version The command above installs the latest version of Chantico. See available chart versions. Also check out the releases or the changelog on the documentation website for the list of changes throughout the version history.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="How to(s)">
+    <meta itemprop="name" content="How to install Chantico :: Chantico">
+    <meta itemprop="description" content="Installation of Chantico from OCI Registry The easiest option to install Chantico into your k8s cluster is by using the helm package from the OCI Registry.
+helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico --create-namespace # Latest version The command above installs the latest version of Chantico. See available chart versions. Also check out the releases or the changelog on the documentation website for the list of changes throughout the version history.">
+    <meta itemprop="wordCount" content="780">
+    <title>How to install Chantico :: Chantico</title>
+    <link href="../../images/favicon.png?1797239895" rel="icon" type="image/png">
+    <link href="../../css/auto-complete/auto-complete.min.css?1797239895" rel="stylesheet">
+    <script src="../../js/auto-complete/auto-complete.min.js?1797239895" defer></script>
+    <script src="../../js/search-lunr.min.js?1797239895" defer></script>
+    <script src="../../js/search.min.js?1797239895" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="../../searchindex.en.js?1797239895";
+    </script>
+    <script src="../../js/lunr/lunr.min.js?1797239895" defer></script>
+    <script src="../../js/lunr/lunr.stemmer.support.min.js?1797239895" defer></script>
+    <script src="../../js/lunr/lunr.multi.min.js?1797239895" defer></script>
+    <script src="../../js/lunr/lunr.en.min.js?1797239895" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="../../fonts/fontawesome/css/all.min.css?1797239895" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../fonts/fontawesome/css/all.min.css?1797239895" rel="stylesheet"></noscript>
+    <link href="../../css/perfect-scrollbar/perfect-scrollbar.min.css?1797239895" rel="stylesheet">
+    <link href="../../css/theme.min.css?1797239895" rel="stylesheet">
+    <link href="../../css/format-html.min.css?1797239895" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = `.min`;
+      window.relearn.path='\/how-tos\/how-to-install-chantico\/index.html';
+      window.relearn.relBasePath='..\/..';
+      window.relearn.relBaseUri='..\/..';
+      window.relearn.absBaseUri='';
+      window.relearn.disableInlineCopyToClipboard=true;
+      window.relearn.enableBlockCodeWrap=true;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'relearn-dark', 'relearn-light' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="../../css/custom.css?1797239895" rel="stylesheet">
+  </head>
+  <body class="mobile-support html" data-origin="/how-tos/how-to-install-chantico/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#installation-of-chantico-from-oci-registry">Installation of Chantico from OCI Registry</a></li>
+    <li><a href="#upgrading-using-oci-registry">Upgrading using OCI Registry</a></li>
+    <li><a href="#prometheus-operator-dependency">Prometheus Operator dependency</a></li>
+    <li><a href="#using-an-alternative-storage-class">Using an alternative storage class</a>
+      <ul>
+        <li><a href="#victoriametrics-storage">VictoriaMetrics storage</a></li>
+        <li><a href="#multi-node-clusters">Multi-node clusters</a></li>
+      </ul>
+    </li>
+    <li><a href="#watching-resources-in-different-namespaces">Watching resources in different namespaces</a></li>
+    <li><a href="#getting-started-with-the-deployed-chantico">Getting started with the deployed Chantico</a>
+      <ul>
+        <li><a href="#uninstall-chantico-on-k8s-cluster">Uninstall Chantico on K8s cluster</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../index.html"><span itemprop="name"> </span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../how-tos/index.html"><span itemprop="name">How to(s)</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">How to install Chantico</span><meta itemprop="position" content="3"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../how-tos/how-to-setup-the-local-development-environment/" title="How to set-up the local development environment (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../how-tos/how-to-run-the-mock-snmp-device/" title="How to run the mock snmp device (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable how-tos" tabindex="-1">
+        <div class="flex-block-wrapper">
+<article class="default">
+  <header class="headline">
+  </header>
+
+<h1 id="how-to-install-chantico">How to install Chantico</h1>
+
+<h2 id="installation-of-chantico-from-oci-registry">Installation of Chantico from OCI Registry<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The easiest option to install Chantico into your k8s cluster is by using the helm package from the OCI Registry.</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico --create-namespace <span class="c1"># Latest version</span></span></span></code></pre></div>
+<ul>
+<li>
+<p>The command above installs the latest version of Chantico. See available <a href="https://github.com/chantico-project/chantico/pkgs/container/charts%2Fchantico" rel="external">chart versions</a>. Also check out the <a href="https://github.com/chantico-project/chantico/releases" rel="external">releases</a> or the <a href="../../technical/changelog/">changelog</a> on the documentation website for the list of changes throughout the version history.</p>
+</li>
+<li>
+<p>Inspect the <a href="https://github.com/chantico-project/chantico/blob/main/chart/values.yaml" rel="external">values.yaml</a> file to see what parameters can be provided. For example, excluding the Chantico controller from the installation can be done with <code>--set controller.include=false</code>.</p>
+</li>
+</ul>
+<h2 id="upgrading-using-oci-registry">Upgrading using OCI Registry<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>To upgrade an existing chantico deployment to a new version, run <code>helm upgrade</code> with the new version provided.</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">helm upgrade chantico oci://ghcr.io/chantico-project/charts/chantico --version &lt;version&gt; -n chantico</span></span></code></pre></div>
+<h2 id="prometheus-operator-dependency">Prometheus Operator dependency<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Chantico configures Prometheus through <a href="https://prometheus-operator.dev/" rel="external">Prometheus Operator</a>. The Chantico chart depends on the <a href="https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack" rel="external">kube-prometheus-stack</a> chart, which installs the operator, its CRDs and Grafana. Only these components are enabled; Alertmanager, node exporter, kube-state-metrics and the default rules are disabled. Chantico then creates a <code>Prometheus</code> resource that the operator turns into a running Prometheus instance.</p>
+<p>Grafana is configured under the <code>kube-prometheus-stack.grafana</code> key in the chart values, for example:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico --create-namespace --set kube-prometheus-stack.grafana.adminPassword<span class="o">=</span>&lt;password&gt;</span></span></code></pre></div>
+<p>See <a href="../../technical/prometheus-operator/">Prometheus Operator integration</a> for details.</p>
+<h2 id="using-an-alternative-storage-class">Using an alternative storage class<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The Chantico chart creates two persistent volumes:</p>
+<ul>
+<li><code>pvc</code>: claim with data shared by the controller, SNMP generator jobs, filebrowser and Prometheus.</li>
+<li><code>victoriaMetrics.pvc</code>: settings of the claim template of the VictoriaMetrics StatefulSet.</li>
+</ul>
+<p>By default, both claims use the default storage class of the cluster. Override <code>storageClassName</code> when installing or upgrading Chantico. Each block also accepts <code>storage</code>, <code>accessModes</code> and <code>volumeName</code>.</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico --create-namespace <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --set pvc.storageClassName<span class="o">=</span><span class="s2">&#34;STORAGE_CLASS_NAME&#34;</span></span></span></code></pre></div>
+<p>The shared claim name is configured with <code>persistentVolumeClaimName</code>. To use an existing claim, set its name and disable creation with <code>pvc.include=false</code>. Disabling creation does not disable the volume mount.</p>
+<h3 id="victoriametrics-storage">VictoriaMetrics storage<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>VictoriaMetrics runs as a StatefulSet that creates its own claim, <code>chantico-volume-mount-chantico-victoriametrics-0</code>, from a claim template. Set a different storage class or size with <code>victoriaMetrics.pvc</code>.</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico --create-namespace <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --set victoriaMetrics.pvc.storageClassName<span class="o">=</span><span class="s2">&#34;STORAGE_CLASS_NAME&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  --set victoriaMetrics.pvc.storage<span class="o">=</span><span class="s2">&#34;10Gi&#34;</span></span></span></code></pre></div>
+<p>To bind the claim to a specific existing volume, set <code>victoriaMetrics.pvc.volumeName</code>. The claim is not removed when the StatefulSet or release is deleted, so VictoriaMetrics data is kept. VictoriaMetrics stores its data in the <code>victoria-metrics/</code> directory of its claim.</p>
+<p>You can list the storage classes available on your cluster with kubectl.</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl get storageclass</span></span></code></pre></div>
+<h3 id="multi-node-clusters">Multi-node clusters<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>With the default <code>ReadWriteOnce</code> access mode, the shared volume can only be attached to one node. The chart and the controller therefore schedule all pods that use it, including SNMP generator jobs and Prometheus, on the same node. Required pod affinity selects pods using the same claim in the same namespace and uses <code>kubernetes.io/hostname</code> as the topology key.</p>
+<p>VictoriaMetrics has its own claim and no affinity to the shared volume, so it can run on a different node.</p>
+<p>Use a CSI storage class for multi-node deployments. The chart&rsquo;s optional <code>hostPath</code> PV remains intended for single-node development.</p>
+<h2 id="watching-resources-in-different-namespaces">Watching resources in different namespaces<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>By default, the Chantico controller manages resources in the namespace it is deployed in.
+If you want it to watch resources in a different namespace, you can override the <code>controller.watchNamespace</code> value when installing or upgrading Chantico. You can set this value to a single namespace or to an asterisk to give access to the managed resources in all namespaces.</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico --create-namespace --set controller.watchNamespace<span class="o">=</span><span class="s2">&#34;*&#34;</span></span></span></code></pre></div>
+<h2 id="getting-started-with-the-deployed-chantico">Getting started with the deployed Chantico<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>After Chantico is successfully deployed on your cluster, you can start making use of it for measuring your datacenter hardware of interest. Currently this can only be done with manual configuration, until a more automated approach has been implemented. Chantico inherently configures SNMP walks for endpoints by means of <code>MIB</code> and <code>.yaml</code> files. The steps of configuring this typically follows the following how-to guides:</p>
+<ol>
+<li><a href="../../how-tos/how-to-register-an-snmp-device-type/">How to register an SNMP device type</a> - Upload the MIB files to use and make <code>.yaml</code> files for measurement devices. Also see the example at <code>config/samples/chantico_v1alpha1_measurementdevice_mock.yaml</code>.</li>
+<li><a href="../../how-tos/how-to-register-a-physical-snmp-device/">How to register a physical SNMP device</a> - Define IP address(es) of interest in physical measurement <code>.yaml</code> file. Example at <code>config/samples/chantico_v1alpha1_physicalmeasurement.yaml</code>.</li>
+<li>With the MIB files, measurement devices and physical measurements in place, the targets should be accessible and scrapeable in Prometheus. Perform port forwarding on the Prometheus deployment to validate the result of this setup. If done successful one should see a timeseries of the requested value(s).</li>
+<li><a href="../../how-tos/how-to-register-data-center-resources/">How to register data center resources</a> When desired, encapsulate data center structure using data center resources.</li>
+</ol>
+<h3 id="uninstall-chantico-on-k8s-cluster">Uninstall Chantico on K8s cluster<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<ol>
+<li>Remove Chantico together with dependencies like CRDs:</li>
+</ol>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">helm uninstall chantico -n chantico</span></span></code></pre></div>
+<ol start="2">
+<li>Optionally, delete the namespace:</li>
+</ol>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl delete namespace chantico</span></span></code></pre></div>
+
+  <footer class="footline">
+  </footer>
+</article>
+        </div>
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <a id="R-logo" class="R-default direction-column" href="../../index.html">
+          <span class="logo-image default-animation" data-r-logo-variant="relearn-dark relearn-light">
+<img class="lazy figure-image" loading="lazy" src="../../logo/chantico-dark.png" style="height: auto;width: auto;">
+          </span>
+        </a>
+        <search><form action="../../search/index.html" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-fw fa-search"></i></button>
+            <label class="a11y-only" for="R-search-by">Search</label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-fw fa-times" title="Clear search"></i></button>
+          </div>
+        </form></search>
+      </div>
+      <div id="R-homelinks" class="default-animation homelinks">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="/index.html"><a class="padding" href="../../"><i class="fa-fw fas fa-home"></i> Home</a></li>
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="" data-nav-id="/releases/index.html"><a class="padding" href="../../releases/">Releases</a></li>
+            <li class="parent " data-nav-id="/how-tos/index.html"><a class="padding default-animation" href="../../how-tos/">How to(s)</a><ul id="R-subsections-4b5edafe66bdd2f06bdf218336298eaa" class="collapsible-menu">
+            <li class="" data-nav-id="/how-tos/how-to-setup-the-local-development-environment/index.html"><a class="padding" href="../../how-tos/how-to-setup-the-local-development-environment/">How to set-up the local development environment</a></li>
+            <li class="active " data-nav-id="/how-tos/how-to-install-chantico/index.html"><a class="padding" href="../../how-tos/how-to-install-chantico/">How to install Chantico</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-run-the-mock-snmp-device/index.html"><a class="padding" href="../../how-tos/how-to-run-the-mock-snmp-device/">How to run the mock snmp device</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-run-the-mock-prometheus-exporter/index.html"><a class="padding" href="../../how-tos/how-to-run-the-mock-prometheus-exporter/">How to run the VM Attribution mock</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-register-an-snmp-device-type/index.html"><a class="padding" href="../../how-tos/how-to-register-an-snmp-device-type/">How to register an SNMP device type</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-register-a-physical-snmp-device/index.html"><a class="padding" href="../../how-tos/how-to-register-a-physical-snmp-device/">How to register a physical snmp device</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-register-data-center-resources/index.html"><a class="padding" href="../../how-tos/how-to-register-data-center-resources/">How to register data center resources</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-attribute-energy-to-a-virtual-machine/index.html"><a class="padding" href="../../how-tos/how-to-attribute-energy-to-a-virtual-machine/">How to attribute energy to a virtual machine</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-run-webapp/index.html"><a class="padding" href="../../how-tos/how-to-run-webapp/">How to run the webapp</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-run-a-stress-test/index.html"><a class="padding" href="../../how-tos/how-to-run-a-stress-test/">How to run a stress test</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-create-new-custom-resource-definitions/index.html"><a class="padding" href="../../how-tos/how-to-create-new-custom-resource-definitions/">How to create new custom resource definitions</a></li></ul></li>
+            <li class="" data-nav-id="/roadmap/index.html"><a class="padding default-animation" href="../../roadmap/">Roadmap</a><ul id="R-subsections-f939c3a1d667647bd0f79ce76e2fcdc8" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/technical/index.html"><a class="padding default-animation" href="../../technical/">Technical documentation</a><ul id="R-subsections-89088df538d3ce442b836678a791ca12" class="collapsible-menu"></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-variantswitcher">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-paint-brush"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <label class="a11y-only" for="R-select-variant">Theme</label>
+                  <select id="R-select-variant">
+                    <option id="R-select-variant-relearn-dark" value="relearn-dark" selected>Relearn Dark</option>
+                    <option id="R-select-variant-relearn-light" value="relearn-light">Relearn Light</option>
+                  </select>
+                </div>
+                <div class="clear"></div>
+              </div>
+              <script>window.relearn.markVariant();</script>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><p>Built with <a href="https://gohugo.io/" rel="external">Hugo</a> and <a href="https://mcshelby.github.io/hugo-theme-relearn/index.html" rel="external">Relearn</a>.</p>
+<p>Copyright 2025-2026 <a href="https://www.tno.nl/en/">TNO</a>. <a href="https://github.com/chantico-project/chantico">Chantico</a> is licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="license">Apache License, Version 2.0</a>. Published documentation is available under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license">CC-BY 4.0</a>.</p>
+</div>
+      </div>
+    </aside>
+    <script src="../../js/perfect-scrollbar/perfect-scrollbar.min.js?1797239895" defer></script>
+    <script src="../../js/theme.min.js?1797239895" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

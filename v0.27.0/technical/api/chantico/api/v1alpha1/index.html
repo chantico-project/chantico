@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.164.0">
+    <meta name="generator" content="Relearn 9.0.3+36307e4ed23582638ab689240ac7b427217803ee">
+    <meta name="description" content="Package v1alpha1 contains API Schema definitions for the chantico v1alpha1 API group &#43;kubebuilder:object:generate=true &#43;groupName=chantico-project.github.io">
+    <meta name="author" content="TNO">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="v1alpha1 :: Chantico">
+    <meta name="twitter:description" content="Package v1alpha1 contains API Schema definitions for the chantico v1alpha1 API group &#43;kubebuilder:object:generate=true &#43;groupName=chantico-project.github.io">
+    <meta property="og:url" content="/technical/api/chantico/api/v1alpha1/index.html">
+    <meta property="og:site_name" content="Chantico">
+    <meta property="og:title" content="v1alpha1 :: Chantico">
+    <meta property="og:description" content="Package v1alpha1 contains API Schema definitions for the chantico v1alpha1 API group &#43;kubebuilder:object:generate=true &#43;groupName=chantico-project.github.io">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="website">
+    <meta itemprop="name" content="v1alpha1 :: Chantico">
+    <meta itemprop="description" content="Package v1alpha1 contains API Schema definitions for the chantico v1alpha1 API group &#43;kubebuilder:object:generate=true &#43;groupName=chantico-project.github.io">
+    <meta itemprop="wordCount" content="1988">
+    <title>v1alpha1 :: Chantico</title>
+    <link href="../../../../../technical/api/chantico/api/v1alpha1/index.xml" rel="alternate" type="application/rss+xml" title="v1alpha1 :: Chantico">
+    <link href="../../../../../images/favicon.png?1797239886" rel="icon" type="image/png">
+    <link href="../../../../../css/auto-complete/auto-complete.min.css?1797239886" rel="stylesheet">
+    <script src="../../../../../js/auto-complete/auto-complete.min.js?1797239886" defer></script>
+    <script src="../../../../../js/search-lunr.min.js?1797239886" defer></script>
+    <script src="../../../../../js/search.min.js?1797239886" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="../../../../../searchindex.en.js?1797239886";
+    </script>
+    <script src="../../../../../js/lunr/lunr.min.js?1797239886" defer></script>
+    <script src="../../../../../js/lunr/lunr.stemmer.support.min.js?1797239886" defer></script>
+    <script src="../../../../../js/lunr/lunr.multi.min.js?1797239886" defer></script>
+    <script src="../../../../../js/lunr/lunr.en.min.js?1797239886" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="../../../../../fonts/fontawesome/css/all.min.css?1797239886" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../../../../fonts/fontawesome/css/all.min.css?1797239886" rel="stylesheet"></noscript>
+    <link href="../../../../../css/perfect-scrollbar/perfect-scrollbar.min.css?1797239886" rel="stylesheet">
+    <link href="../../../../../css/theme.min.css?1797239886" rel="stylesheet">
+    <link href="../../../../../css/format-html.min.css?1797239886" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = `.min`;
+      window.relearn.path='\/technical\/api\/chantico\/api\/v1alpha1\/index.html';
+      window.relearn.relBasePath='..\/..\/..\/..\/..';
+      window.relearn.relBaseUri='..\/..\/..\/..\/..';
+      window.relearn.absBaseUri='';
+      window.relearn.disableInlineCopyToClipboard=true;
+      window.relearn.enableBlockCodeWrap=true;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'relearn-dark', 'relearn-light' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="../../../../../css/custom.css?1797239886" rel="stylesheet">
+  </head>
+  <body class="mobile-support html" data-origin="/technical/api/chantico/api/v1alpha1/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper"> 
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../../../index.html"><span itemprop="name"> </span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../../../technical/index.html"><span itemprop="name">Technical documentation</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../../../technical/api/index.html"><span itemprop="name">Reference</span></a><meta itemprop="position" content="3">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../../../technical/api/chantico/index.html"><span itemprop="name">chantico</span></a><meta itemprop="position" content="4">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../../../technical/api/chantico/api/index.html"><span itemprop="name">api</span></a><meta itemprop="position" content="5">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">v1alpha1</span><meta itemprop="position" content="6"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../../../../technical/api/chantico/api/" title="api (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../../../../technical/api/chantico/cmd/" title="cmd (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable docs" tabindex="-1">
+        <div class="flex-block-wrapper">
+<article class="default">
+  <header class="headline">
+  </header>
+
+<h1 id="v1alpha1">v1alpha1</h1>
+
+
+<h2 id="pkg-overview">package v1alpha1</h2>
+<pre class="chroma"><span class="kn">import</span><span class="w"> </span><span class="s">&#34;chantico/api/v1alpha1&#34;</span></pre>
+<p>Package v1alpha1 contains API Schema definitions for the chantico v1alpha1 API group
++kubebuilder:object:generate=true
++groupName=chantico-project.github.io
+<h3 id="pkg-index">Index</h3>
+<ul>
+  <li><a href="#pkg-constants">Constants</a></li><li><a href="#pkg-variables">Variables</a></li><li>
+      <a href="#ConditionReason">type ConditionReason</a>
+      </li>
+  <li>
+      <a href="#ConditionType">type ConditionType</a>
+      </li>
+  <li>
+      <a href="#DataCenterResource">type DataCenterResource</a>
+      <ul>
+          <li><a href="#DataCenterResource.DeepCopy">func (in *DataCenterResource) DeepCopy() *DataCenterResource</a></li>
+          <li><a href="#DataCenterResource.DeepCopyInto">func (in *DataCenterResource) DeepCopyInto(out *DataCenterResource)</a></li>
+          <li><a href="#DataCenterResource.DeepCopyObject">func (in *DataCenterResource) DeepCopyObject() runtime.Object</a></li>
+          <li><a href="#DataCenterResource.GetConditions">func (m *DataCenterResource) GetConditions() *[]metav1.Condition</a></li>
+          <li><a href="#DataCenterResource.UpdateStatusCondition">func (m *DataCenterResource) UpdateStatusCondition(t ConditionType, s metav1.ConditionStatus, reason ConditionReason, msg string)</a></li>
+          </ul>
+      </li>
+  <li>
+      <a href="#DataCenterResourceList">type DataCenterResourceList</a>
+      <ul>
+          <li><a href="#DataCenterResourceList.DeepCopy">func (in *DataCenterResourceList) DeepCopy() *DataCenterResourceList</a></li>
+          <li><a href="#DataCenterResourceList.DeepCopyInto">func (in *DataCenterResourceList) DeepCopyInto(out *DataCenterResourceList)</a></li>
+          <li><a href="#DataCenterResourceList.DeepCopyObject">func (in *DataCenterResourceList) DeepCopyObject() runtime.Object</a></li>
+          </ul>
+      </li>
+  <li>
+      <a href="#DataCenterResourceSpec">type DataCenterResourceSpec</a>
+      <ul>
+          <li><a href="#DataCenterResourceSpec.DeepCopy">func (in *DataCenterResourceSpec) DeepCopy() *DataCenterResourceSpec</a></li>
+          <li><a href="#DataCenterResourceSpec.DeepCopyInto">func (in *DataCenterResourceSpec) DeepCopyInto(out *DataCenterResourceSpec)</a></li>
+          <li><a href="#DataCenterResourceSpec.ParentNames">func (s *DataCenterResourceSpec) ParentNames() []string</a></li>
+          </ul>
+      </li>
+  <li>
+      <a href="#DataCenterResourceStatus">type DataCenterResourceStatus</a>
+      <ul>
+          <li><a href="#DataCenterResourceStatus.DeepCopy">func (in *DataCenterResourceStatus) DeepCopy() *DataCenterResourceStatus</a></li>
+          <li><a href="#DataCenterResourceStatus.DeepCopyInto">func (in *DataCenterResourceStatus) DeepCopyInto(out *DataCenterResourceStatus)</a></li>
+          </ul>
+      </li>
+  <li>
+      <a href="#MeasurementDevice">type MeasurementDevice</a>
+      <ul>
+          <li><a href="#MeasurementDevice.DeepCopy">func (in *MeasurementDevice) DeepCopy() *MeasurementDevice</a></li>
+          <li><a href="#MeasurementDevice.DeepCopyInto">func (in *MeasurementDevice) DeepCopyInto(out *MeasurementDevice)</a></li>
+          <li><a href="#MeasurementDevice.DeepCopyObject">func (in *MeasurementDevice) DeepCopyObject() runtime.Object</a></li>
+          <li><a href="#MeasurementDevice.GetConditions">func (m *MeasurementDevice) GetConditions() *[]metav1.Condition</a></li>
+          <li><a href="#MeasurementDevice.UpdateStatusCondition">func (m *MeasurementDevice) UpdateStatusCondition(t ConditionType, s metav1.ConditionStatus, reason ConditionReason, msg string)</a></li>
+          </ul>
+      </li>
+  <li>
+      <a href="#MeasurementDeviceList">type MeasurementDeviceList</a>
+      <ul>
+          <li><a href="#MeasurementDeviceList.DeepCopy">func (in *MeasurementDeviceList) DeepCopy() *MeasurementDeviceList</a></li>
+          <li><a href="#MeasurementDeviceList.DeepCopyInto">func (in *MeasurementDeviceList) DeepCopyInto(out *MeasurementDeviceList)</a></li>
+          <li><a href="#MeasurementDeviceList.DeepCopyObject">func (in *MeasurementDeviceList) DeepCopyObject() runtime.Object</a></li>
+          </ul>
+      </li>
+  <li>
+      <a href="#MeasurementDeviceSpec">type MeasurementDeviceSpec</a>
+      <ul>
+          <li><a href="#MeasurementDeviceSpec.DeepCopy">func (in *MeasurementDeviceSpec) DeepCopy() *MeasurementDeviceSpec</a></li>
+          <li><a href="#MeasurementDeviceSpec.DeepCopyInto">func (in *MeasurementDeviceSpec) DeepCopyInto(out *MeasurementDeviceSpec)</a></li>
+          </ul>
+      </li>
+  <li>
+      <a href="#MeasurementDeviceStatus">type MeasurementDeviceStatus</a>
+      <ul>
+          <li><a href="#MeasurementDeviceStatus.DeepCopy">func (in *MeasurementDeviceStatus) DeepCopy() *MeasurementDeviceStatus</a></li>
+          <li><a href="#MeasurementDeviceStatus.DeepCopyInto">func (in *MeasurementDeviceStatus) DeepCopyInto(out *MeasurementDeviceStatus)</a></li>
+          </ul>
+      </li>
+  <li>
+      <a href="#ParentRef">type ParentRef</a>
+      <ul>
+          <li><a href="#ParentRef.DeepCopy">func (in *ParentRef) DeepCopy() *ParentRef</a></li>
+          <li><a href="#ParentRef.DeepCopyInto">func (in *ParentRef) DeepCopyInto(out *ParentRef)</a></li>
+          </ul>
+      </li>
+  <li>
+      <a href="#PhysicalMeasurement">type PhysicalMeasurement</a>
+      <ul>
+          <li><a href="#PhysicalMeasurement.DeepCopy">func (in *PhysicalMeasurement) DeepCopy() *PhysicalMeasurement</a></li>
+          <li><a href="#PhysicalMeasurement.DeepCopyInto">func (in *PhysicalMeasurement) DeepCopyInto(out *PhysicalMeasurement)</a></li>
+          <li><a href="#PhysicalMeasurement.DeepCopyObject">func (in *PhysicalMeasurement) DeepCopyObject() runtime.Object</a></li>
+          <li><a href="#PhysicalMeasurement.GetConditions">func (m *PhysicalMeasurement) GetConditions() *[]metav1.Condition</a></li>
+          <li><a href="#PhysicalMeasurement.UpdateStatusCondition">func (m *PhysicalMeasurement) UpdateStatusCondition(t ConditionType, s metav1.ConditionStatus, reason ConditionReason, msg string)</a></li>
+          </ul>
+      </li>
+  <li>
+      <a href="#PhysicalMeasurementList">type PhysicalMeasurementList</a>
+      <ul>
+          <li><a href="#PhysicalMeasurementList.DeepCopy">func (in *PhysicalMeasurementList) DeepCopy() *PhysicalMeasurementList</a></li>
+          <li><a href="#PhysicalMeasurementList.DeepCopyInto">func (in *PhysicalMeasurementList) DeepCopyInto(out *PhysicalMeasurementList)</a></li>
+          <li><a href="#PhysicalMeasurementList.DeepCopyObject">func (in *PhysicalMeasurementList) DeepCopyObject() runtime.Object</a></li>
+          </ul>
+      </li>
+  <li>
+      <a href="#PhysicalMeasurementSpec">type PhysicalMeasurementSpec</a>
+      <ul>
+          <li><a href="#PhysicalMeasurementSpec.DeepCopy">func (in *PhysicalMeasurementSpec) DeepCopy() *PhysicalMeasurementSpec</a></li>
+          <li><a href="#PhysicalMeasurementSpec.DeepCopyInto">func (in *PhysicalMeasurementSpec) DeepCopyInto(out *PhysicalMeasurementSpec)</a></li>
+          </ul>
+      </li>
+  <li>
+      <a href="#PhysicalMeasurementStatus">type PhysicalMeasurementStatus</a>
+      <ul>
+          <li><a href="#PhysicalMeasurementStatus.DeepCopy">func (in *PhysicalMeasurementStatus) DeepCopy() *PhysicalMeasurementStatus</a></li>
+          <li><a href="#PhysicalMeasurementStatus.DeepCopyInto">func (in *PhysicalMeasurementStatus) DeepCopyInto(out *PhysicalMeasurementStatus)</a></li>
+          </ul>
+      </li>
+  <li>
+      <a href="#PhysicalMeasurementType">type PhysicalMeasurementType</a>
+      </li>
+  </ul><h3 id="pkg-constants">Constants</h3>
+  <pre class="chroma"><span class="kd">const</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">	</span><span id="RequeueDelay"><span class="nx">RequeueDelay</span></span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><a href="https://pkg.go.dev/time"><span class="nx">time</span></a><span class="p">.</span><a href="https://pkg.go.dev/time#Second"><span class="nx">Second</span></a><span class="w">
+</span><span class="w">	</span><span id="ReloadInterval"><span class="nx">ReloadInterval</span></span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><a href="https://pkg.go.dev/time"><span class="nx">time</span></a><span class="p">.</span><a href="https://pkg.go.dev/time#Second"><span class="nx">Second</span></a><span class="w">
+</span><span class="w">	</span><span id="ReloadTimeout"><span class="nx">ReloadTimeout</span></span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><a href="https://pkg.go.dev/time"><span class="nx">time</span></a><span class="p">.</span><a href="https://pkg.go.dev/time#Minute"><span class="nx">Minute</span></a><span class="w">
+</span><span class="w">	</span><span id="SNMPJobTimeout"><span class="nx">SNMPJobTimeout</span></span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><a href="https://pkg.go.dev/time"><span class="nx">time</span></a><span class="p">.</span><a href="https://pkg.go.dev/time#Minute"><span class="nx">Minute</span></a><span class="w">
+</span><span class="w"></span><span class="p">)</span></pre>
+  <pre class="chroma"><span class="kd">const</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">	</span><span id="DataCenterResourceGraphFinalizer"><span class="nx">DataCenterResourceGraphFinalizer</span></span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;datacenterresource.finalizer.chantico-project.github.io/graph&#34;</span><span class="w">
+</span><span class="w"></span><span class="p">)</span></pre>
+  <pre class="chroma"><span class="kd">const</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">	</span><span id="EndpointRequeueDelay"><span class="nx">EndpointRequeueDelay</span></span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><a href="https://pkg.go.dev/time"><span class="nx">time</span></a><span class="p">.</span><a href="https://pkg.go.dev/time#Second"><span class="nx">Second</span></a><span class="w">
+</span><span class="w"></span><span class="p">)</span></pre>
+  <pre class="chroma"><span class="kd">const</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">	</span><span id="PhysicalMeasurementFinalizer"><span class="nx">PhysicalMeasurementFinalizer</span></span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;physicalmeasurement.chantico-project.github.io/finalizer&#34;</span><span class="w">
+</span><span class="w"></span><span class="p">)</span></pre>
+  <pre class="chroma"><span class="kd">const</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">	</span><span id="SNMPUpdateFinalizer"><span class="nx">SNMPUpdateFinalizer</span></span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;measurementdevice.finalizer.chantico-project.github.io/snmp-update&#34;</span><span class="w">
+</span><span class="w"></span><span class="p">)</span></pre>
+  <h3 id="pkg-variables">Variables</h3>
+  <pre class="chroma"><span class="kd">var</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">	</span><span class="c1">// GroupVersion is group version used to register these objects</span><span class="w">
+</span><span class="w">	</span><span id="GroupVersion"><span class="nx">GroupVersion</span></span><span class="w"> </span><span class="p">=</span><span class="w"> </span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/runtime/schema"><span class="nx">schema</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/runtime/schema#GroupVersion"><span class="nx">GroupVersion</span></a><span class="p">{</span><span class="nx">Group</span><span class="p">:</span><span class="w"> </span><span class="s">&#34;chantico-project.github.io&#34;</span><span class="p">,</span><span class="w"> </span><span class="nx">Version</span><span class="p">:</span><span class="w"> </span><span class="s">&#34;v1alpha1&#34;</span><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="w">	</span><span class="c1">// SchemeBuilder is used to add go types to the GroupVersionKind scheme</span><span class="w">
+</span><span class="w">	</span><span id="SchemeBuilder"><span class="nx">SchemeBuilder</span></span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="o">&amp;</span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/scheme"><span class="nx">scheme</span></a><span class="p">.</span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/scheme#Builder"><span class="nx">Builder</span></a><span class="p">{</span><a href="#GroupVersion"><span class="nx">GroupVersion</span></a><span class="p">:</span><span class="w"> </span><a href="#GroupVersion"><span class="nx">GroupVersion</span></a><span class="p">}</span><span class="w">
+</span><span class="w">
+</span><span class="w">	</span><span class="c1">// AddToScheme adds the types in this group-version to the given scheme.</span><span class="w">
+</span><span class="w">	</span><span id="AddToScheme"><span class="nx">AddToScheme</span></span><span class="w"> </span><span class="p">=</span><span class="w"> </span><a href="#SchemeBuilder"><span class="nx">SchemeBuilder</span></a><span class="p">.</span><span class="nx">AddToScheme</span><span class="w">
+</span><span class="w"></span><span class="p">)</span></pre>
+  <h3 id="pkg-types">Types</h3>
+  <h3 id="ConditionReason">type ConditionReason</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">ConditionReason</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a></pre>
+    <pre class="chroma"><span class="kd">const</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">	</span><span id="ReasonReconciling"><span class="nx">ReasonReconciling</span></span><span class="w">              </span><a href="#ConditionReason"><span class="nx">ConditionReason</span></a><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;Reconciling&#34;</span><span class="w">
+</span><span class="w">	</span><span id="ReasonReconciled"><span class="nx">ReasonReconciled</span></span><span class="w">               </span><a href="#ConditionReason"><span class="nx">ConditionReason</span></a><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;Reconciled&#34;</span><span class="w">
+</span><span class="w">	</span><span id="ReasonInvalidSpec"><span class="nx">ReasonInvalidSpec</span></span><span class="w">              </span><a href="#ConditionReason"><span class="nx">ConditionReason</span></a><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;InvalidSpec&#34;</span><span class="w">
+</span><span class="w">	</span><span id="ReasonDependencyUnavailable"><span class="nx">ReasonDependencyUnavailable</span></span><span class="w">    </span><a href="#ConditionReason"><span class="nx">ConditionReason</span></a><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;DependencyUnavailable&#34;</span><span class="w">
+</span><span class="w">	</span><span id="ReasonGenerationPending"><span class="nx">ReasonGenerationPending</span></span><span class="w">        </span><a href="#ConditionReason"><span class="nx">ConditionReason</span></a><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;GenerationPending&#34;</span><span class="w">
+</span><span class="w">	</span><span id="ReasonGenerationFailed"><span class="nx">ReasonGenerationFailed</span></span><span class="w">         </span><a href="#ConditionReason"><span class="nx">ConditionReason</span></a><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;GenerationFailed&#34;</span><span class="w">
+</span><span class="w">	</span><span id="ReasonApplyFailed"><span class="nx">ReasonApplyFailed</span></span><span class="w">              </span><a href="#ConditionReason"><span class="nx">ConditionReason</span></a><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;ApplyFailed&#34;</span><span class="w">
+</span><span class="w">	</span><span id="ReasonCleanupFailed"><span class="nx">ReasonCleanupFailed</span></span><span class="w">            </span><a href="#ConditionReason"><span class="nx">ConditionReason</span></a><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;CleanupFailed&#34;</span><span class="w">
+</span><span class="w">	</span><span id="ReasonReloadFailed"><span class="nx">ReasonReloadFailed</span></span><span class="w">             </span><a href="#ConditionReason"><span class="nx">ConditionReason</span></a><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;ReloadFailed&#34;</span><span class="w">
+</span><span class="w">	</span><span id="ReasonTemplateResolutionFailed"><span class="nx">ReasonTemplateResolutionFailed</span></span><span class="w"> </span><a href="#ConditionReason"><span class="nx">ConditionReason</span></a><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;TemplateResolutionFailed&#34;</span><span class="w">
+</span><span class="w"></span><span class="p">)</span></pre>
+  <h3 id="ConditionType">type ConditionType</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">ConditionType</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a></pre>
+    <pre class="chroma"><span class="kd">const</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">	</span><span id="ConditionReady"><span class="nx">ConditionReady</span></span><span class="w">     </span><a href="#ConditionType"><span class="nx">ConditionType</span></a><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;Ready&#34;</span><span class="w">     </span><span class="c1">// Used in both DataCenterResource and MeasurementDevice CRDs. True only when fully converged.</span><span class="w">
+</span><span class="w">	</span><span id="ConditionValidated"><span class="nx">ConditionValidated</span></span><span class="w"> </span><a href="#ConditionType"><span class="nx">ConditionType</span></a><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;Validated&#34;</span><span class="w"> </span><span class="c1">// Used in DataCenterResource and PhysicalMeasurement CRDs. True only when the spec has been validated.</span><span class="w">
+</span><span class="w">	</span><span id="ConditionGenerated"><span class="nx">ConditionGenerated</span></span><span class="w"> </span><a href="#ConditionType"><span class="nx">ConditionType</span></a><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;Generated&#34;</span><span class="w"> </span><span class="c1">// Used in MeasurementDevice CRD. True only when the spec has been generated.</span><span class="w">
+</span><span class="w">	</span><span id="ConditionApplied"><span class="nx">ConditionApplied</span></span><span class="w">   </span><a href="#ConditionType"><span class="nx">ConditionType</span></a><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;Applied&#34;</span><span class="w">   </span><span class="c1">// Used in Both DataCenterResource and MeasurementDevice CRDs. True only when runtime config has been written/applied.</span><span class="w">
+</span><span class="w"></span><span class="p">)</span></pre>
+  <h3 id="DataCenterResource">type DataCenterResource</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">DataCenterResource</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">	</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#TypeMeta"><span class="nx">TypeMeta</span></a><span class="w"> </span><span class="s">`json:&#34;,inline&#34;`</span><span class="w">
+</span><span class="w">
+</span><span class="w">	</span><span class="c1">// metadata is a standard object metadata</span><span class="w">
+</span><span class="w">	</span><span class="c1">// +optional</span><span class="w">
+</span><span class="w">	</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#ObjectMeta"><span class="nx">ObjectMeta</span></a><span class="w"> </span><span class="s">`json:&#34;metadata,omitzero&#34;`</span><span class="w">
+</span><span class="w">
+</span><span class="w">	</span><span class="c1">// spec defines the desired state of DataCenterResource</span><span class="w">
+</span><span class="w">	</span><span class="c1">// +required</span><span class="w">
+</span><span class="w">	</span><span id="DataCenterResource.Spec"><span class="nx">Spec</span></span><span class="w"> </span><a href="#DataCenterResourceSpec"><span class="nx">DataCenterResourceSpec</span></a><span class="w"> </span><span class="s">`json:&#34;spec&#34;`</span><span class="w">
+</span><span class="w">
+</span><span class="w">	</span><span class="c1">// status defines the observed state of DataCenterResource</span><span class="w">
+</span><span class="w">	</span><span class="c1">// +optional</span><span class="w">
+</span><span class="w">	</span><span id="DataCenterResource.Status"><span class="nx">Status</span></span><span class="w"> </span><a href="#DataCenterResourceStatus"><span class="nx">DataCenterResourceStatus</span></a><span class="w"> </span><span class="s">`json:&#34;status,omitzero&#34;`</span><span class="w">
+</span><span class="w"></span><span class="p">}</span></pre>
+    <p>DataCenterResource is the Schema for the datacenterresources API
+<h4 id="DataCenterResource.DeepCopy">func (*DataCenterResource) DeepCopy</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResource"><span class="nx">DataCenterResource</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopy</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResource"><span class="nx">DataCenterResource</span></a></pre>
+  <p>DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DataCenterResource.
+<h4 id="DataCenterResource.DeepCopyInto">func (*DataCenterResource) DeepCopyInto</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResource"><span class="nx">DataCenterResource</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyInto</span><span class="p">(</span><span class="nx">out</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResource"><span class="nx">DataCenterResource</span></a><span class="p">)</span></pre>
+  <p>DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+<h4 id="DataCenterResource.DeepCopyObject">func (*DataCenterResource) DeepCopyObject</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResource"><span class="nx">DataCenterResource</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyObject</span><span class="p">()</span><span class="w"> </span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/runtime"><span class="nx">runtime</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/runtime#Object"><span class="nx">Object</span></a></pre>
+  <p>DeepCopyObject is an autogenerated deepcopy function, copying the receiver, creating a new runtime.Object.
+<h4 id="DataCenterResource.GetConditions">func (*DataCenterResource) GetConditions</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">m</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResource"><span class="nx">DataCenterResource</span></a><span class="p">)</span><span class="w"> </span><span class="nf">GetConditions</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="p">[]</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#Condition"><span class="nx">Condition</span></a></pre>
+  <h4 id="DataCenterResource.UpdateStatusCondition">func (*DataCenterResource) UpdateStatusCondition</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">m</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResource"><span class="nx">DataCenterResource</span></a><span class="p">)</span><span class="w"> </span><span class="nf">UpdateStatusCondition</span><span class="p">(</span><span class="nx">t</span><span class="w"> </span><a href="#ConditionType"><span class="nx">ConditionType</span></a><span class="p">,</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#ConditionStatus"><span class="nx">ConditionStatus</span></a><span class="p">,</span><span class="w"> </span><span class="nx">reason</span><span class="w"> </span><a href="#ConditionReason"><span class="nx">ConditionReason</span></a><span class="p">,</span><span class="w"> </span><span class="nx">msg</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">)</span></pre>
+  <h3 id="DataCenterResourceList">type DataCenterResourceList</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">DataCenterResourceList</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">	</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#TypeMeta"><span class="nx">TypeMeta</span></a><span class="w"> </span><span class="s">`json:&#34;,inline&#34;`</span><span class="w">
+</span><span class="w">	</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#ListMeta"><span class="nx">ListMeta</span></a><span class="w"> </span><span class="s">`json:&#34;metadata,omitzero&#34;`</span><span class="w">
+</span><span class="w">	</span><span id="DataCenterResourceList.Items"><span class="nx">Items</span></span><span class="w">           </span><span class="p">[]</span><a href="#DataCenterResource"><span class="nx">DataCenterResource</span></a><span class="w"> </span><span class="s">`json:&#34;items&#34;`</span><span class="w">
+</span><span class="w"></span><span class="p">}</span></pre>
+    <p>DataCenterResourceList contains a list of DataCenterResource
+<h4 id="DataCenterResourceList.DeepCopy">func (*DataCenterResourceList) DeepCopy</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResourceList"><span class="nx">DataCenterResourceList</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopy</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResourceList"><span class="nx">DataCenterResourceList</span></a></pre>
+  <p>DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DataCenterResourceList.
+<h4 id="DataCenterResourceList.DeepCopyInto">func (*DataCenterResourceList) DeepCopyInto</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResourceList"><span class="nx">DataCenterResourceList</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyInto</span><span class="p">(</span><span class="nx">out</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResourceList"><span class="nx">DataCenterResourceList</span></a><span class="p">)</span></pre>
+  <p>DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+<h4 id="DataCenterResourceList.DeepCopyObject">func (*DataCenterResourceList) DeepCopyObject</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResourceList"><span class="nx">DataCenterResourceList</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyObject</span><span class="p">()</span><span class="w"> </span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/runtime"><span class="nx">runtime</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/runtime#Object"><span class="nx">Object</span></a></pre>
+  <p>DeepCopyObject is an autogenerated deepcopy function, copying the receiver, creating a new runtime.Object.
+<h3 id="DataCenterResourceSpec">type DataCenterResourceSpec</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">DataCenterResourceSpec</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">	</span><span id="DataCenterResourceSpec.Type"><span class="nx">Type</span></span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="w"> </span><span class="s">`json:&#34;type&#34;`</span><span class="w">
+</span><span class="w">
+</span><span class="w">	</span><span class="c1">// Parents lists the parent DataCenterResources that feed energy into</span><span class="w">
+</span><span class="w">	</span><span class="c1">// this node. Each entry carries an optional coefficient representing</span><span class="w">
+</span><span class="w">	</span><span class="c1">// the proportional share of the parent&#39;s energy attributable to this</span><span class="w">
+</span><span class="w">	</span><span class="c1">// child. The coefficient is written as a Prometheus recording rule so</span><span class="w">
+</span><span class="w">	</span><span class="c1">// that the energy formula can reference it.</span><span class="w">
+</span><span class="w">	</span><span class="c1">// +optional</span><span class="w">
+</span><span class="w">	</span><span id="DataCenterResourceSpec.Parents"><span class="nx">Parents</span></span><span class="w"> </span><span class="p">[]</span><a href="#ParentRef"><span class="nx">ParentRef</span></a><span class="w"> </span><span class="s">`json:&#34;parents,omitempty&#34;`</span><span class="w">
+</span><span class="w">
+</span><span class="w">	</span><span class="c1">// EnergyMetric is shorthand for energyMetricFrom.value.</span><span class="w">
+</span><span class="w">	</span><span class="c1">// +optional</span><span class="w">
+</span><span class="w">	</span><span id="DataCenterResourceSpec.EnergyMetric"><span class="nx">EnergyMetric</span></span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="w"> </span><span class="s">`json:&#34;energyMetric,omitempty&#34;`</span><span class="w">
+</span><span class="w">
+</span><span class="w">	</span><span class="c1">// EnergyMetricFrom is the Prometheus metric name for the raw energy timeseries</span><span class="w">
+</span><span class="w">	</span><span class="c1">// of this resource. Only set for root nodes (e.g. PDUs) whose energy</span><span class="w">
+</span><span class="w">	</span><span class="c1">// timeseries is produced directly by hardware / an exporter.</span><span class="w">
+</span><span class="w">	</span><span class="c1">// +optional</span><span class="w">
+</span><span class="w">	</span><span id="DataCenterResourceSpec.EnergyMetricFrom"><span class="nx">EnergyMetricFrom</span></span><span class="w"> </span><span class="o">*</span><a href="../../internal/k8s/"><span class="nx">k8s</span></a><span class="p">.</span><a href="../../internal/k8s/#TemplateFrom"><span class="nx">TemplateFrom</span></a><span class="w"> </span><span class="s">`json:&#34;energyMetricFrom,omitempty&#34;`</span><span class="w">
+</span><span class="w">
+</span><span class="w">	</span><span class="c1">// AdditionalLabels are applied directly to the prometheus time series for this resource to</span><span class="w">
+</span><span class="w">	</span><span class="c1">// add additional identification information. If a label conflicts with existing labels, the additional label is skipped.</span><span class="w">
+</span><span class="w">	</span><span class="c1">// +optional</span><span class="w">
+</span><span class="w">	</span><span id="DataCenterResourceSpec.AdditionalLabels"><span class="nx">AdditionalLabels</span></span><span class="w"> </span><span class="kd">map</span><span class="p">[</span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">]</span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="w"> </span><span class="s">`json:&#34;additionalLabels,omitempty&#34;`</span><span class="w">
+</span><span class="w"></span><span class="p">}</span></pre>
+    <p>DataCenterResourceSpec defines the desired state of DataCenterResource
++kubebuilder:validation:XValidation:rule=&quot;(has(self.parents)&amp;&amp;size(self.parents)&gt;0)||has(self.energyMetric)||has(self.energyMetricFrom)&quot;,message=&quot;Resource must have at least one parent, energyMetric or energyMetricFrom&quot;
++kubebuilder:validation:XValidation:rule=&quot;!(has(self.energyMetric)&amp;&amp;has(self.energyMetricFrom))&quot;,message=&quot;EnergyMetric and EnergyMetricFrom cannot be set at the same time&quot;
+<h4 id="DataCenterResourceSpec.DeepCopy">func (*DataCenterResourceSpec) DeepCopy</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResourceSpec"><span class="nx">DataCenterResourceSpec</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopy</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResourceSpec"><span class="nx">DataCenterResourceSpec</span></a></pre>
+  <p>DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DataCenterResourceSpec.
+<h4 id="DataCenterResourceSpec.DeepCopyInto">func (*DataCenterResourceSpec) DeepCopyInto</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResourceSpec"><span class="nx">DataCenterResourceSpec</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyInto</span><span class="p">(</span><span class="nx">out</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResourceSpec"><span class="nx">DataCenterResourceSpec</span></a><span class="p">)</span></pre>
+  <p>DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+<h4 id="DataCenterResourceSpec.ParentNames">func (*DataCenterResourceSpec) ParentNames</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">s</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResourceSpec"><span class="nx">DataCenterResourceSpec</span></a><span class="p">)</span><span class="w"> </span><span class="nf">ParentNames</span><span class="p">()</span><span class="w"> </span><span class="p">[]</span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a></pre>
+  <p>ParentNames returns a flat list of parent resource names, for use in
+validation, indexing, and anywhere the full ParentRef is not needed.
+<h3 id="DataCenterResourceStatus">type DataCenterResourceStatus</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">DataCenterResourceStatus</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">	</span><span id="DataCenterResourceStatus.ObservedGeneration"><span class="nx">ObservedGeneration</span></span><span class="w"> </span><a href="https://pkg.go.dev/builtin#int64"><span class="kt">int64</span></a><span class="w">              </span><span class="s">`json:&#34;observedGeneration,omitempty&#34;`</span><span class="w">
+</span><span class="w">	</span><span id="DataCenterResourceStatus.InvolvedResource"><span class="nx">InvolvedResource</span></span><span class="w">   </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="w">             </span><span class="s">`json:&#34;involvedResource,omitempty&#34;`</span><span class="w">
+</span><span class="w">	</span><span id="DataCenterResourceStatus.Conditions"><span class="nx">Conditions</span></span><span class="w">         </span><span class="p">[]</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#Condition"><span class="nx">Condition</span></a><span class="w"> </span><span class="s">`json:&#34;conditions,omitempty&#34;`</span><span class="w">
+</span><span class="w"></span><span class="p">}</span></pre>
+    <p>DataCenterResourceStatus defines the observed state of DataCenterResource.
+<h4 id="DataCenterResourceStatus.DeepCopy">func (*DataCenterResourceStatus) DeepCopy</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResourceStatus"><span class="nx">DataCenterResourceStatus</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopy</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResourceStatus"><span class="nx">DataCenterResourceStatus</span></a></pre>
+  <p>DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new DataCenterResourceStatus.
+<h4 id="DataCenterResourceStatus.DeepCopyInto">func (*DataCenterResourceStatus) DeepCopyInto</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResourceStatus"><span class="nx">DataCenterResourceStatus</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyInto</span><span class="p">(</span><span class="nx">out</span><span class="w"> </span><span class="o">*</span><a href="#DataCenterResourceStatus"><span class="nx">DataCenterResourceStatus</span></a><span class="p">)</span></pre>
+  <p>DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+<h3 id="MeasurementDevice">type MeasurementDevice</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">MeasurementDevice</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">	</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#TypeMeta"><span class="nx">TypeMeta</span></a><span class="w">   </span><span class="s">`json:&#34;,inline&#34;`</span><span class="w">
+</span><span class="w">	</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#ObjectMeta"><span class="nx">ObjectMeta</span></a><span class="w"> </span><span class="s">`json:&#34;metadata,omitempty&#34;`</span><span class="w">
+</span><span class="w">
+</span><span class="w">	</span><span id="MeasurementDevice.Spec"><span class="nx">Spec</span></span><span class="w">   </span><a href="#MeasurementDeviceSpec"><span class="nx">MeasurementDeviceSpec</span></a><span class="w">   </span><span class="s">`json:&#34;spec,omitempty&#34;`</span><span class="w">
+</span><span class="w">	</span><span id="MeasurementDevice.Status"><span class="nx">Status</span></span><span class="w"> </span><a href="#MeasurementDeviceStatus"><span class="nx">MeasurementDeviceStatus</span></a><span class="w"> </span><span class="s">`json:&#34;status,omitempty&#34;`</span><span class="w">
+</span><span class="w"></span><span class="p">}</span></pre>
+    <p>MeasurementDevice is the Schema for the measurementdevices API
+<h4 id="MeasurementDevice.DeepCopy">func (*MeasurementDevice) DeepCopy</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDevice"><span class="nx">MeasurementDevice</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopy</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDevice"><span class="nx">MeasurementDevice</span></a></pre>
+  <p>DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new MeasurementDevice.
+<h4 id="MeasurementDevice.DeepCopyInto">func (*MeasurementDevice) DeepCopyInto</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDevice"><span class="nx">MeasurementDevice</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyInto</span><span class="p">(</span><span class="nx">out</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDevice"><span class="nx">MeasurementDevice</span></a><span class="p">)</span></pre>
+  <p>DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+<h4 id="MeasurementDevice.DeepCopyObject">func (*MeasurementDevice) DeepCopyObject</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDevice"><span class="nx">MeasurementDevice</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyObject</span><span class="p">()</span><span class="w"> </span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/runtime"><span class="nx">runtime</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/runtime#Object"><span class="nx">Object</span></a></pre>
+  <p>DeepCopyObject is an autogenerated deepcopy function, copying the receiver, creating a new runtime.Object.
+<h4 id="MeasurementDevice.GetConditions">func (*MeasurementDevice) GetConditions</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">m</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDevice"><span class="nx">MeasurementDevice</span></a><span class="p">)</span><span class="w"> </span><span class="nf">GetConditions</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="p">[]</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#Condition"><span class="nx">Condition</span></a></pre>
+  <h4 id="MeasurementDevice.UpdateStatusCondition">func (*MeasurementDevice) UpdateStatusCondition</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">m</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDevice"><span class="nx">MeasurementDevice</span></a><span class="p">)</span><span class="w"> </span><span class="nf">UpdateStatusCondition</span><span class="p">(</span><span class="nx">t</span><span class="w"> </span><a href="#ConditionType"><span class="nx">ConditionType</span></a><span class="p">,</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#ConditionStatus"><span class="nx">ConditionStatus</span></a><span class="p">,</span><span class="w"> </span><span class="nx">reason</span><span class="w"> </span><a href="#ConditionReason"><span class="nx">ConditionReason</span></a><span class="p">,</span><span class="w"> </span><span class="nx">msg</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">)</span></pre>
+  <h3 id="MeasurementDeviceList">type MeasurementDeviceList</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">MeasurementDeviceList</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">	</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#TypeMeta"><span class="nx">TypeMeta</span></a><span class="w"> </span><span class="s">`json:&#34;,inline&#34;`</span><span class="w">
+</span><span class="w">	</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#ListMeta"><span class="nx">ListMeta</span></a><span class="w"> </span><span class="s">`json:&#34;metadata,omitempty&#34;`</span><span class="w">
+</span><span class="w">	</span><span id="MeasurementDeviceList.Items"><span class="nx">Items</span></span><span class="w">           </span><span class="p">[]</span><a href="#MeasurementDevice"><span class="nx">MeasurementDevice</span></a><span class="w"> </span><span class="s">`json:&#34;items&#34;`</span><span class="w">
+</span><span class="w"></span><span class="p">}</span></pre>
+    <p>MeasurementDeviceList contains a list of MeasurementDevice
+<h4 id="MeasurementDeviceList.DeepCopy">func (*MeasurementDeviceList) DeepCopy</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDeviceList"><span class="nx">MeasurementDeviceList</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopy</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDeviceList"><span class="nx">MeasurementDeviceList</span></a></pre>
+  <p>DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new MeasurementDeviceList.
+<h4 id="MeasurementDeviceList.DeepCopyInto">func (*MeasurementDeviceList) DeepCopyInto</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDeviceList"><span class="nx">MeasurementDeviceList</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyInto</span><span class="p">(</span><span class="nx">out</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDeviceList"><span class="nx">MeasurementDeviceList</span></a><span class="p">)</span></pre>
+  <p>DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+<h4 id="MeasurementDeviceList.DeepCopyObject">func (*MeasurementDeviceList) DeepCopyObject</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDeviceList"><span class="nx">MeasurementDeviceList</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyObject</span><span class="p">()</span><span class="w"> </span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/runtime"><span class="nx">runtime</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/runtime#Object"><span class="nx">Object</span></a></pre>
+  <p>DeepCopyObject is an autogenerated deepcopy function, copying the receiver, creating a new runtime.Object.
+<h3 id="MeasurementDeviceSpec">type MeasurementDeviceSpec</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">MeasurementDeviceSpec</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">	</span><span id="MeasurementDeviceSpec.Walks"><span class="nx">Walks</span></span><span class="w">    </span><span class="p">[]</span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="w">                    </span><span class="s">`yaml:&#34;walks&#34; json:&#34;walks&#34;`</span><span class="w">
+</span><span class="w">	</span><span id="MeasurementDeviceSpec.AuthFrom"><span class="nx">AuthFrom</span></span><span class="w"> </span><span class="o">*</span><a href="../../internal/k8s/"><span class="nx">ch</span></a><span class="p">.</span><a href="../../internal/k8s/#SecretConfigMapSelector"><span class="nx">SecretConfigMapSelector</span></a><span class="w"> </span><span class="s">`yaml:&#34;authFrom&#34; json:&#34;authFrom&#34;`</span><span class="w">
+</span><span class="w"></span><span class="p">}</span></pre>
+    <p>MeasurementDeviceSpec defines the desired state of MeasurementDevice
+<h4 id="MeasurementDeviceSpec.DeepCopy">func (*MeasurementDeviceSpec) DeepCopy</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDeviceSpec"><span class="nx">MeasurementDeviceSpec</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopy</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDeviceSpec"><span class="nx">MeasurementDeviceSpec</span></a></pre>
+  <p>DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new MeasurementDeviceSpec.
+<h4 id="MeasurementDeviceSpec.DeepCopyInto">func (*MeasurementDeviceSpec) DeepCopyInto</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDeviceSpec"><span class="nx">MeasurementDeviceSpec</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyInto</span><span class="p">(</span><span class="nx">out</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDeviceSpec"><span class="nx">MeasurementDeviceSpec</span></a><span class="p">)</span></pre>
+  <p>DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+<h3 id="MeasurementDeviceStatus">type MeasurementDeviceStatus</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">MeasurementDeviceStatus</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">	</span><span class="c1">// INSERT ADDITIONAL STATUS FIELD - define observed state of cluster</span><span class="w">
+</span><span class="w">	</span><span class="c1">// Important: Run &#34;make&#34; to regenerate code after modifying this file</span><span class="w">
+</span><span class="w">	</span><span id="MeasurementDeviceStatus.ObservedGeneration"><span class="nx">ObservedGeneration</span></span><span class="w"> </span><a href="https://pkg.go.dev/builtin#int64"><span class="kt">int64</span></a><span class="w">              </span><span class="s">`json:&#34;observedGeneration,omitempty&#34;`</span><span class="w">
+</span><span class="w">	</span><span id="MeasurementDeviceStatus.ConfigHash"><span class="nx">ConfigHash</span></span><span class="w">         </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="w">             </span><span class="s">`json:&#34;configHash,omitempty&#34;`</span><span class="w">
+</span><span class="w">	</span><span id="MeasurementDeviceStatus.Conditions"><span class="nx">Conditions</span></span><span class="w">         </span><span class="p">[]</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#Condition"><span class="nx">Condition</span></a><span class="w"> </span><span class="s">`json:&#34;conditions,omitempty&#34;`</span><span class="w">
+</span><span class="w"></span><span class="p">}</span></pre>
+    <p>MeasurementDeviceStatus defines the observed state of MeasurementDevice
+<h4 id="MeasurementDeviceStatus.DeepCopy">func (*MeasurementDeviceStatus) DeepCopy</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDeviceStatus"><span class="nx">MeasurementDeviceStatus</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopy</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDeviceStatus"><span class="nx">MeasurementDeviceStatus</span></a></pre>
+  <p>DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new MeasurementDeviceStatus.
+<h4 id="MeasurementDeviceStatus.DeepCopyInto">func (*MeasurementDeviceStatus) DeepCopyInto</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDeviceStatus"><span class="nx">MeasurementDeviceStatus</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyInto</span><span class="p">(</span><span class="nx">out</span><span class="w"> </span><span class="o">*</span><a href="#MeasurementDeviceStatus"><span class="nx">MeasurementDeviceStatus</span></a><span class="p">)</span></pre>
+  <p>DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+<h3 id="ParentRef">type ParentRef</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">ParentRef</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">	</span><span class="c1">// Name is the name of the parent DataCenterResource.</span><span class="w">
+</span><span class="w">	</span><span id="ParentRef.Name"><span class="nx">Name</span></span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="w"> </span><span class="s">`json:&#34;name&#34;`</span><span class="w">
+</span><span class="w">
+</span><span class="w">	</span><span class="c1">// Coefficient is shorthand for coefficientFrom.value.</span><span class="w">
+</span><span class="w">	</span><span class="c1">// +optional</span><span class="w">
+</span><span class="w">	</span><span id="ParentRef.Coefficient"><span class="nx">Coefficient</span></span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="w"> </span><span class="s">`json:&#34;coefficient,omitempty&#34;`</span><span class="w">
+</span><span class="w">
+</span><span class="w">	</span><span class="c1">// CoefficientFrom is the energy coefficient for the edge from this parent</span><span class="w">
+</span><span class="w">	</span><span class="c1">// to the current node. It is a PromQL expression (often a literal</span><span class="w">
+</span><span class="w">	</span><span class="c1">// number) that will be written as a Prometheus recording rule.</span><span class="w">
+</span><span class="w">	</span><span class="c1">// +optional</span><span class="w">
+</span><span class="w">	</span><span id="ParentRef.CoefficientFrom"><span class="nx">CoefficientFrom</span></span><span class="w"> </span><span class="o">*</span><a href="../../internal/k8s/"><span class="nx">k8s</span></a><span class="p">.</span><a href="../../internal/k8s/#TemplateFrom"><span class="nx">TemplateFrom</span></a><span class="w"> </span><span class="s">`json:&#34;coefficientFrom,omitempty&#34;`</span><span class="w">
+</span><span class="w"></span><span class="p">}</span></pre>
+    <p>ParentRef references a parent DataCenterResource and carries the energy
+coefficient for the edge from that parent to this node.
+The coefficient represents what fraction of the parent&apos;s energy is
+attributable to this child.
++kubebuilder:validation:XValidation:rule=&quot;has(self.coefficient) != has(self.coefficientFrom)&quot;,message=&quot;Exactly one of coefficient or coefficientFrom must be set&quot;
+<h4 id="ParentRef.DeepCopy">func (*ParentRef) DeepCopy</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#ParentRef"><span class="nx">ParentRef</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopy</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><a href="#ParentRef"><span class="nx">ParentRef</span></a></pre>
+  <p>DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new ParentRef.
+<h4 id="ParentRef.DeepCopyInto">func (*ParentRef) DeepCopyInto</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#ParentRef"><span class="nx">ParentRef</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyInto</span><span class="p">(</span><span class="nx">out</span><span class="w"> </span><span class="o">*</span><a href="#ParentRef"><span class="nx">ParentRef</span></a><span class="p">)</span></pre>
+  <p>DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+<h3 id="PhysicalMeasurement">type PhysicalMeasurement</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">PhysicalMeasurement</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">	</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#TypeMeta"><span class="nx">TypeMeta</span></a><span class="w">   </span><span class="s">`json:&#34;,inline&#34;`</span><span class="w">
+</span><span class="w">	</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#ObjectMeta"><span class="nx">ObjectMeta</span></a><span class="w"> </span><span class="s">`json:&#34;metadata,omitempty&#34;`</span><span class="w">
+</span><span class="w">
+</span><span class="w">	</span><span id="PhysicalMeasurement.Spec"><span class="nx">Spec</span></span><span class="w">   </span><a href="#PhysicalMeasurementSpec"><span class="nx">PhysicalMeasurementSpec</span></a><span class="w">   </span><span class="s">`json:&#34;spec,omitempty&#34;`</span><span class="w">
+</span><span class="w">	</span><span id="PhysicalMeasurement.Status"><span class="nx">Status</span></span><span class="w"> </span><a href="#PhysicalMeasurementStatus"><span class="nx">PhysicalMeasurementStatus</span></a><span class="w"> </span><span class="s">`json:&#34;status,omitempty&#34;`</span><span class="w">
+</span><span class="w"></span><span class="p">}</span></pre>
+    <p>PhysicalMeasurement is the Schema for the physicalmeasurements API
+<h4 id="PhysicalMeasurement.DeepCopy">func (*PhysicalMeasurement) DeepCopy</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurement"><span class="nx">PhysicalMeasurement</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopy</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurement"><span class="nx">PhysicalMeasurement</span></a></pre>
+  <p>DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new PhysicalMeasurement.
+<h4 id="PhysicalMeasurement.DeepCopyInto">func (*PhysicalMeasurement) DeepCopyInto</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurement"><span class="nx">PhysicalMeasurement</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyInto</span><span class="p">(</span><span class="nx">out</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurement"><span class="nx">PhysicalMeasurement</span></a><span class="p">)</span></pre>
+  <p>DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+<h4 id="PhysicalMeasurement.DeepCopyObject">func (*PhysicalMeasurement) DeepCopyObject</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurement"><span class="nx">PhysicalMeasurement</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyObject</span><span class="p">()</span><span class="w"> </span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/runtime"><span class="nx">runtime</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/runtime#Object"><span class="nx">Object</span></a></pre>
+  <p>DeepCopyObject is an autogenerated deepcopy function, copying the receiver, creating a new runtime.Object.
+<h4 id="PhysicalMeasurement.GetConditions">func (*PhysicalMeasurement) GetConditions</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">m</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurement"><span class="nx">PhysicalMeasurement</span></a><span class="p">)</span><span class="w"> </span><span class="nf">GetConditions</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><span class="p">[]</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#Condition"><span class="nx">Condition</span></a></pre>
+  <h4 id="PhysicalMeasurement.UpdateStatusCondition">func (*PhysicalMeasurement) UpdateStatusCondition</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">m</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurement"><span class="nx">PhysicalMeasurement</span></a><span class="p">)</span><span class="w"> </span><span class="nf">UpdateStatusCondition</span><span class="p">(</span><span class="nx">t</span><span class="w"> </span><a href="#ConditionType"><span class="nx">ConditionType</span></a><span class="p">,</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#ConditionStatus"><span class="nx">ConditionStatus</span></a><span class="p">,</span><span class="w"> </span><span class="nx">reason</span><span class="w"> </span><a href="#ConditionReason"><span class="nx">ConditionReason</span></a><span class="p">,</span><span class="w"> </span><span class="nx">msg</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">)</span></pre>
+  <h3 id="PhysicalMeasurementList">type PhysicalMeasurementList</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">PhysicalMeasurementList</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">	</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#TypeMeta"><span class="nx">TypeMeta</span></a><span class="w"> </span><span class="s">`json:&#34;,inline&#34;`</span><span class="w">
+</span><span class="w">	</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#ListMeta"><span class="nx">ListMeta</span></a><span class="w"> </span><span class="s">`json:&#34;metadata,omitempty&#34;`</span><span class="w">
+</span><span class="w">	</span><span id="PhysicalMeasurementList.Items"><span class="nx">Items</span></span><span class="w">           </span><span class="p">[]</span><a href="#PhysicalMeasurement"><span class="nx">PhysicalMeasurement</span></a><span class="w"> </span><span class="s">`json:&#34;items&#34;`</span><span class="w">
+</span><span class="w"></span><span class="p">}</span></pre>
+    <p>PhysicalMeasurementList contains a list of PhysicalMeasurement
+<h4 id="PhysicalMeasurementList.DeepCopy">func (*PhysicalMeasurementList) DeepCopy</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurementList"><span class="nx">PhysicalMeasurementList</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopy</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurementList"><span class="nx">PhysicalMeasurementList</span></a></pre>
+  <p>DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new PhysicalMeasurementList.
+<h4 id="PhysicalMeasurementList.DeepCopyInto">func (*PhysicalMeasurementList) DeepCopyInto</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurementList"><span class="nx">PhysicalMeasurementList</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyInto</span><span class="p">(</span><span class="nx">out</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurementList"><span class="nx">PhysicalMeasurementList</span></a><span class="p">)</span></pre>
+  <p>DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+<h4 id="PhysicalMeasurementList.DeepCopyObject">func (*PhysicalMeasurementList) DeepCopyObject</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurementList"><span class="nx">PhysicalMeasurementList</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyObject</span><span class="p">()</span><span class="w"> </span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/runtime"><span class="nx">runtime</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/runtime#Object"><span class="nx">Object</span></a></pre>
+  <p>DeepCopyObject is an autogenerated deepcopy function, copying the receiver, creating a new runtime.Object.
+<h3 id="PhysicalMeasurementSpec">type PhysicalMeasurementSpec</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">PhysicalMeasurementSpec</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">
+</span><span class="w">	</span><span class="c1">// +kubebuilder:default:=snmp</span><span class="w">
+</span><span class="w">	</span><span class="c1">// +kubebuilder:validation:Enum=snmp;prometheus-exporter;</span><span class="w">
+</span><span class="w">	</span><span id="PhysicalMeasurementSpec.Type"><span class="nx">Type</span></span><span class="w">              </span><a href="#PhysicalMeasurementType"><span class="nx">PhysicalMeasurementType</span></a><span class="w"> </span><span class="s">`json:&#34;type&#34;`</span><span class="w">
+</span><span class="w">	</span><span id="PhysicalMeasurementSpec.Ip"><span class="nx">Ip</span></span><span class="w">                </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="w">                  </span><span class="s">`json:&#34;ip&#34;`</span><span class="w">
+</span><span class="w">	</span><span id="PhysicalMeasurementSpec.MeasurementDevice"><span class="nx">MeasurementDevice</span></span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="w">                  </span><span class="s">`json:&#34;measurementDevice,omitempty&#34;`</span><span class="w">
+</span><span class="w">
+</span><span class="w">	</span><span class="c1">// AdditionalLabels are applied directly to the prometheus time series for this resource to</span><span class="w">
+</span><span class="w">	</span><span class="c1">// add additional identification information. If a label conflicts with existing labels, the additional label is skipped.</span><span class="w">
+</span><span class="w">	</span><span class="c1">// +optional</span><span class="w">
+</span><span class="w">	</span><span id="PhysicalMeasurementSpec.AdditionalLabels"><span class="nx">AdditionalLabels</span></span><span class="w"> </span><span class="kd">map</span><span class="p">[</span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">]</span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="w"> </span><span class="s">`json:&#34;additionalLabels,omitempty&#34;`</span><span class="w">
+</span><span class="w"></span><span class="p">}</span></pre>
+    <p>PhysicalMeasurementSpec defines the desired state of PhysicalMeasurement
++kubebuilder:validation:XValidation:rule=&quot;self.type != \&quot;snmp\&quot; || (has(self.measurementDevice) &amp;&amp; self.measurementDevice != \&quot;\&quot;)&quot;,message=&quot;measurementDevice is required when type is snmp&quot;
+<h4 id="PhysicalMeasurementSpec.DeepCopy">func (*PhysicalMeasurementSpec) DeepCopy</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurementSpec"><span class="nx">PhysicalMeasurementSpec</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopy</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurementSpec"><span class="nx">PhysicalMeasurementSpec</span></a></pre>
+  <p>DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new PhysicalMeasurementSpec.
+<h4 id="PhysicalMeasurementSpec.DeepCopyInto">func (*PhysicalMeasurementSpec) DeepCopyInto</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurementSpec"><span class="nx">PhysicalMeasurementSpec</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyInto</span><span class="p">(</span><span class="nx">out</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurementSpec"><span class="nx">PhysicalMeasurementSpec</span></a><span class="p">)</span></pre>
+  <p>DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+<h3 id="PhysicalMeasurementStatus">type PhysicalMeasurementStatus</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">PhysicalMeasurementStatus</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">	</span><span class="c1">// INSERT ADDITIONAL STATUS FIELD - define observed state of cluster</span><span class="w">
+</span><span class="w">	</span><span class="c1">// Important: Run &#34;make&#34; to regenerate code after modifying this file</span><span class="w">
+</span><span class="w">	</span><span id="PhysicalMeasurementStatus.ObservedGeneration"><span class="nx">ObservedGeneration</span></span><span class="w"> </span><a href="https://pkg.go.dev/builtin#int64"><span class="kt">int64</span></a><span class="w">              </span><span class="s">`json:&#34;observedGeneration,omitempty&#34;`</span><span class="w">
+</span><span class="w">	</span><span id="PhysicalMeasurementStatus.Conditions"><span class="nx">Conditions</span></span><span class="w">         </span><span class="p">[]</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1"><span class="nx">metav1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/apis/meta/v1#Condition"><span class="nx">Condition</span></a><span class="w"> </span><span class="s">`json:&#34;conditions,omitempty&#34;`</span><span class="w">
+</span><span class="w"></span><span class="p">}</span></pre>
+    <p>PhysicalMeasurementStatus defines the observed state of PhysicalMeasurement
+<h4 id="PhysicalMeasurementStatus.DeepCopy">func (*PhysicalMeasurementStatus) DeepCopy</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurementStatus"><span class="nx">PhysicalMeasurementStatus</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopy</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurementStatus"><span class="nx">PhysicalMeasurementStatus</span></a></pre>
+  <p>DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new PhysicalMeasurementStatus.
+<h4 id="PhysicalMeasurementStatus.DeepCopyInto">func (*PhysicalMeasurementStatus) DeepCopyInto</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurementStatus"><span class="nx">PhysicalMeasurementStatus</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyInto</span><span class="p">(</span><span class="nx">out</span><span class="w"> </span><span class="o">*</span><a href="#PhysicalMeasurementStatus"><span class="nx">PhysicalMeasurementStatus</span></a><span class="p">)</span></pre>
+  <p>DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+<h3 id="PhysicalMeasurementType">type PhysicalMeasurementType</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">PhysicalMeasurementType</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a></pre>
+    <pre class="chroma"><span class="kd">const</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">	</span><span id="PhysicalMeasurementTypeSNMP"><span class="nx">PhysicalMeasurementTypeSNMP</span></span><span class="w">               </span><a href="#PhysicalMeasurementType"><span class="nx">PhysicalMeasurementType</span></a><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;snmp&#34;</span><span class="w">
+</span><span class="w">	</span><span id="PhysicalMeasurementTypePrometheusExporter"><span class="nx">PhysicalMeasurementTypePrometheusExporter</span></span><span class="w"> </span><a href="#PhysicalMeasurementType"><span class="nx">PhysicalMeasurementType</span></a><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;prometheus-exporter&#34;</span><span class="w">
+</span><span class="w"></span><span class="p">)</span></pre>
+  
+  <footer class="footline">
+  </footer>
+</article>
+        </div>
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <a id="R-logo" class="R-default direction-column" href="../../../../../index.html">
+          <span class="logo-image default-animation" data-r-logo-variant="relearn-dark relearn-light">
+<img class="lazy figure-image" loading="lazy" src="../../../../../logo/chantico-dark.png" style="height: auto;width: auto;">
+          </span>
+        </a>
+        <search><form action="../../../../../search/index.html" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-fw fa-search"></i></button>
+            <label class="a11y-only" for="R-search-by">Search</label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-fw fa-times" title="Clear search"></i></button>
+          </div>
+        </form></search>
+      </div>
+      <div id="R-homelinks" class="default-animation homelinks">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="/index.html"><a class="padding" href="../../../../../"><i class="fa-fw fas fa-home"></i> Home</a></li>
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="" data-nav-id="/releases/index.html"><a class="padding" href="../../../../../releases/">Releases</a></li>
+            <li class="" data-nav-id="/how-tos/index.html"><a class="padding default-animation" href="../../../../../how-tos/">How to(s)</a><ul id="R-subsections-4b5edafe66bdd2f06bdf218336298eaa" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/roadmap/index.html"><a class="padding default-animation" href="../../../../../roadmap/">Roadmap</a><ul id="R-subsections-f939c3a1d667647bd0f79ce76e2fcdc8" class="collapsible-menu"></ul></li>
+            <li class="parent " data-nav-id="/technical/index.html"><a class="padding default-animation" href="../../../../../technical/">Technical documentation</a><ul id="R-subsections-89088df538d3ce442b836678a791ca12" class="collapsible-menu">
+            <li class="" data-nav-id="/technical/proposal/index.html"><a class="padding" href="../../../../../technical/proposal/">Technical proposal</a></li>
+            <li class="" data-nav-id="/technical/prometheus-operator/index.html"><a class="padding" href="../../../../../technical/prometheus-operator/">Prometheus Operator integration</a></li>
+            <li class="" data-nav-id="/technical/controller-architecture/index.html"><a class="padding" href="../../../../../technical/controller-architecture/">System architecture</a></li>
+            <li class="" data-nav-id="/technical/structure/index.html"><a class="padding" href="../../../../../technical/structure/">Repository structure</a></li>
+            <li class="alwaysopen " data-nav-id="/technical/custom-resources/index.html"><a class="padding default-animation" href="../../../../../technical/custom-resources/">Custom resources</a><ul id="R-subsections-93e54e41bdd6a24bbfeea3b4e9a64e5d" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/technical/coding-style-guidelines/index.html"><a class="padding" href="../../../../../technical/coding-style-guidelines/">Development &amp; Coding style guidelines</a></li>
+            <li class="" data-nav-id="/technical/dco-sign-off/index.html"><a class="padding" href="../../../../../technical/dco-sign-off/">Contributing with DCO sign-off</a></li>
+            <li class="parent alwaysopen " data-nav-id="/technical/api/index.html"><a class="padding default-animation" href="../../../../../technical/api/">Reference</a><ul id="R-subsections-078f3b7e24097a61cbbc3aca050ca491" class="collapsible-menu">
+            <li class="parent alwaysopen " data-nav-id="/technical/api/chantico/index.html"><a class="padding default-animation" href="../../../../../technical/api/chantico/">chantico</a><ul id="R-subsections-040aed06fbbf71f1e104acc3bd219617" class="collapsible-menu">
+            <li class="parent alwaysopen " data-nav-id="/technical/api/chantico/api/index.html"><a class="padding default-animation" href="../../../../../technical/api/chantico/api/">api</a><ul id="R-subsections-1865c78c2a2631b375a104336b360b06" class="collapsible-menu">
+            <li class="active " data-nav-id="/technical/api/chantico/api/v1alpha1/index.html"><a class="padding" href="../../../../../technical/api/chantico/api/v1alpha1/">v1alpha1</a></li></ul></li>
+            <li class="alwaysopen " data-nav-id="/technical/api/chantico/cmd/index.html"><a class="padding default-animation" href="../../../../../technical/api/chantico/cmd/">cmd</a><ul id="R-subsections-580668d0af623a88a7565a67f3e9f8a4" class="collapsible-menu"></ul></li>
+            <li class="alwaysopen " data-nav-id="/technical/api/chantico/dev/index.html"><a class="padding default-animation" href="../../../../../technical/api/chantico/dev/">dev</a><ul id="R-subsections-c2a1008e9ae6d0db9a42ffa36d75b2be" class="collapsible-menu"></ul></li>
+            <li class="alwaysopen " data-nav-id="/technical/api/chantico/internal/index.html"><a class="padding default-animation" href="../../../../../technical/api/chantico/internal/">internal</a><ul id="R-subsections-0738715c09100dbd284c41d711c19be3" class="collapsible-menu"></ul></li></ul></li></ul></li>
+            <li class="" data-nav-id="/technical/changelog/index.html"><a class="padding" href="../../../../../technical/changelog/">Changelog</a></li></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-variantswitcher">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-paint-brush"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <label class="a11y-only" for="R-select-variant">Theme</label>
+                  <select id="R-select-variant">
+                    <option id="R-select-variant-relearn-dark" value="relearn-dark" selected>Relearn Dark</option>
+                    <option id="R-select-variant-relearn-light" value="relearn-light">Relearn Light</option>
+                  </select>
+                </div>
+                <div class="clear"></div>
+              </div>
+              <script>window.relearn.markVariant();</script>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><p>Built with <a href="https://gohugo.io/" rel="external">Hugo</a> and <a href="https://mcshelby.github.io/hugo-theme-relearn/index.html" rel="external">Relearn</a>.</p>
+<p>Copyright 2025-2026 <a href="https://www.tno.nl/en/">TNO</a>. <a href="https://github.com/chantico-project/chantico">Chantico</a> is licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="license">Apache License, Version 2.0</a>. Published documentation is available under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license">CC-BY 4.0</a>.</p>
+</div>
+      </div>
+    </aside>
+    <script src="../../../../../js/perfect-scrollbar/perfect-scrollbar.min.js?1797239886" defer></script>
+    <script src="../../../../../js/theme.min.js?1797239886" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

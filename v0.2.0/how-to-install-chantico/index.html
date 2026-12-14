@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>How to install Chantico | Chantico</title>
+<meta name="keywords" content="">
+<meta name="description" content="Installation
+
+Note this installation does not explain how to deploy the controller and custom resources yet
+
+To install chantico on a Kubernetes cluster:
+
+
+Create a volume with at least 3Gi of storage. Example for our current cluster set-up:
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: &lt;PVC-NAME&gt;
+  namespace: chantico
+spec:
+  storageClassName: csi-rbd
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 3Gi
+  volumeMode: Filesystem
+Change the storageClassName if you have a different preference on your cluster. You may also need accessModes ReadWriteMany if you have a multi-node Ceph setup, for example. Then kubectl apply -f pvc.yaml or wherever you save this file.">
+<meta name="author" content="">
+<link rel="canonical" href="../how-to-install-chantico/">
+<link crossorigin="anonymous" href="../assets/css/stylesheet.01de0cf7a606abfce8ed6089ab89e1538996376aac8ff05d3c7d2340f377b07c.css" integrity="sha256-Ad4M96YGq/zo7WCJq4nhU4mWN2qsj/BdPH0jQPN3sHw=" rel="preload stylesheet" as="style">
+<link rel="icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="mask-icon" href="../safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="../how-to-install-chantico/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="/how-to-install-chantico/">
+  <meta property="og:site_name" content="Chantico">
+  <meta property="og:title" content="How to install Chantico">
+  <meta property="og:description" content="Installation Note this installation does not explain how to deploy the controller and custom resources yet
+To install chantico on a Kubernetes cluster:
+Create a volume with at least 3Gi of storage. Example for our current cluster set-up:
+apiVersion: v1 kind: PersistentVolumeClaim metadata: name: &lt;PVC-NAME&gt; namespace: chantico spec: storageClassName: csi-rbd accessModes: - ReadWriteOnce resources: requests: storage: 3Gi volumeMode: Filesystem Change the storageClassName if you have a different preference on your cluster. You may also need accessModes ReadWriteMany if you have a multi-node Ceph setup, for example. Then kubectl apply -f pvc.yaml or wherever you save this file.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How to install Chantico">
+<meta name="twitter:description" content="Installation
+
+Note this installation does not explain how to deploy the controller and custom resources yet
+
+To install chantico on a Kubernetes cluster:
+
+
+Create a volume with at least 3Gi of storage. Example for our current cluster set-up:
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: &lt;PVC-NAME&gt;
+  namespace: chantico
+spec:
+  storageClassName: csi-rbd
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 3Gi
+  volumeMode: Filesystem
+Change the storageClassName if you have a different preference on your cluster. You may also need accessModes ReadWriteMany if you have a multi-node Ceph setup, for example. Then kubectl apply -f pvc.yaml or wherever you save this file.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "How to install Chantico",
+      "item": "/how-to-install-chantico/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to install Chantico",
+  "name": "How to install Chantico",
+  "description": "Installation Note this installation does not explain how to deploy the controller and custom resources yet\nTo install chantico on a Kubernetes cluster:\nCreate a volume with at least 3Gi of storage. Example for our current cluster set-up:\napiVersion: v1 kind: PersistentVolumeClaim metadata: name: \u0026lt;PVC-NAME\u0026gt; namespace: chantico spec: storageClassName: csi-rbd accessModes: - ReadWriteOnce resources: requests: storage: 3Gi volumeMode: Filesystem Change the storageClassName if you have a different preference on your cluster. You may also need accessModes ReadWriteMany if you have a multi-node Ceph setup, for example. Then kubectl apply -f pvc.yaml or wherever you save this file.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "Installation Note this installation does not explain how to deploy the controller and custom resources yet\nTo install chantico on a Kubernetes cluster:\nCreate a volume with at least 3Gi of storage. Example for our current cluster set-up:\napiVersion: v1 kind: PersistentVolumeClaim metadata: name: namespace: chantico spec: storageClassName: csi-rbd accessModes: - ReadWriteOnce resources: requests: storage: 3Gi volumeMode: Filesystem Change the storageClassName if you have a different preference on your cluster. You may also need accessModes ReadWriteMany if you have a multi-node Ceph setup, for example. Then kubectl apply -f pvc.yaml or wherever you save this file.\nCreate registry credentials for pulling images from a private Docker registry:\nGo to GitLab -\u003e Chantico project -\u003e Settings -\u003e Access tokens -\u003e Add new token, with a descriptive/easy-to-copy “Token name” and “Scopes” have at least read_registry checked. Copy the access token, then: kubectl create -n chantico secret docker-registry regcred --docker-server=ci.tno.nl --docker-username= --docker-password= --docker-email= Install snmp and prometheus via helm (change chantico if you want a different release name and/or namespace):\nhelm install chantico config/initial-deployments/ --set persistentVolumeClaimName= -n chantico --create-namespace ",
+  "wordCount" : "177",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "/how-to-install-chantico/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Chantico",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="../" accesskey="h" title="Chantico (Alt + H)">Chantico</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="../" title="Chantico">
+                    <span>Chantico</span>
+                </a>
+            </li>
+            <li>
+                <a href="../releases/" title="Releases">
+                    <span>Releases</span>
+                </a>
+            </li>
+            <li>
+                <a href="../use-cases/" title="Use-cases">
+                    <span>Use-cases</span>
+                </a>
+            </li>
+            <li>
+                <a href="../#how-tos" title="How to(s)">
+                    <span>How to(s)</span>
+                </a>
+            </li>
+            <li>
+                <a href="../" title="API Reference">
+                    <span>API Reference</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      How to install Chantico
+    </h1>
+    <div class="post-meta">
+
+</div>
+  </header> 
+  <div class="post-content"><h2 id="installation">Installation<a hidden class="anchor" aria-hidden="true" href="#installation">#</a></h2>
+<blockquote>
+<p>Note this installation does not explain how to deploy the controller and custom resources yet</p>
+</blockquote>
+<p>To install chantico on a Kubernetes cluster:</p>
+<ol>
+<li>
+<p>Create a volume with at least 3Gi of storage. Example for our current cluster set-up:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">PersistentVolumeClaim</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">&lt;PVC-NAME&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">chantico</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">storageClassName</span>: <span style="color:#ae81ff">csi-rbd</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">accessModes</span>:
+</span></span><span style="display:flex;"><span>    - <span style="color:#ae81ff">ReadWriteOnce</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">resources</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">requests</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">storage</span>: <span style="color:#ae81ff">3Gi</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">volumeMode</span>: <span style="color:#ae81ff">Filesystem</span>
+</span></span></code></pre></div><p>Change the <code>storageClassName</code> if you have a different preference on your cluster. You may also need <code>accessModes</code> <code>ReadWriteMany</code> if you have a multi-node Ceph setup, for example. Then <code>kubectl apply -f pvc.yaml</code> or wherever you save this file.</p>
+</li>
+<li>
+<p>Create registry credentials for pulling images from a private Docker registry:</p>
+<ol>
+<li>Go to GitLab -&gt; Chantico project -&gt; Settings -&gt; Access tokens -&gt; Add new token, with a descriptive/easy-to-copy &ldquo;Token name&rdquo; and &ldquo;Scopes&rdquo; have at least <code>read_registry</code> checked.</li>
+<li>Copy the access token, then:</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>kubectl create -n chantico secret docker-registry regcred --docker-server<span style="color:#f92672">=</span>ci.tno.nl --docker-username<span style="color:#f92672">=</span>&lt;TOKEN-NAME&gt; --docker-password<span style="color:#f92672">=</span>&lt;ACCESS-TOKEN&gt; --docker-email<span style="color:#f92672">=</span>&lt;YOUR-EMAIL&gt;
+</span></span></code></pre></div></li>
+<li>
+<p>Install snmp and prometheus via <code>helm</code> (change <code>chantico</code> if you want a different release name and/or namespace):</p>
+</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>helm install chantico config/initial-deployments/ --set persistentVolumeClaimName<span style="color:#f92672">=</span>&lt;PVC-NAME&gt; -n chantico --create-namespace
+</span></span></code></pre></div>
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="../">Chantico</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

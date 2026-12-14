@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Reference :: Chantico</title>
+    <link>/technical/api/index.html</link>
+    <description>Directories chantico/api/v1alpha1 Package v1alpha1 contains API Schema definitions for the chantico v1alpha1 API group +kubebuilder:object:generate=true +groupName=chantico-project.github.io chantico/cmd/operator chantico/cmd/webapp chantico/dev/mocks/cmd/snmp chantico/dev/mocks/cmd/vm-attribution chantico/dev/mocks/internal/simulation Package simulation provides bounded random-walk value generation shared by the development mocks, so that simulated readings drift gradually instead of jumping randomly between requests. chantico/internal/configuration chantico/internal/controller chantico/internal/datacenterresource chantico/internal/errors chantico/internal/filestore chantico/internal/images chantico/internal/k8s chantico/internal/measurementdevice chantico/internal/patch chantico/internal/physicalmeasurement chantico/internal/postmortem chantico/internal/snmp chantico/internal/steps chantico/internal/volumes chantico/internal/webapp</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>Copyright 2025-2026 TNO. Chantico is licensed under the &lt;a href=&#34;https://www.apache.org/licenses/LICENSE-2.0&#34;&gt;Apache License, Version 2.0&lt;/a&gt;. Published documentation is available under &lt;a href=&#34;https://creativecommons.org/licenses/by/4.0/deed.en&#34;&gt;CC-BY 4.0&lt;/a&gt;.</copyright>
+    <atom:link href="/technical/api/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>chantico</title>
+      <link>/technical/api/chantico/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/technical/api/chantico/index.html</guid>
+      <description>Directories api/v1alpha1 Package v1alpha1 contains API Schema definitions for the chantico v1alpha1 API group +kubebuilder:object:generate=true +groupName=chantico-project.github.io cmd/operator cmd/webapp dev/mocks/cmd/snmp dev/mocks/cmd/vm-attribution dev/mocks/internal/simulation Package simulation provides bounded random-walk value generation shared by the development mocks, so that simulated readings drift gradually instead of jumping randomly between requests. internal/configuration internal/controller internal/datacenterresource internal/errors internal/filestore internal/images internal/k8s internal/measurementdevice internal/patch internal/physicalmeasurement internal/postmortem internal/snmp internal/steps internal/volumes internal/webapp</description>
+    </item>
+  </channel>
+</rss>

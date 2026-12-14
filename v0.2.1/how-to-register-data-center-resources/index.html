@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>How to register data center resources | Chantico</title>
+<meta name="keywords" content="">
+<meta name="description" content="In Chantico, one of the custom resources that can be provided is the data
+center resource. This resource defines which equipment and customer-facing
+services live in your cloud, such as PDUs, bare metals and VMs. The resource
+has relations to physical measurements, which define where the device can be
+monitored, such as IP address to scrape, and has a further reference to the
+measurement device, which describes how to monitor the type/brand of resource.">
+<meta name="author" content="">
+<link rel="canonical" href="../how-to-register-data-center-resources/">
+<link crossorigin="anonymous" href="../assets/css/stylesheet.01de0cf7a606abfce8ed6089ab89e1538996376aac8ff05d3c7d2340f377b07c.css" integrity="sha256-Ad4M96YGq/zo7WCJq4nhU4mWN2qsj/BdPH0jQPN3sHw=" rel="preload stylesheet" as="style">
+<link rel="icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="mask-icon" href="../safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="../how-to-register-data-center-resources/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="/how-to-register-data-center-resources/">
+  <meta property="og:site_name" content="Chantico">
+  <meta property="og:title" content="How to register data center resources">
+  <meta property="og:description" content="In Chantico, one of the custom resources that can be provided is the data center resource. This resource defines which equipment and customer-facing services live in your cloud, such as PDUs, bare metals and VMs. The resource has relations to physical measurements, which define where the device can be monitored, such as IP address to scrape, and has a further reference to the measurement device, which describes how to monitor the type/brand of resource.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How to register data center resources">
+<meta name="twitter:description" content="In Chantico, one of the custom resources that can be provided is the data
+center resource. This resource defines which equipment and customer-facing
+services live in your cloud, such as PDUs, bare metals and VMs. The resource
+has relations to physical measurements, which define where the device can be
+monitored, such as IP address to scrape, and has a further reference to the
+measurement device, which describes how to monitor the type/brand of resource.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "How to register data center resources",
+      "item": "/how-to-register-data-center-resources/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to register data center resources",
+  "name": "How to register data center resources",
+  "description": "In Chantico, one of the custom resources that can be provided is the data center resource. This resource defines which equipment and customer-facing services live in your cloud, such as PDUs, bare metals and VMs. The resource has relations to physical measurements, which define where the device can be monitored, such as IP address to scrape, and has a further reference to the measurement device, which describes how to monitor the type/brand of resource.\n",
+  "keywords": [
+    
+  ],
+  "articleBody": "In Chantico, one of the custom resources that can be provided is the data center resource. This resource defines which equipment and customer-facing services live in your cloud, such as PDUs, bare metals and VMs. The resource has relations to physical measurements, which define where the device can be monitored, such as IP address to scrape, and has a further reference to the measurement device, which describes how to monitor the type/brand of resource.\nThe data center resource also defines relationships with parent devices. A bare metal server can be connected to one or more PDUs, for example, and PDUs may have multiple dependent bare metals. Together, this forms a resource graph.\nIn order to use the graph correctly during aggregation and other calculation, the graph must be acyclic, such that no resource is both the parent of another resource and the other way around, or indirectly (grand-…)parent through other resources.\nTo create data center resources, have a look at config/samples/chantico_v1alpha1_datacenterresource.yaml.\nApply the file to your cluster: kubectl apply -f config/samples/chantico_v1alpha1_datacenterresource.yaml Edit the file to add a parent to one of the PDUs: apiVersion: chantico.ci.tno.nl/v1alpha1 kind: DataCenterResource metadata: labels: app.kubernetes.io/name: chantico app.kubernetes.io/managed-by: kustomize name: datacenterresource-pdu2 namespace: chantico spec: type: pdu parent: - datacenterresource-misd-gbm-01 physicalMeasurements: - physicalMeasurement-pdu2-out Apply the file again: kubectl apply -f config/samples/chantico_v1alpha1_datacenterresource.yaml Check the resource: kubectl describe -n chantico datacenterresource datacenterresource-pdu2 Notice that the status of the resource is updated to have a validation message.\nRevert your changes and apply the file again, to check that the validation message disappears. Future steps The current state of the data center resource may change in a future development iteration to allow more information to be added about which specific time series to monitor from a parent resource in order to aggregate and combine measurements. For example, if a bare metal is connected to a PDU on specific slots, we would want to include only specific walks from that PDU in this resource.\n",
+  "wordCount" : "322",
+  "inLanguage": "en",
+  "datePublished": "0001-01-01T00:00:00Z",
+  "dateModified": "0001-01-01T00:00:00Z",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "/how-to-register-data-center-resources/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Chantico",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="../" accesskey="h" title="Chantico (Alt + H)">Chantico</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="../" title="Chantico">
+                    <span>Chantico</span>
+                </a>
+            </li>
+            <li>
+                <a href="../releases/" title="Releases">
+                    <span>Releases</span>
+                </a>
+            </li>
+            <li>
+                <a href="../use-cases/" title="Use-cases">
+                    <span>Use-cases</span>
+                </a>
+            </li>
+            <li>
+                <a href="../#how-tos" title="How to(s)">
+                    <span>How to(s)</span>
+                </a>
+            </li>
+            <li>
+                <a href="../" title="API Reference">
+                    <span>API Reference</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      How to register data center resources
+    </h1>
+    <div class="post-meta">
+
+</div>
+  </header> 
+  <div class="post-content"><p>In Chantico, one of the custom resources that can be provided is the data
+center resource. This resource defines which equipment and customer-facing
+services live in your cloud, such as PDUs, bare metals and VMs. The resource
+has relations to physical measurements, which define where the device can be
+monitored, such as IP address to scrape, and has a further reference to the
+measurement device, which describes how to monitor the type/brand of resource.</p>
+<p>The data center resource also defines relationships with parent devices. A bare
+metal server can be connected to one or more PDUs, for example, and PDUs may
+have multiple dependent bare metals. Together, this forms a resource graph.</p>
+<p>In order to use the graph correctly during aggregation and other calculation,
+the graph must be acyclic, such that no resource is both the parent of another
+resource and the other way around, or indirectly (grand-&hellip;)parent through
+other resources.</p>
+<p>To create data center resources, have a look at
+<code>config/samples/chantico_v1alpha1_datacenterresource.yaml</code>.</p>
+<ol>
+<li>Apply the file to your cluster:</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>kubectl apply -f config/samples/chantico_v1alpha1_datacenterresource.yaml
+</span></span></code></pre></div><ol>
+<li>Edit the file to add a parent to one of the PDUs:</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">chantico.ci.tno.nl/v1alpha1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">DataCenterResource</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span><span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">app.kubernetes.io/name</span>: <span style="color:#ae81ff">chantico</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">app.kubernetes.io/managed-by</span>: <span style="color:#ae81ff">kustomize</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">name</span>: <span style="color:#ae81ff">datacenterresource-pdu2</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">chantico</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span><span style="color:#f92672">type</span>: <span style="color:#ae81ff">pdu</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">parent</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#ae81ff">datacenterresource-misd-gbm-01</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">physicalMeasurements</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#ae81ff">physicalMeasurement-pdu2-out</span>
+</span></span></code></pre></div><ol>
+<li>Apply the file again:</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>kubectl apply -f config/samples/chantico_v1alpha1_datacenterresource.yaml
+</span></span></code></pre></div><ol>
+<li>Check the resource:</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>kubectl describe -n chantico datacenterresource datacenterresource-pdu2
+</span></span></code></pre></div><p>Notice that the status of the resource is updated to have a validation
+message.</p>
+<ol>
+<li>Revert your changes and apply the file again, to check that the validation
+message disappears.</li>
+</ol>
+<h2 id="future-steps">Future steps<a hidden class="anchor" aria-hidden="true" href="#future-steps">#</a></h2>
+<p>The current state of the data center resource may change in a future
+development iteration to allow more information to be added about which
+specific time series to monitor from a parent resource in order to aggregate
+and combine measurements. For example, if a bare metal is connected to a PDU on
+specific slots, we would want to include only specific walks from that PDU in
+this resource.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="../">Chantico</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

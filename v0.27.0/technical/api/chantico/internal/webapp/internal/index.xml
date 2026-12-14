@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>internal :: Chantico</title>
+    <link>/technical/api/chantico/internal/webapp/internal/index.html</link>
+    <description>Directories graph html http kubernetes</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>Copyright 2025-2026 TNO. Chantico is licensed under the &lt;a href=&#34;https://www.apache.org/licenses/LICENSE-2.0&#34;&gt;Apache License, Version 2.0&lt;/a&gt;. Published documentation is available under &lt;a href=&#34;https://creativecommons.org/licenses/by/4.0/deed.en&#34;&gt;CC-BY 4.0&lt;/a&gt;.</copyright>
+    <atom:link href="/technical/api/chantico/internal/webapp/internal/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>graph</title>
+      <link>/technical/api/chantico/internal/webapp/internal/graph/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/technical/api/chantico/internal/webapp/internal/graph/index.html</guid>
+      <description>package graph import &#34;chantico/internal/webapp/internal/graph&#34; Index type Element type Elements func BuildElements(nodes []*Node) Elements type Node Types type Element type Element struct { Data map[string]string `json:&#34;data&#34;` } type Elements type Elements struct { Nodes []Element `json:&#34;nodes&#34;` Edges []Element `json:&#34;edges&#34;` } func BuildElements func BuildElements(nodes []*Node) Elements type Node type Node struct { Name string Label string Status string Parents []*Node }</description>
+    </item>
+    <item>
+      <title>html</title>
+      <link>/technical/api/chantico/internal/webapp/internal/html/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/technical/api/chantico/internal/webapp/internal/html/index.html</guid>
+      <description>package html import &#34;chantico/internal/webapp/internal/html&#34; Index func StaticFS() fs.FS type ErrorPageData type HomePageData type NodePartialData type TemplateRenderer func New() (*TemplateRenderer, error) func (r *TemplateRenderer) RenderErrorPage(w io.Writer, d ErrorPageData) func (r *TemplateRenderer) RenderHomePage(w io.Writer, d HomePageData) func (r *TemplateRenderer) RenderNodePartial(w io.Writer, d NodePartialData) error Functions func StaticFS func StaticFS() fs.FS Types type ErrorPageData type ErrorPageData struct { Error string Host string CurrentContext string } type HomePageData type HomePageData struct { Host string CurrentContext string Namespaces []string } type NodePartialData type NodePartialData struct { ID string Name string Namespace string Type string Parents []string EnergyMetric string Status string Manifest string } type TemplateRenderer type TemplateRenderer struct { // contains filtered or unexported fields } func New func New() (*TemplateRenderer, error) func (*TemplateRenderer) RenderErrorPage func (r *TemplateRenderer) RenderErrorPage(w io.Writer, d ErrorPageData) func (*TemplateRenderer) RenderHomePage func (r *TemplateRenderer) RenderHomePage(w io.Writer, d HomePageData) func (*TemplateRenderer) RenderNodePartial func (r *TemplateRenderer) RenderNodePartial(w io.Writer, d NodePartialData) error</description>
+    </item>
+    <item>
+      <title>http</title>
+      <link>/technical/api/chantico/internal/webapp/internal/http/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/technical/api/chantico/internal/webapp/internal/http/index.html</guid>
+      <description>package http import &#34;chantico/internal/webapp/internal/http&#34; Index type HTTPServer func New(h *HTTPServerHandler, config *HTTPServerConfig) *HTTPServer func (s HTTPServer) Run(errChannel chan&lt;- error) func (s HTTPServer) Stop(ctx context.Context) error type HTTPServerConfig type HTTPServerHandler func (h *HTTPServerHandler) DeleteNodeAPI(w http.ResponseWriter, r *http.Request) func (h *HTTPServerHandler) GraphAPI(w http.ResponseWriter, r *http.Request) func (h *HTTPServerHandler) HomePage(w http.ResponseWriter, r *http.Request) func (h *HTTPServerHandler) NamespacesAPI(w http.ResponseWriter, r *http.Request) func (h *HTTPServerHandler) NodeAPI(w http.ResponseWriter, r *http.Request) func (h *HTTPServerHandler) UpdateNodeAPI(w http.ResponseWriter, r *http.Request) Types type HTTPServer type HTTPServer struct { // contains filtered or unexported fields } func New func New(h *HTTPServerHandler, config *HTTPServerConfig) *HTTPServer func (HTTPServer) Run func (s HTTPServer) Run(errChannel chan&lt;- error) func (HTTPServer) Stop func (s HTTPServer) Stop(ctx context.Context) error type HTTPServerConfig type HTTPServerConfig struct { Port int ReadHeaderTimeout time.Duration } type HTTPServerHandler type HTTPServerHandler struct { Renderer *html.TemplateRenderer Kubernetes *kubernetes.KubernetesClient } func (*HTTPServerHandler) DeleteNodeAPI func (h *HTTPServerHandler) DeleteNodeAPI(w http.ResponseWriter, r *http.Request) func (*HTTPServerHandler) GraphAPI func (h *HTTPServerHandler) GraphAPI(w http.ResponseWriter, r *http.Request) func (*HTTPServerHandler) HomePage func (h *HTTPServerHandler) HomePage(w http.ResponseWriter, r *http.Request) func (*HTTPServerHandler) NamespacesAPI func (h *HTTPServerHandler) NamespacesAPI(w http.ResponseWriter, r *http.Request) func (*HTTPServerHandler) NodeAPI func (h *HTTPServerHandler) NodeAPI(w http.ResponseWriter, r *http.Request) func (*HTTPServerHandler) UpdateNodeAPI func (h *HTTPServerHandler) UpdateNodeAPI(w http.ResponseWriter, r *http.Request)</description>
+    </item>
+    <item>
+      <title>kubernetes</title>
+      <link>/technical/api/chantico/internal/webapp/internal/kubernetes/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/technical/api/chantico/internal/webapp/internal/kubernetes/index.html</guid>
+      <description>package kubernetes import &#34;chantico/internal/webapp/internal/kubernetes&#34; Index Variablesfunc NodeStatus(conditions []metav1.Condition) string type KubernetesClient func New() (*KubernetesClient, error) func NewWithClient(k client.Client, currentContext, host string) *KubernetesClient func (k *KubernetesClient) DeleteDataCenterResource(id string) error func (k *KubernetesClient) GetDataCenterResource(id string) (*v1alpha1.DataCenterResource, error) func (k *KubernetesClient) GetDataCenterResources(namespace string) ([]*graph.Node, error) func (k *KubernetesClient) ListDataCenterNamespaces() ([]string, error) func (k *KubernetesClient) UpdateDataCenterResource(id string, manifest []byte) (*v1alpha1.DataCenterResource, error) Variables var ErrInvalidManifest = errors.New(&#34;invalid manifest&#34;) var ErrNotFound = errors.New(&#34;not found&#34;) Functions func NodeStatus func NodeStatus(conditions []metav1.Condition) string Types type KubernetesClient type KubernetesClient struct { CurrentContext string Host string // contains filtered or unexported fields } func New func New() (*KubernetesClient, error) func NewWithClient func NewWithClient(k client.Client, currentContext, host string) *KubernetesClient func (*KubernetesClient) DeleteDataCenterResource func (k *KubernetesClient) DeleteDataCenterResource(id string) error func (*KubernetesClient) GetDataCenterResource func (k *KubernetesClient) GetDataCenterResource(id string) (*v1alpha1.DataCenterResource, error) func (*KubernetesClient) GetDataCenterResources func (k *KubernetesClient) GetDataCenterResources(namespace string) ([]*graph.Node, error) func (*KubernetesClient) ListDataCenterNamespaces func (k *KubernetesClient) ListDataCenterNamespaces() ([]string, error) func (*KubernetesClient) UpdateDataCenterResource func (k *KubernetesClient) UpdateDataCenterResource(id string, manifest []byte) (*v1alpha1.DataCenterResource, error)</description>
+    </item>
+  </channel>
+</rss>

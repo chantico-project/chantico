@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>webapp :: Chantico</title>
+    <link>/technical/api/chantico/internal/webapp/index.html</link>
+    <description>package webapp import &#34;chantico/internal/webapp&#34; Index Constantsfunc SignalHandling() (context.Context, context.CancelFunc) type App func New() (App, error) Constants const DefaultKubeconfigPath = &#34;~/.kube/config&#34; const DefaultPort = 8080 Functions func SignalHandling func SignalHandling() (context.Context, context.CancelFunc) Types type App type App interface { Run() error } func New func New() (App, error) Directories internal/graph internal/html internal/http internal/kubernetes</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>Copyright 2025-2026 TNO. Chantico is licensed under the &lt;a href=&#34;https://www.apache.org/licenses/LICENSE-2.0&#34;&gt;Apache License, Version 2.0&lt;/a&gt;. Published documentation is available under &lt;a href=&#34;https://creativecommons.org/licenses/by/4.0/deed.en&#34;&gt;CC-BY 4.0&lt;/a&gt;.</copyright>
+    <atom:link href="/technical/api/chantico/internal/webapp/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>internal</title>
+      <link>/technical/api/chantico/internal/webapp/internal/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/technical/api/chantico/internal/webapp/internal/index.html</guid>
+      <description>Directories graph html http kubernetes</description>
+    </item>
+  </channel>
+</rss>

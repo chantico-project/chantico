@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.164.0">
+    <meta name="generator" content="Relearn 9.0.3+36307e4ed23582638ab689240ac7b427217803ee">
+    <meta name="description" content="This document describes the energy accounting feature implemented in the DataCenterResource controller. It explains the design, the data model, how Prometheus recording rules are generated, and how to test the full pipeline end-to-end with a local kind cluster.
+Overview Data center resources (PDUs, bare metals, VMs, …) form a tree. Energy flows from the root nodes (PDUs whose power is measured by hardware) down to leaf nodes (servers, VMs, pods). Each edge in the tree carries a coefficient that describes what fraction of the parent’s energy is attributable to the child.">
+    <meta name="author" content="TNO">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Energy Accounting via Prometheus Recording Rules :: Chantico">
+    <meta name="twitter:description" content="This document describes the energy accounting feature implemented in the DataCenterResource controller. It explains the design, the data model, how Prometheus recording rules are generated, and how to test the full pipeline end-to-end with a local kind cluster.
+Overview Data center resources (PDUs, bare metals, VMs, …) form a tree. Energy flows from the root nodes (PDUs whose power is measured by hardware) down to leaf nodes (servers, VMs, pods). Each edge in the tree carries a coefficient that describes what fraction of the parent’s energy is attributable to the child.">
+    <meta property="og:url" content="/technical/energy-accounting/index.html">
+    <meta property="og:site_name" content="Chantico">
+    <meta property="og:title" content="Energy Accounting via Prometheus Recording Rules :: Chantico">
+    <meta property="og:description" content="This document describes the energy accounting feature implemented in the DataCenterResource controller. It explains the design, the data model, how Prometheus recording rules are generated, and how to test the full pipeline end-to-end with a local kind cluster.
+Overview Data center resources (PDUs, bare metals, VMs, …) form a tree. Energy flows from the root nodes (PDUs whose power is measured by hardware) down to leaf nodes (servers, VMs, pods). Each edge in the tree carries a coefficient that describes what fraction of the parent’s energy is attributable to the child.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="Technical documentation">
+    <meta itemprop="name" content="Energy Accounting via Prometheus Recording Rules :: Chantico">
+    <meta itemprop="description" content="This document describes the energy accounting feature implemented in the DataCenterResource controller. It explains the design, the data model, how Prometheus recording rules are generated, and how to test the full pipeline end-to-end with a local kind cluster.
+Overview Data center resources (PDUs, bare metals, VMs, …) form a tree. Energy flows from the root nodes (PDUs whose power is measured by hardware) down to leaf nodes (servers, VMs, pods). Each edge in the tree carries a coefficient that describes what fraction of the parent’s energy is attributable to the child.">
+    <meta itemprop="wordCount" content="982">
+    <title>Energy Accounting via Prometheus Recording Rules :: Chantico</title>
+    <link href="../../images/favicon.png?1797239786" rel="icon" type="image/png">
+    <link href="../../css/auto-complete/auto-complete.min.css?1797239786" rel="stylesheet">
+    <script src="../../js/auto-complete/auto-complete.min.js?1797239786" defer></script>
+    <script src="../../js/search-lunr.min.js?1797239786" defer></script>
+    <script src="../../js/search.min.js?1797239786" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="../../searchindex.en.js?1797239786";
+    </script>
+    <script src="../../js/lunr/lunr.min.js?1797239786" defer></script>
+    <script src="../../js/lunr/lunr.stemmer.support.min.js?1797239786" defer></script>
+    <script src="../../js/lunr/lunr.multi.min.js?1797239786" defer></script>
+    <script src="../../js/lunr/lunr.en.min.js?1797239786" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="../../fonts/fontawesome/css/all.min.css?1797239786" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../fonts/fontawesome/css/all.min.css?1797239786" rel="stylesheet"></noscript>
+    <link href="../../css/perfect-scrollbar/perfect-scrollbar.min.css?1797239786" rel="stylesheet">
+    <link href="../../css/theme.min.css?1797239786" rel="stylesheet">
+    <link href="../../css/format-html.min.css?1797239786" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = `.min`;
+      window.relearn.path='\/technical\/energy-accounting\/index.html';
+      window.relearn.relBasePath='..\/..';
+      window.relearn.relBaseUri='..\/..';
+      window.relearn.absBaseUri='';
+      window.relearn.disableInlineCopyToClipboard=true;
+      window.relearn.enableBlockCodeWrap=true;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'relearn-dark', 'relearn-light' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="../../css/custom.css?1797239786" rel="stylesheet">
+  </head>
+  <body class="mobile-support html" data-origin="/technical/energy-accounting/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#overview">Overview</a>
+      <ul>
+        <li><a href="#rule-types">Rule types</a></li>
+      </ul>
+    </li>
+    <li><a href="#data-model">Data Model</a>
+      <ul>
+        <li><a href="#parentref"><code>ParentRef</code></a></li>
+        <li><a href="#datacenterresourcespec-relevant-fields"><code>DataCenterResourceSpec</code> (relevant fields)</a></li>
+        <li><a href="#example-crs">Example CRs</a></li>
+      </ul>
+    </li>
+    <li><a href="#implementation">Implementation</a>
+      <ul>
+        <li><a href="#file-layout">File layout</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#generated-rule-file-example">Generated rule file example</a></li>
+      </ul>
+    </li>
+    <li><a href="#end-to-end-testing-with-kind">End-to-End Testing with kind</a>
+      <ul>
+        <li><a href="#1-set-up-the-local-development-environment">1. Set up the local development environment</a></li>
+        <li><a href="#2-deploy-the-second-snmp-mock">2. Deploy the second SNMP mock</a></li>
+        <li><a href="#3-apply-the-custom-resources-for-the-demo">3. Apply the Custom Resources for the demo</a></li>
+        <li><a href="#4-verify-the-rule-files">4. Verify the rule files</a></li>
+        <li><a href="#5-verify-in-prometheus">5. Verify in Prometheus</a></li>
+        <li><a href="#6-teardown">6. Teardown</a></li>
+      </ul>
+    </li>
+    <li><a href="#design-decisions">Design Decisions</a></li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../index.html"><span itemprop="name">Chantico</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../technical/index.html"><span itemprop="name">Technical documentation</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">Energy Accounting via Prometheus Recording Rules</span><meta itemprop="position" content="3"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../technical/graph/" title="Data center resource graph (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle"><span><i class="fa-fw fas fa-chevron-right"></i></span></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable technical" tabindex="-1">
+        <div class="flex-block-wrapper">
+<article class="default">
+  <header class="headline">
+  </header>
+
+<h1 id="energy-accounting-via-prometheus-recording-rules">Energy Accounting via Prometheus Recording Rules</h1>
+
+<p>This document describes the energy accounting feature implemented in the
+DataCenterResource controller. It explains the design, the data model, how
+Prometheus recording rules are generated, and how to test the full pipeline
+end-to-end with a local kind cluster.</p>
+<hr>
+<h2 id="overview">Overview<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Data center resources (PDUs, bare metals, VMs, …) form a <strong>tree</strong>. Energy
+flows from the root nodes (PDUs whose power is measured by hardware) down to
+leaf nodes (servers, VMs, pods). Each edge in the tree carries a
+<strong>coefficient</strong> that describes what fraction of the parent&rsquo;s energy is
+attributable to the child.</p>
+<p>Chantico turns this tree into <strong>Prometheus recording rules</strong> so that every
+node in the tree has a canonical energy timeseries
+<code>datacenter:&lt;name&gt;:energy_watts</code> that is automatically kept up to date by
+Prometheus.</p>
+<h3 id="rule-types">Rule types<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<table>
+	<thead>
+			<tr>
+					<th>Rule kind</th>
+					<th>When generated</th>
+					<th>Example</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Alias rule</strong></td>
+					<td>Root node (has <code>energyMetric</code> set)</td>
+					<td><code>datacenter:pdu1:energy_watts = tnoPduPowerValue{job=&quot;tno&quot;}</code></td>
+			</tr>
+			<tr>
+					<td><strong>Coefficient rule</strong></td>
+					<td>Child node, per parent with a coefficient</td>
+					<td><code>coefficient_pdu1_bm01 = 1</code></td>
+			</tr>
+			<tr>
+					<td><strong>Energy rule</strong></td>
+					<td>Child node (has parents)</td>
+					<td><code>datacenter:bm01:energy_watts = coefficient_pdu1_bm01 * datacenter:pdu1:energy_watts + ...</code></td>
+			</tr>
+	</tbody>
+</table>
+<hr>
+<h2 id="data-model">Data Model<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h3 id="parentref"><code>ParentRef</code><span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="kd">type</span><span class="w"> </span><span class="nx">ParentRef</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">Name</span><span class="w">        </span><span class="kt">string</span><span class="w"> </span><span class="s">`json:&#34;name&#34;`</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">Coefficient</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="s">`json:&#34;coefficient,omitempty&#34;`</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>Each entry in <code>spec.parents</code> references a parent DataCenterResource by name
+and optionally carries a coefficient (a PromQL expression, usually a literal
+number like <code>&quot;1&quot;</code> or <code>&quot;0.5&quot;</code>).</p>
+<h3 id="datacenterresourcespec-relevant-fields"><code>DataCenterResourceSpec</code> (relevant fields)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>parents</code></td>
+					<td><code>[]ParentRef</code></td>
+					<td>Parent resources with optional coefficients</td>
+			</tr>
+			<tr>
+					<td><code>energyMetric</code></td>
+					<td><code>string</code></td>
+					<td>Raw Prometheus metric expression for root nodes (e.g. <code>tnoPduPowerValue{job=&quot;tno&quot;}</code>)</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="example-crs">Example CRs<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p><strong>Root node (PDU)</strong> — has <code>energyMetric</code>, no parents:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l">chantico-project.github.io/v1alpha1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">DataCenterResource</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">metadata</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">datacenterresource-pdu1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l">chantico</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">spec</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l">pdu</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">physicalMeasurements</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="l">physicalMeasurement-pdu1-out</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">energyMetric</span><span class="p">:</span><span class="w"> </span><span class="l">tnoPduPowerValue{job=&#34;tno&#34;}</span></span></span></code></pre></div>
+<p><strong>Child node (bare metal)</strong> — has parents with coefficients, no <code>energyMetric</code>:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l">chantico-project.github.io/v1alpha1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">DataCenterResource</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">metadata</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">datacenterresource-misd-gbm-01</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l">chantico</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">spec</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l">baremetal</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">parents</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">datacenterresource-pdu1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">coefficient</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;1&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">datacenterresource-pdu2</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">coefficient</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;1&#34;</span></span></span></code></pre></div>
+<hr>
+<h2 id="implementation">Implementation<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h3 id="file-layout">File layout<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<table>
+	<thead>
+			<tr>
+					<th>File</th>
+					<th>Purpose</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>api/v1alpha1/datacenterresource_types.go</code></td>
+					<td>CRD types (<code>ParentRef</code>, <code>EnergyMetric</code>)</td>
+			</tr>
+			<tr>
+					<td><code>internal/datacenterresource/rules_pure.go</code></td>
+					<td>Pure rule-generation logic — no I/O, no K8s dependencies</td>
+			</tr>
+			<tr>
+					<td><code>internal/datacenterresource/rules_io.go</code></td>
+					<td>File I/O: write / delete YAML rule files on the shared volume</td>
+			</tr>
+			<tr>
+					<td><code>internal/datacenterresource/action.go</code></td>
+					<td>State machine wiring: <code>WriteRuleFile</code> on entry, <code>DeleteRuleFile</code> on delete</td>
+			</tr>
+			<tr>
+					<td><code>internal/datacenterresource/rules_pure_test.go</code></td>
+					<td>Unit tests for rule generation</td>
+			</tr>
+			<tr>
+					<td><code>internal/datacenterresource/rules_io_test.go</code></td>
+					<td>Unit tests for file I/O</td>
+			</tr>
+			<tr>
+					<td><code>config/initial-deployments/templates/prometheus.yaml</code></td>
+					<td>Prometheus deployment with <code>rule_files</code> and <code>rules/</code> directory</td>
+			</tr>
+	</tbody>
+</table>
+<h3 id="how-it-works">How it works<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<ol>
+<li>When a <code>DataCenterResource</code> is created or updated, the state machine enters
+<code>StateEntry</code> which calls <code>WriteRuleFile</code>.</li>
+<li><code>WriteRuleFile</code> calls <code>BuildRuleFile</code> to generate the recording rules, then
+serialises them as YAML and writes to
+<code>&lt;volume&gt;/prometheus/rules/&lt;name&gt;.yml</code>.</li>
+<li>Prometheus is configured with <code>rule_files: [&quot;/tmp/prometheus-volume/rules/*.yml&quot;]</code>
+and <code>evaluation_interval: 5s</code>, so it picks up new rule files automatically.</li>
+<li>When a <code>DataCenterResource</code> is deleted, the <code>StateDelete</code> handler calls
+<code>DeleteRuleFile</code> to remove the YAML file, and Prometheus stops evaluating
+those rules on the next reload.</li>
+</ol>
+<h3 id="generated-rule-file-example">Generated rule file example<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>For the bare metal <code>datacenterresource-misd-gbm-01</code> with two PDU parents:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">groups</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl">- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">chantico_datacenterresource_misd_gbm_01</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">rules</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">record</span><span class="p">:</span><span class="w"> </span><span class="l">coefficient_datacenterresource_pdu1_datacenterresource_misd_gbm_01</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">expr</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;1&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">record</span><span class="p">:</span><span class="w"> </span><span class="l">coefficient_datacenterresource_pdu2_datacenterresource_misd_gbm_01</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">expr</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;1&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">record</span><span class="p">:</span><span class="w"> </span><span class="l">datacenter:datacenterresource_misd_gbm_01:energy_watts</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">expr</span><span class="p">:</span><span class="w"> </span><span class="p">&gt;-</span><span class="sd">
+</span></span></span><span class="line"><span class="cl"><span class="sd">      coefficient_datacenterresource_pdu1_datacenterresource_misd_gbm_01 * on()
+</span></span></span><span class="line"><span class="cl"><span class="sd">      datacenter:datacenterresource_pdu1:energy_watts +
+</span></span></span><span class="line"><span class="cl"><span class="sd">      coefficient_datacenterresource_pdu2_datacenterresource_misd_gbm_01 * on()
+</span></span></span><span class="line"><span class="cl"><span class="sd">      datacenter:datacenterresource_pdu2:energy_watts</span></span></span></code></pre></div>
+<hr>
+<h2 id="end-to-end-testing-with-kind">End-to-End Testing with kind<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>This demo extends the standard local development environment with a second
+SNMP mock PDU, so that the bare metal&rsquo;s energy is aggregated from two parents.</p>
+<h3 id="1-set-up-the-local-development-environment">1. Set up the local development environment<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Follow the instructions in
+<a href="../../how-tos/how-to-setup-the-local-development-environment/">How to set up the local development environment</a>.</p>
+<p>The setup script already deploys the first SNMP mock and its
+PhysicalMeasurement.</p>
+<h3 id="2-deploy-the-second-snmp-mock">2. Deploy the second SNMP mock<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>The second mock simulates a second PDU on NodePort 31162:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl apply -f dev/k8s/snmp-mock-2-deployment.yaml
+</span></span><span class="line"><span class="cl">kubectl apply -f dev/k8s/snmp-mock-2-service.yaml</span></span></code></pre></div>
+<h3 id="3-apply-the-custom-resources-for-the-demo">3. Apply the Custom Resources for the demo<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># MeasurementDevice + PhysicalMeasurement</span>
+</span></span><span class="line"><span class="cl">kubectl apply -f config/samples/chantico_v1alpha1_measurementdevice_mock.yaml
+</span></span><span class="line"><span class="cl">kubectl apply -f config/samples/chantico_v1alpha1_physicalmeasurement_mock2.yaml
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># DataCenterResources: PDU1, PDU2, and bare metal (BM)</span>
+</span></span><span class="line"><span class="cl">kubectl apply -f config/samples/chantico_v1alpha1_datacenterresource.yaml</span></span></code></pre></div>
+<p>The sample file defines:</p>
+<ul>
+<li><strong>datacenterresource-pdu1</strong> — root node, <code>energyMetric: tnoPduPowerValue{job=&quot;tno&quot;}</code></li>
+<li><strong>datacenterresource-pdu2</strong> — root node, <code>energyMetric: tnoPduPowerValue{job=&quot;tno-2&quot;}</code></li>
+<li><strong>datacenterresource-misd-gbm-01</strong> — child of both PDUs, <code>coefficient: &quot;1&quot;</code> for each</li>
+</ul>
+<h3 id="4-verify-the-rule-files">4. Verify the rule files<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>The operator writes one YAML file per DataCenterResource:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">ls <span class="s2">&#34;</span><span class="nv">$CHANTICOVOLUMELOCATIONENV</span><span class="s2">/prometheus/rules/&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Expected:</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#   datacenterresource-misd-gbm-01.yml</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#   datacenterresource-pdu1.yml</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#   datacenterresource-pdu2.yml</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">cat <span class="s2">&#34;</span><span class="nv">$CHANTICOVOLUMELOCATIONENV</span><span class="s2">/prometheus/rules/datacenterresource-misd-gbm-01.yml&#34;</span></span></span></code></pre></div>
+<h3 id="5-verify-in-prometheus">5. Verify in Prometheus<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Open <a href="http://localhost:19090">http://localhost:19090</a> and query:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-promql" data-lang="promql"><span class="line"><span class="cl"><span class="nv">datacenter</span><span class="err">:</span><span class="nv">datacenterresource_pdu1</span><span class="err">:</span><span class="nv">energy_watts</span></span></span></code></pre></div>
+<p>This should return values from the SNMP mock&rsquo;s <code>tnoPduPowerValue</code> metric.</p>
+<p>Then query the aggregated energy for the bare metal:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-promql" data-lang="promql"><span class="line"><span class="cl"><span class="nv">datacenter</span><span class="err">:</span><span class="nv">datacenterresource_misd_gbm_01</span><span class="err">:</span><span class="nv">energy_watts</span></span></span></code></pre></div>
+<p>This should return the sum of <code>coefficient × parent_energy</code> for both PDUs.</p>
+<p>You can also inspect the active recording rules at
+<a href="http://localhost:19090/rules">http://localhost:19090/rules</a>.</p>
+<h3 id="6-teardown">6. Teardown<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1"># Stop the operator (Ctrl+C in the make run terminal)</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Stop port-forwarding (Ctrl+C in the port-forward terminal)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">./dev/teardown.sh</span></span></code></pre></div>
+<hr>
+<h2 id="design-decisions">Design Decisions<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<ol>
+<li>
+<p><strong>Coefficients on the child, not the parent.</strong> Each <code>ParentRef</code> in the
+child&rsquo;s <code>spec.parents</code> carries the coefficient for that edge. This keeps
+the parent CRs simple (they don&rsquo;t need to know about their children) and
+allows different children to have different coefficients for the same
+parent.</p>
+</li>
+<li>
+<p><strong>File-based rule delivery.</strong> Rules are written as YAML files to a shared
+PVC that Prometheus reads via <code>rule_files</code> glob. This avoids needing
+the Prometheus Operator or API-based rule management.</p>
+</li>
+<li>
+<p><strong>Alias rules for root nodes.</strong> Root nodes (PDUs) have their raw metric
+aliased to the canonical <code>datacenter:&lt;name&gt;:energy_watts</code> name so that
+children can reference any parent uniformly regardless of whether it is a
+root node or an intermediate aggregation node.</p>
+</li>
+<li>
+<p><strong>Pure logic + I/O separation.</strong> <code>rules.go</code> contains only pure functions
+(no file system, no K8s client). <code>rules_io.go</code> handles the file writes.
+This makes the rule generation logic easy to unit-test.</p>
+</li>
+<li>
+<p><strong>Coefficients are PromQL expressions, not literals.</strong> The <code>coefficient</code>
+field in <code>spec.parents</code> accepts any PromQL expression — a literal (<code>&quot;1&quot;</code>,
+<code>&quot;0.5&quot;</code>) or a reference to an externally published metric. Chantico always
+aliases it to an internal name (<code>coefficient_&lt;parent&gt;_&lt;child&gt;</code>) via a
+recording rule, so the energy rule is decoupled from whatever name the
+external source uses.</p>
+<p>For example, at the BM → VM level the energy share per VM is determined by
+relative utilization. Computing this is <strong>not Chantico&rsquo;s responsibility</strong> —
+an external provider publishes the share as a Prometheus metric, and the VM
+resource simply references it:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">spec</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">parents</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">datacenterresource-misd-gbm-01</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">coefficient</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;external_provider_energy_share_vm1&#34;</span></span></span></code></pre></div>
+<p>Chantico records this as:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl">- <span class="nt">record</span><span class="p">:</span><span class="w"> </span><span class="l">coefficient_datacenterresource_misd_gbm_01_datacenterresource_vm1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">expr</span><span class="p">:</span><span class="w"> </span><span class="l">external_provider_energy_share_vm1</span></span></span></code></pre></div>
+<p>The external provider can name its metrics freely; Chantico normalises them
+into the internal <code>coefficient_*</code> namespace.</p>
+</li>
+</ol>
+
+  <footer class="footline">
+  </footer>
+</article>
+        </div>
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <a id="R-logo" class="R-default direction-column" href="../../index.html">
+          <span class="logo-image default-animation" data-r-logo-variant="relearn-dark relearn-light">
+<img class="lazy figure-image" loading="lazy" src="../../logo/chantico.png" style="height: auto;width: auto;">
+          </span>
+          <span class="logo-title default-animation">Chantico</span>
+        </a>
+        <search><form action="../../search/index.html" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-fw fa-search"></i></button>
+            <label class="a11y-only" for="R-search-by">Search</label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-fw fa-times" title="Clear search"></i></button>
+          </div>
+        </form></search>
+      </div>
+      <div id="R-homelinks" class="default-animation homelinks">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="/index.html"><a class="padding" href="../../"><i class="fa-fw fas fa-home"></i> Home</a></li>
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="" data-nav-id="/releases/index.html"><a class="padding" href="../../releases/">Releases</a></li>
+            <li class="" data-nav-id="/how-tos/index.html"><a class="padding default-animation" href="../../how-tos/">How to(s)</a><ul id="R-subsections-4b5edafe66bdd2f06bdf218336298eaa" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/roadmap/index.html"><a class="padding default-animation" href="../../roadmap/">Roadmap</a><ul id="R-subsections-f939c3a1d667647bd0f79ce76e2fcdc8" class="collapsible-menu"></ul></li>
+            <li class="parent " data-nav-id="/technical/index.html"><a class="padding default-animation" href="../../technical/">Technical documentation</a><ul id="R-subsections-89088df538d3ce442b836678a791ca12" class="collapsible-menu">
+            <li class="" data-nav-id="/technical/proposal/index.html"><a class="padding" href="../../technical/proposal/">Technical proposal</a></li>
+            <li class="" data-nav-id="/technical/structure/index.html"><a class="padding" href="../../technical/structure/">Repository structure</a></li>
+            <li class="" data-nav-id="/technical/coding-style-guidelines/index.html"><a class="padding" href="../../technical/coding-style-guidelines/">Development &amp; Coding style guidelines</a></li>
+            <li class="" data-nav-id="/technical/graph/index.html"><a class="padding" href="../../technical/graph/">Data center resource graph</a></li>
+            <li class="active " data-nav-id="/technical/energy-accounting/index.html"><a class="padding" href="../../technical/energy-accounting/">Energy Accounting via Prometheus Recording Rules</a></li></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-variantswitcher">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-paint-brush"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <label class="a11y-only" for="R-select-variant">Theme</label>
+                  <select id="R-select-variant">
+                    <option id="R-select-variant-relearn-dark" value="relearn-dark" selected>Relearn Dark</option>
+                    <option id="R-select-variant-relearn-light" value="relearn-light">Relearn Light</option>
+                  </select>
+                </div>
+                <div class="clear"></div>
+              </div>
+              <script>window.relearn.markVariant();</script>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><p>Built with <a href="https://gohugo.io/" rel="external">Hugo</a> and <a href="https://mcshelby.github.io/hugo-theme-relearn/index.html" rel="external">Relearn</a>.</p>
+<p>Copyright 2025-2026 <a href="https://www.tno.nl/en/">TNO</a>. <a href="https://github.com/chantico-project/chantico">Chantico</a> is licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="license">Apache License, Version 2.0</a>. Published documentation is available under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license">CC-BY 4.0</a>.</p>
+</div>
+      </div>
+    </aside>
+    <script src="../../js/perfect-scrollbar/perfect-scrollbar.min.js?1797239786" defer></script>
+    <script src="../../js/theme.min.js?1797239786" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

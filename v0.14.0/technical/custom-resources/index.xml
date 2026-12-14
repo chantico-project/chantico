@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Custom resources :: Chantico</title>
+    <link>/technical/custom-resources/index.html</link>
+    <description>This section describes the custom resource definitions (CRDs) that are defined by and used in the Chantico project. These CRDs describe the structure and behavior of the custom resources that are managed by the Chantico controllers. Currently, we have CRDs that are specifications for declaration of components that are part of a data center, how to connect to them for energy monitoring, how to obtain the energy usage metrics of such DC components, and how relations are formed between those devices.</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>Copyright 2025-2026 TNO. Chantico is licensed under the &lt;a href=&#34;https://www.apache.org/licenses/LICENSE-2.0&#34;&gt;Apache License, Version 2.0&lt;/a&gt;. Published documentation is available under &lt;a href=&#34;https://creativecommons.org/licenses/by/4.0/deed.en&#34;&gt;CC-BY 4.0&lt;/a&gt;.</copyright>
+    <atom:link href="/technical/custom-resources/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>SNMP configuration with measurement device resource</title>
+      <link>/technical/custom-resources/snmp-config/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/technical/custom-resources/snmp-config/index.html</guid>
+      <description>This document describes the MeasurementDevice custom resource definition (CRD) that is managed by the Chantico controller. It explains the design and data model, how the resource is structured and used by the controller to perform updates to the SNMP exporter configuration.&#xA;Introduction Chantico is built on the foundation that most information useful for chantico is provided in custom resources. This allows for a declarative approach to managing the devices in a data center that are relevant for the energy usage domain. A core data source for chantico are devices that expose their metrics via the Simple Network Management Protocol (SNMP), which is a widely used protocol for monitoring and managing physical devices connected to a network.</description>
+    </item>
+    <item>
+      <title>Prometheus monitoring configuration with physical measurement resource</title>
+      <link>/technical/custom-resources/monitor/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/technical/custom-resources/monitor/index.html</guid>
+      <description>This document describes the role of the PhysicalMeasurement custom resource in the configuration of Chantico components. It explains the design and data model, particularly how it differs from other custom resources.&#xA;Whereas the MeasurementDevice custom resource describes a type of device and how it could be monitored (with SNMP authentication and walks), the PhysicalMeasurement custom resource describes the actual endpoint that is to be monitored, i.e., where the device is located. This is important to make use of the defined SNMP exporter authentications and modules to point at a specific IP address to actually obtain metrics. This is what Prometheus does to scrape the metrics: provide the parameters to the SNMP exporter to obtain the metrics from a specific device, with a selected authentication setting and module.</description>
+    </item>
+    <item>
+      <title>Data center resource graph</title>
+      <link>/technical/custom-resources/graph/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/technical/custom-resources/graph/index.html</guid>
+      <description>This document describes the data center resource graph managed and validated by the DataCenterResource controller. It explains the design, the data model, how the graph is constructed, validated and some of the fields that are used to describe the graph.&#xA;Chantico is built on the foundation that physical and virtual components that make up a data center can be related to each other. Each component that can be monitored, aggregated or allocated energy-wise is represented as a DataCenterResource custom resource. The relationships between these resources define how energy flows from one resource to another. Together, the resources and their relationships form a graph. Once the graph is completely constructed, it allows for accounting all the energy usage in a data center.</description>
+    </item>
+    <item>
+      <title>Energy Accounting via Prometheus Recording Rules</title>
+      <link>/technical/custom-resources/energy-accounting/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/technical/custom-resources/energy-accounting/index.html</guid>
+      <description>This document describes the energy accounting feature implemented in the DataCenterResource controller. It explains the design, the data model, how Prometheus recording rules are generated, and how to test the full pipeline end-to-end with a local kind cluster.&#xA;Overview Data center resources (PDUs, bare metals, VMs, …) form a tree. Energy flows from the root nodes (PDUs whose power is measured by hardware) down to leaf nodes (servers, VMs, pods). Each edge in the tree carries a coefficient that describes what fraction of the parent’s energy is attributable to the child.</description>
+    </item>
+  </channel>
+</rss>

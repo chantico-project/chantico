@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>log :: Chantico</title>
+    <link>/technical/api/chantico/internal/postmortem/index.html</link>
+    <description>package log import log &#34;chantico/internal/postmortem&#34; Index type ChanticoState func (cs *ChanticoState) Markdown() string type ClusterState func (cs *ClusterState) Markdown() string type Markdown type PostMortem func NewPostMortem(err error, args ...any) *PostMortem func (pm *PostMortem) Markdown() string func (pm *PostMortem) SaveAndQuit() Types type ChanticoState type ChanticoState struct { Error error File string Line int FunctionName string Stack string LoggedVariables []any } func (*ChanticoState) Markdown func (cs *ChanticoState) Markdown() string type ClusterState type ClusterState struct { CRDStates []any } func (*ClusterState) Markdown func (cs *ClusterState) Markdown() string type Markdown type Markdown interface { Markdown() } type PostMortem type PostMortem struct { Timestamp time.Time ClusterState ClusterState ChanticoState ChanticoState } func NewPostMortem func NewPostMortem(err error, args ...any) *PostMortem func (*PostMortem) Markdown func (pm *PostMortem) Markdown() string func (*PostMortem) SaveAndQuit func (pm *PostMortem) SaveAndQuit()</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>Copyright 2025-2026 TNO. Chantico is licensed under the &lt;a href=&#34;https://www.apache.org/licenses/LICENSE-2.0&#34;&gt;Apache License, Version 2.0&lt;/a&gt;. Published documentation is available under &lt;a href=&#34;https://creativecommons.org/licenses/by/4.0/deed.en&#34;&gt;CC-BY 4.0&lt;/a&gt;.</copyright>
+    <atom:link href="/technical/api/chantico/internal/postmortem/index.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>

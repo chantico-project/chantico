@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.164.0">
+    <meta name="generator" content="Relearn 9.0.3+36307e4ed23582638ab689240ac7b427217803ee">
+    <meta name="description" content="This document describes the data center resource graph managed and validated by the DataCenterResource controller. It explains the design, the data model, how the graph is constructed, validated and some of the fields that are used to describe the graph.
+Chantico is built on the foundation that physical and virtual components that make up a data center can be related to each other. Each component that can be monitored, aggregated or allocated energy-wise is represented as a DataCenterResource custom resource. The relationships between these resources define how energy flows from one resource to another. Together, the resources and their relationships form a graph. Once the graph is completely constructed, it allows for accounting all the energy usage in a data center.">
+    <meta name="author" content="TNO">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Data center resource graph :: Chantico">
+    <meta name="twitter:description" content="This document describes the data center resource graph managed and validated by the DataCenterResource controller. It explains the design, the data model, how the graph is constructed, validated and some of the fields that are used to describe the graph.
+Chantico is built on the foundation that physical and virtual components that make up a data center can be related to each other. Each component that can be monitored, aggregated or allocated energy-wise is represented as a DataCenterResource custom resource. The relationships between these resources define how energy flows from one resource to another. Together, the resources and their relationships form a graph. Once the graph is completely constructed, it allows for accounting all the energy usage in a data center.">
+    <meta property="og:url" content="/technical/custom-resources/graph/index.html">
+    <meta property="og:site_name" content="Chantico">
+    <meta property="og:title" content="Data center resource graph :: Chantico">
+    <meta property="og:description" content="This document describes the data center resource graph managed and validated by the DataCenterResource controller. It explains the design, the data model, how the graph is constructed, validated and some of the fields that are used to describe the graph.
+Chantico is built on the foundation that physical and virtual components that make up a data center can be related to each other. Each component that can be monitored, aggregated or allocated energy-wise is represented as a DataCenterResource custom resource. The relationships between these resources define how energy flows from one resource to another. Together, the resources and their relationships form a graph. Once the graph is completely constructed, it allows for accounting all the energy usage in a data center.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="Technical documentation">
+    <meta itemprop="name" content="Data center resource graph :: Chantico">
+    <meta itemprop="description" content="This document describes the data center resource graph managed and validated by the DataCenterResource controller. It explains the design, the data model, how the graph is constructed, validated and some of the fields that are used to describe the graph.
+Chantico is built on the foundation that physical and virtual components that make up a data center can be related to each other. Each component that can be monitored, aggregated or allocated energy-wise is represented as a DataCenterResource custom resource. The relationships between these resources define how energy flows from one resource to another. Together, the resources and their relationships form a graph. Once the graph is completely constructed, it allows for accounting all the energy usage in a data center.">
+    <meta itemprop="wordCount" content="623">
+    <title>Data center resource graph :: Chantico</title>
+    <link href="../../../images/favicon.png?1797239882" rel="icon" type="image/png">
+    <link href="../../../css/auto-complete/auto-complete.min.css?1797239882" rel="stylesheet">
+    <script src="../../../js/auto-complete/auto-complete.min.js?1797239882" defer></script>
+    <script src="../../../js/search-lunr.min.js?1797239882" defer></script>
+    <script src="../../../js/search.min.js?1797239882" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="../../../searchindex.en.js?1797239882";
+    </script>
+    <script src="../../../js/lunr/lunr.min.js?1797239882" defer></script>
+    <script src="../../../js/lunr/lunr.stemmer.support.min.js?1797239882" defer></script>
+    <script src="../../../js/lunr/lunr.multi.min.js?1797239882" defer></script>
+    <script src="../../../js/lunr/lunr.en.min.js?1797239882" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="../../../fonts/fontawesome/css/all.min.css?1797239882" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../../fonts/fontawesome/css/all.min.css?1797239882" rel="stylesheet"></noscript>
+    <link href="../../../css/perfect-scrollbar/perfect-scrollbar.min.css?1797239882" rel="stylesheet">
+    <link href="../../../css/theme.min.css?1797239882" rel="stylesheet">
+    <link href="../../../css/format-html.min.css?1797239882" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = `.min`;
+      window.relearn.path='\/technical\/custom-resources\/graph\/index.html';
+      window.relearn.relBasePath='..\/..\/..';
+      window.relearn.relBaseUri='..\/..\/..';
+      window.relearn.absBaseUri='';
+      window.relearn.disableInlineCopyToClipboard=true;
+      window.relearn.enableBlockCodeWrap=true;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'relearn-dark', 'relearn-light' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="../../../css/custom.css?1797239882" rel="stylesheet">
+  </head>
+  <body class="mobile-support html" data-origin="/technical/custom-resources/graph/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#fields-and-validation">Fields and validation</a></li>
+    <li><a href="#example-graph">Example graph</a></li>
+    <li><a href="#energy-accounting">Energy accounting</a></li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../index.html"><span itemprop="name"> </span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../technical/index.html"><span itemprop="name">Technical documentation</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../technical/custom-resources/index.html"><span itemprop="name">Custom resources</span></a><meta itemprop="position" content="3">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">Data center resource graph</span><meta itemprop="position" content="4"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../../technical/custom-resources/monitor/" title="Prometheus monitoring configuration with physical measurement resource (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../../technical/custom-resources/energy-accounting/" title="Energy Accounting via Prometheus Recording Rules (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable technical" tabindex="-1">
+        <div class="flex-block-wrapper">
+<article class="default">
+  <header class="headline">
+  </header>
+
+<h1 id="data-center-resource-graph">Data center resource graph</h1>
+
+<p>This document describes the data center resource graph managed and validated by
+the DataCenterResource controller. It explains the design, the data model, how
+the graph is constructed, validated and some of the fields that are used to
+describe the graph.</p>
+<p>Chantico is built on the foundation that physical and virtual components that
+make up a data center can be related to each other. Each component that can be
+monitored, aggregated or allocated energy-wise is represented as
+a <code>DataCenterResource</code> custom resource. The relationships between these
+resources define how energy flows from one resource to another. Together, the
+resources and their relationships form a graph. Once the graph is completely
+constructed, it allows for accounting all the energy usage in a data center.</p>
+<p>One important property of the graph is that it is represented as a directed
+acyclic graph (DAG), meaning that there are no cycles in the graph. This is
+important because it allows for complete and unambiguous assignment of power
+consumption.</p>
+<h2 id="fields-and-validation">Fields and validation<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<table>
+	<thead>
+			<tr>
+					<th>Field</th>
+					<th>Type</th>
+					<th>Description</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>metadata.name</code></td>
+					<td><code>string</code></td>
+					<td>The name of the resource. This is used to reference the resource in <code>spec.parents</code> of other resources.</td>
+			</tr>
+			<tr>
+					<td><code>spec.type</code></td>
+					<td><code>string</code></td>
+					<td>The type of the resource (e.g. PDU, bare metal, VM, pod)</td>
+			</tr>
+			<tr>
+					<td><code>spec.energyMetricFrom</code></td>
+					<td><code>TemplateFrom</code></td>
+					<td>Prometheus expression source for a root resource, supplied by <code>value</code> or <code>valueFrom</code></td>
+			</tr>
+			<tr>
+					<td><code>spec.parents</code></td>
+					<td>list of <code>ParentRef</code></td>
+					<td>Parent resources; each entry requires a coefficient expression in <code>coefficientFrom</code></td>
+			</tr>
+			<tr>
+					<td><code>spec.additionalLabels</code></td>
+					<td>map of <code>string</code> to <code>string</code></td>
+					<td>Any additional fields to associate with the resource. This can be used to group resources together for energy accounting purposes.</td>
+			</tr>
+	</tbody>
+</table>
+<p>Some of these fields are validated by the controller to ensure that the graph is
+constructed correctly, has no ambiguous or unknown information, and that there
+are no cycles or invalid flags on the resources:</p>
+<ul>
+<li><code>spec.type</code> must be one of the known resource types: <code>pdu</code>, <code>baremetal</code>, <code>vm</code>,
+<code>kubernetes</code> or <code>heat</code>. We expect to include more types in the future such as
+power feeds and input power types. Currently, if another type is used, the
+controller will not use the resource in energy usage calculations.</li>
+<li><code>spec.parents</code> must reference existing resources in the same namespace and
+those resources must not (indirectly) refer to this resource. If a parent
+resource does not exist, the controller will not use the resource in energy
+usage calculations.</li>
+<li>Each entry in <code>spec.parents</code> must include <code>coefficientFrom</code>. Root resources
+(those without parents) must include <code>energyMetricFrom</code>. Both fields accept
+either an inline <code>value</code> or a <code>valueFrom</code> reference; Go-template placeholders
+can be supplied through <code>templateParameters</code>.</li>
+</ul>
+<h2 id="example-graph">Example graph<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>In the following graph, the nodes represent <code>DataCenterResource</code> custom
+resources and the edges represent the relationships between them. The edges are
+directed from parent to child, indicating the flow of energy from one resource
+to another.</p>
+<p>The red nodes represent input power resources (currently not yet implemented),
+the blue nodes represent resources that are not directly part of a service
+subscription (PDUs, bare metals, VMs, kubernetes clusters that are sold per
+namespace or pod, etc.), and the green nodes represent resources that are part
+of a service subscription (bare metals, VMs, kubernetes clusters, pods, etc.).</p>
+<p>As such, the red nodes have no parents other than upstream power inputs, and the
+green nodes have no children. The green nodes are marked with a <code>serviceId</code> in
+their corresponding <code>additionalLabels</code> fields of their resources, to indicate
+they form client-facing services with any resource with the same ID.</p>
+<p>The red nodes are currently not implemented with specific types and fields, and
+the graph does not yet include any output power resources such as heat reuse. As
+such, this is an initial vision for the data center resource graph that Chantico
+managed and monitors.</p>
+
+  <svg class="kroki kroki" contentStyleType="text/css" data-diagram-type="CLASS" height="888px" preserveAspectRatio="none" style="width:1485px;height:888px;background:#FFFFFF;" version="1.1" viewBox="0 0 1485 888" width="1485px" xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" zoomAndPan="magnify"><?plantuml 1.2026.8?><defs/><g font-family="sans-serif" lengthAdjust="spacing"><!--entity GridA--><g class="entity" data-qualified-name="GridA" id="ent0001" data-source-line="7"><ellipse cx="561.282" cy="14" rx="8" ry="8" fill="#F00" style="stroke:#181818;stroke-width:0.5;"/><text x="541.803" y="43.995" fill="#000" font-size="14" textLength="38.958">GridA</text></g><!--entity GridB--><g class="entity" data-qualified-name="GridB" id="ent0002" data-source-line="8"><ellipse cx="885.282" cy="14" rx="8" ry="8" fill="#F00" style="stroke:#181818;stroke-width:0.5;"/><text x="865.789" y="43.995" fill="#000" font-size="14" textLength="38.985">GridB</text></g><!--entity GeneratorA--><g class="entity" data-qualified-name="GeneratorA" id="ent0003" data-source-line="9"><ellipse cx="669.282" cy="14" rx="8" ry="8" fill="#F00" style="stroke:#181818;stroke-width:0.5;"/><text x="628.946" y="43.995" fill="#000" font-size="14" textLength="80.671">GeneratorA</text></g><!--entity GeneratorB--><g class="entity" data-qualified-name="GeneratorB" id="ent0004" data-source-line="10"><ellipse cx="993.282" cy="14" rx="8" ry="8" fill="#F00" style="stroke:#181818;stroke-width:0.5;"/><text x="952.933" y="43.995" fill="#000" font-size="14" textLength="80.698">GeneratorB</text></g><!--entity BatteryA--><g class="entity" data-qualified-name="BatteryA" id="ent0005" data-source-line="11"><ellipse cx="777.282" cy="14" rx="8" ry="8" fill="#F00" style="stroke:#181818;stroke-width:0.5;"/><text x="746.585" y="43.995" fill="#000" font-size="14" textLength="61.394">BatteryA</text></g><!--entity BatteryB--><g class="entity" data-qualified-name="BatteryB" id="ent0006" data-source-line="12"><ellipse cx="1101.282" cy="14" rx="8" ry="8" fill="#F00" style="stroke:#181818;stroke-width:0.5;"/><text x="1070.571" y="43.995" fill="#000" font-size="14" textLength="61.421">BatteryB</text></g><!--entity PowerFeedA--><g class="entity" data-qualified-name="PowerFeedA" id="ent0007" data-source-line="15"><ellipse cx="777.282" cy="152" rx="8" ry="8" fill="#F00" style="stroke:#181818;stroke-width:0.5;"/><text x="733.997" y="181.995" fill="#000" font-size="14" textLength="86.57">PowerFeedA</text></g><!--entity PowerFeedB--><g class="entity" data-qualified-name="PowerFeedB" id="ent0008" data-source-line="16"><ellipse cx="885.282" cy="152" rx="8" ry="8" fill="#F00" style="stroke:#181818;stroke-width:0.5;"/><text x="841.983" y="181.995" fill="#000" font-size="14" textLength="86.598">PowerFeedB</text></g><!--entity PDU1A--><g class="entity" data-qualified-name="PDU1A" id="ent0009" data-source-line="19"><ellipse cx="453.282" cy="290" rx="8" ry="8" fill="#00F" style="stroke:#181818;stroke-width:0.5;"/><text x="429.305" y="319.995" fill="#000" font-size="14" textLength="47.954">PDU1A</text></g><!--entity PDU1B--><g class="entity" data-qualified-name="PDU1B" id="ent0010" data-source-line="20"><ellipse cx="561.282" cy="290" rx="8" ry="8" fill="#00F" style="stroke:#181818;stroke-width:0.5;"/><text x="537.291" y="319.995" fill="#000" font-size="14" textLength="47.981">PDU1B</text></g><!--entity PDU2A--><g class="entity" data-qualified-name="PDU2A" id="ent0011" data-source-line="21"><ellipse cx="777.282" cy="290" rx="8" ry="8" fill="#00F" style="stroke:#181818;stroke-width:0.5;"/><text x="753.305" y="319.995" fill="#000" font-size="14" textLength="47.954">PDU2A</text></g><!--entity PDU2B--><g class="entity" data-qualified-name="PDU2B" id="ent0012" data-source-line="22"><ellipse cx="885.282" cy="290" rx="8" ry="8" fill="#00F" style="stroke:#181818;stroke-width:0.5;"/><text x="861.291" y="319.995" fill="#000" font-size="14" textLength="47.981">PDU2B</text></g><!--entity PDU3A--><g class="entity" data-qualified-name="PDU3A" id="ent0013" data-source-line="23"><ellipse cx="1101.282" cy="290" rx="8" ry="8" fill="#00F" style="stroke:#181818;stroke-width:0.5;"/><text x="1077.305" y="319.995" fill="#000" font-size="14" textLength="47.954">PDU3A</text></g><!--entity PDU3B--><g class="entity" data-qualified-name="PDU3B" id="ent0014" data-source-line="24"><ellipse cx="1209.282" cy="290" rx="8" ry="8" fill="#00F" style="stroke:#181818;stroke-width:0.5;"/><text x="1185.291" y="319.995" fill="#000" font-size="14" textLength="47.981">PDU3B</text></g><!--entity Baremetal1--><g class="entity" data-qualified-name="Baremetal1" id="ent0038" data-source-line="60"><ellipse cx="237.282" cy="428" rx="8" ry="8" fill="#00F" style="stroke:#181818;stroke-width:0.5;"/><text x="196.447" y="457.995" fill="#000" font-size="14" textLength="81.669">Baremetal1</text></g><!--entity Baremetal2--><g class="entity" data-qualified-name="Baremetal2" id="ent0039" data-source-line="61"><ellipse cx="345.282" cy="428" rx="8" ry="8" fill="#008000" style="stroke:#181818;stroke-width:0.5;"/><text x="304.447" y="457.995" fill="#000" font-size="14" textLength="81.669">Baremetal2</text></g><!--entity Baremetal3--><g class="entity" data-qualified-name="Baremetal3" id="ent0040" data-source-line="62"><ellipse cx="453.282" cy="428" rx="8" ry="8" fill="#00F" style="stroke:#181818;stroke-width:0.5;"/><text x="412.447" y="457.995" fill="#000" font-size="14" textLength="81.669">Baremetal3</text></g><!--entity Baremetal4--><g class="entity" data-qualified-name="Baremetal4" id="ent0041" data-source-line="63"><ellipse cx="561.282" cy="428" rx="8" ry="8" fill="#00F" style="stroke:#181818;stroke-width:0.5;"/><text x="520.447" y="457.995" fill="#000" font-size="14" textLength="81.669">Baremetal4</text></g><!--entity Baremetal5--><g class="entity" data-qualified-name="Baremetal5" id="ent0042" data-source-line="64"><ellipse cx="669.282" cy="428" rx="8" ry="8" fill="#00F" style="stroke:#181818;stroke-width:0.5;"/><text x="628.447" y="457.995" fill="#000" font-size="14" textLength="81.669">Baremetal5</text></g><!--entity Baremetal6--><g class="entity" data-qualified-name="Baremetal6" id="ent0043" data-source-line="65"><ellipse cx="777.282" cy="428" rx="8" ry="8" fill="#008000" style="stroke:#181818;stroke-width:0.5;"/><text x="736.447" y="457.995" fill="#000" font-size="14" textLength="81.669">Baremetal6</text></g><!--entity Baremetal7--><g class="entity" data-qualified-name="Baremetal7" id="ent0044" data-source-line="66"><ellipse cx="885.282" cy="428" rx="8" ry="8" fill="#00F" style="stroke:#181818;stroke-width:0.5;"/><text x="844.447" y="457.995" fill="#000" font-size="14" textLength="81.669">Baremetal7</text></g><!--entity Baremetal8--><g class="entity" data-qualified-name="Baremetal8" id="ent0045" data-source-line="67"><ellipse cx="993.282" cy="428" rx="8" ry="8" fill="#008000" style="stroke:#181818;stroke-width:0.5;"/><text x="952.447" y="457.995" fill="#000" font-size="14" textLength="81.669">Baremetal8</text></g><!--entity Baremetal9--><g class="entity" data-qualified-name="Baremetal9" id="ent0046" data-source-line="68"><ellipse cx="1101.282" cy="428" rx="8" ry="8" fill="#008000" style="stroke:#181818;stroke-width:0.5;"/><text x="1060.447" y="457.995" fill="#000" font-size="14" textLength="81.669">Baremetal9</text></g><!--entity Baremetal10--><g class="entity" data-qualified-name="Baremetal10" id="ent0047" data-source-line="69"><ellipse cx="1209.282" cy="428" rx="8" ry="8" fill="#008000" style="stroke:#181818;stroke-width:0.5;"/><text x="1163.994" y="457.995" fill="#000" font-size="14" textLength="90.576">Baremetal10</text></g><!--entity Baremetal11--><g class="entity" data-qualified-name="Baremetal11" id="ent0048" data-source-line="70"><ellipse cx="1317.282" cy="428" rx="8" ry="8" fill="#008000" style="stroke:#181818;stroke-width:0.5;"/><text x="1271.994" y="457.995" fill="#000" font-size="14" textLength="90.576">Baremetal11</text></g><!--entity Baremetal12--><g class="entity" data-qualified-name="Baremetal12" id="ent0049" data-source-line="71"><ellipse cx="1425.282" cy="428" rx="8" ry="8" fill="#008000" style="stroke:#181818;stroke-width:0.5;"/><text x="1379.994" y="457.995" fill="#000" font-size="14" textLength="90.576">Baremetal12</text></g><!--entity VM1--><g class="entity" data-qualified-name="VM1" id="ent0050" data-source-line="74"><ellipse cx="21.282" cy="566" rx="8" ry="8" fill="#008000" style="stroke:#181818;stroke-width:0.5;"/><text x="6" y="595.995" fill="#000" font-size="14" textLength="30.563">VM1</text></g><!--entity VM2--><g class="entity" data-qualified-name="VM2" id="ent0051" data-source-line="75"><ellipse cx="129.282" cy="566" rx="8" ry="8" fill="#008000" style="stroke:#181818;stroke-width:0.5;"/><text x="114" y="595.995" fill="#000" font-size="14" textLength="30.563">VM2</text></g><!--entity VM3--><g class="entity" data-qualified-name="VM3" id="ent0052" data-source-line="76"><ellipse cx="237.282" cy="566" rx="8" ry="8" fill="#008000" style="stroke:#181818;stroke-width:0.5;"/><text x="222" y="595.995" fill="#000" font-size="14" textLength="30.563">VM3</text></g><!--entity VM4--><g class="entity" data-qualified-name="VM4" id="ent0053" data-source-line="77"><ellipse cx="345.282" cy="566" rx="8" ry="8" fill="#00F" style="stroke:#181818;stroke-width:0.5;"/><text x="330" y="595.995" fill="#000" font-size="14" textLength="30.563">VM4</text></g><!--entity VM5--><g class="entity" data-qualified-name="VM5" id="ent0054" data-source-line="78"><ellipse cx="453.282" cy="566" rx="8" ry="8" fill="#00F" style="stroke:#181818;stroke-width:0.5;"/><text x="438" y="595.995" fill="#000" font-size="14" textLength="30.563">VM5</text></g><!--entity VM6--><g class="entity" data-qualified-name="VM6" id="ent0055" data-source-line="79"><ellipse cx="743.282" cy="566" rx="8" ry="8" fill="#00F" style="stroke:#181818;stroke-width:0.5;"/><text x="728" y="595.995" fill="#000" font-size="14" textLength="30.563">VM6</text></g><!--entity VM7--><g class="entity" data-qualified-name="VM7" id="ent0056" data-source-line="80"><ellipse cx="851.282" cy="566" rx="8" ry="8" fill="#008000" style="stroke:#181818;stroke-width:0.5;"/><text x="836" y="595.995" fill="#000" font-size="14" textLength="30.563">VM7</text></g><!--entity Kubernetes1--><g class="entity" data-qualified-name="Kubernetes1" id="ent0057" data-source-line="82"><ellipse cx="472.282" cy="704" rx="8" ry="8" fill="#008000" style="stroke:#181818;stroke-width:0.5;"/><text x="427.732" y="733.995" fill="#000" font-size="14" textLength="89.1">Kubernetes1</text></g><!--entity Kubernetes2--><g class="entity" data-qualified-name="Kubernetes2" id="ent0058" data-source-line="83"><ellipse cx="598.282" cy="704" rx="8" ry="8" fill="#00F" style="stroke:#181818;stroke-width:0.5;"/><text x="553.732" y="733.995" fill="#000" font-size="14" textLength="89.1">Kubernetes2</text></g><!--entity Pod1--><g class="entity" data-qualified-name="Pod1" id="ent0059" data-source-line="85"><ellipse cx="490.282" cy="842" rx="8" ry="8" fill="#008000" style="stroke:#181818;stroke-width:0.5;"/><text x="472.881" y="871.995" fill="#000" font-size="14" textLength="34.802">Pod1</text></g><!--entity Pod2--><g class="entity" data-qualified-name="Pod2" id="ent0060" data-source-line="86"><ellipse cx="598.282" cy="842" rx="8" ry="8" fill="#008000" style="stroke:#181818;stroke-width:0.5;"/><text x="580.881" y="871.995" fill="#000" font-size="14" textLength="34.802">Pod2</text></g><!--entity Pod3--><g class="entity" data-qualified-name="Pod3" id="ent0061" data-source-line="87"><ellipse cx="706.282" cy="842" rx="8" ry="8" fill="#008000" style="stroke:#181818;stroke-width:0.5;"/><text x="688.881" y="871.995" fill="#000" font-size="14" textLength="34.802">Pod3</text></g><!--link GridA to GeneratorA--><!--link GeneratorA to BatteryA--><!--link BatteryA to GridB--><!--link GridB to GeneratorB--><!--link GeneratorB to BatteryB--><!--link PowerFeedA to PowerFeedB--><!--link PDU1A to PDU1B--><!--link PDU1B to PDU2A--><!--link PDU2A to PDU2B--><!--link PDU2B to PDU3A--><!--link PDU3A to PDU3B--><!--link GridA to PowerFeedA--><g class="link" data-entity-1="ent0001" data-entity-2="ent0007" id="lnk26" data-source-line="44" data-link-type="dependency"><path d="M570.562,20.84 C605.932,43.11 727.841,119.866 763.561,142.356" style="stroke:#181818;stroke-width:1;" fill="none" id="GridA-to-PowerFeedA" codeLine="44"/><polygon points="767.792,145.02,762.307,136.84,763.561,142.356,758.044,143.61,767.792,145.02" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link GridB to PowerFeedB--><g class="link" data-entity-1="ent0002" data-entity-2="ent0008" id="lnk27" data-source-line="45" data-link-type="dependency"><path d="M885.282,23.1 C885.282,47.23 885.282,113.47 885.282,137.77" style="stroke:#181818;stroke-width:1;" fill="none" id="GridB-to-PowerFeedB" codeLine="45"/><polygon points="885.282,142.77,889.282,133.77,885.282,137.77,881.282,133.77,885.282,142.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link BatteryA to PowerFeedA--><g class="link" data-entity-1="ent0005" data-entity-2="ent0007" id="lnk28" data-source-line="46" data-link-type="dependency"><path d="M777.282,23.1 C777.282,47.23 777.282,113.47 777.282,137.77" style="stroke:#181818;stroke-width:1;" fill="none" id="BatteryA-to-PowerFeedA" codeLine="46"/><polygon points="777.282,142.77,781.282,133.77,777.282,137.77,773.282,133.77,777.282,142.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link BatteryB to PowerFeedB--><g class="link" data-entity-1="ent0006" data-entity-2="ent0008" id="lnk29" data-source-line="47" data-link-type="dependency"><path d="M1092.002,20.84 C1056.632,43.11 934.723,119.866 899.003,142.356" style="stroke:#181818;stroke-width:1;" fill="none" id="BatteryB-to-PowerFeedB" codeLine="47"/><polygon points="894.772,145.02,904.519,143.61,899.003,142.356,900.257,136.84,894.772,145.02" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link GeneratorA to PowerFeedA--><g class="link" data-entity-1="ent0003" data-entity-2="ent0007" id="lnk30" data-source-line="48" data-link-type="dependency"><path d="M675.712,23.1 C694.882,47.23 748.343,114.554 767.633,138.854" style="stroke:#181818;stroke-width:1;" fill="none" id="GeneratorA-to-PowerFeedA" codeLine="48"/><polygon points="770.742,142.77,768.279,133.234,767.633,138.854,762.013,138.208,770.742,142.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link GeneratorB to PowerFeedB--><g class="link" data-entity-1="ent0004" data-entity-2="ent0008" id="lnk31" data-source-line="49" data-link-type="dependency"><path d="M986.852,23.1 C967.682,47.23 914.22,114.554 894.93,138.854" style="stroke:#181818;stroke-width:1;" fill="none" id="GeneratorB-to-PowerFeedB" codeLine="49"/><polygon points="891.822,142.77,900.55,138.208,894.93,138.854,894.285,133.234,891.822,142.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PowerFeedA to PDU1A--><g class="link" data-entity-1="ent0007" data-entity-2="ent0009" id="lnk32" data-source-line="52" data-link-type="dependency"><path d="M767.932,156.92 C720.832,176.7 514.472,263.315 467.282,283.125" style="stroke:#181818;stroke-width:1;" fill="none" id="PowerFeedA-to-PDU1A" codeLine="52"/><polygon points="462.672,285.06,472.518,285.265,467.282,283.125,469.422,277.888,462.672,285.06" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PowerFeedB to PDU1B--><g class="link" data-entity-1="ent0008" data-entity-2="ent0010" id="lnk33" data-source-line="53" data-link-type="dependency"><path d="M875.932,156.92 C828.832,176.7 622.472,263.315 575.282,283.125" style="stroke:#181818;stroke-width:1;" fill="none" id="PowerFeedB-to-PDU1B" codeLine="53"/><polygon points="570.672,285.06,580.518,285.265,575.282,283.125,577.422,277.888,570.672,285.06" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PowerFeedA to PDU2A--><g class="link" data-entity-1="ent0007" data-entity-2="ent0011" id="lnk34" data-source-line="54" data-link-type="dependency"><path d="M777.282,161.1 C777.282,185.23 777.282,251.47 777.282,275.77" style="stroke:#181818;stroke-width:1;" fill="none" id="PowerFeedA-to-PDU2A" codeLine="54"/><polygon points="777.282,280.77,781.282,271.77,777.282,275.77,773.282,271.77,777.282,280.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PowerFeedB to PDU2B--><g class="link" data-entity-1="ent0008" data-entity-2="ent0012" id="lnk35" data-source-line="55" data-link-type="dependency"><path d="M885.282,161.1 C885.282,185.23 885.282,251.47 885.282,275.77" style="stroke:#181818;stroke-width:1;" fill="none" id="PowerFeedB-to-PDU2B" codeLine="55"/><polygon points="885.282,280.77,889.282,271.77,885.282,275.77,881.282,271.77,885.282,280.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PowerFeedA to PDU3A--><g class="link" data-entity-1="ent0007" data-entity-2="ent0013" id="lnk36" data-source-line="56" data-link-type="dependency"><path d="M786.632,156.92 C833.732,176.7 1040.091,263.315 1087.281,283.125" style="stroke:#181818;stroke-width:1;" fill="none" id="PowerFeedA-to-PDU3A" codeLine="56"/><polygon points="1091.892,285.06,1085.142,277.888,1087.281,283.125,1082.045,285.265,1091.892,285.06" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PowerFeedB to PDU3B--><g class="link" data-entity-1="ent0008" data-entity-2="ent0014" id="lnk37" data-source-line="57" data-link-type="dependency"><path d="M894.632,156.92 C941.732,176.7 1148.091,263.315 1195.281,283.125" style="stroke:#181818;stroke-width:1;" fill="none" id="PowerFeedB-to-PDU3B" codeLine="57"/><polygon points="1199.892,285.06,1193.142,277.888,1195.281,283.125,1190.045,285.265,1199.892,285.06" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link Baremetal1 to Baremetal2--><!--link Baremetal2 to Baremetal3--><!--link Baremetal3 to Baremetal4--><!--link Baremetal4 to Baremetal5--><!--link Baremetal5 to Baremetal6--><!--link Baremetal6 to Baremetal7--><!--link Baremetal7 to Baremetal8--><!--link Baremetal8 to Baremetal9--><!--link Baremetal9 to Baremetal10--><!--link Baremetal10 to Baremetal11--><!--link Baremetal11 to Baremetal12--><!--link VM1 to VM2--><!--link VM2 to VM3--><!--link VM3 to VM4--><!--link VM4 to VM5--><!--link VM5 to VM6--><!--link VM6 to VM7--><!--link Kubernetes1 to Kubernetes2--><!--link Pod1 to Pod2--><!--link Pod2 to Pod3--><!--link PDU1A to Baremetal1--><g class="link" data-entity-1="ent0009" data-entity-2="ent0038" id="lnk82" data-source-line="117" data-link-type="dependency"><path d="M444.002,296.84 C408.632,319.11 286.723,395.866 251.003,418.356" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU1A-to-Baremetal1" codeLine="117"/><polygon points="246.772,421.02,256.519,419.61,251.003,418.356,252.257,412.84,246.772,421.02" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU1B to Baremetal1--><g class="link" data-entity-1="ent0010" data-entity-2="ent0038" id="lnk83" data-source-line="118" data-link-type="dependency"><path d="M551.932,294.92 C504.832,314.7 298.472,401.315 251.282,421.125" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU1B-to-Baremetal1" codeLine="118"/><polygon points="246.672,423.06,256.518,423.265,251.282,421.125,253.422,415.888,246.672,423.06" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU1A to Baremetal2--><g class="link" data-entity-1="ent0009" data-entity-2="ent0039" id="lnk84" data-source-line="119" data-link-type="dependency"><path d="M446.852,299.1 C427.682,323.23 374.22,390.554 354.93,414.854" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU1A-to-Baremetal2" codeLine="119"/><polygon points="351.822,418.77,360.55,414.208,354.93,414.854,354.285,409.234,351.822,418.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU1B to Baremetal2--><g class="link" data-entity-1="ent0010" data-entity-2="ent0039" id="lnk85" data-source-line="120" data-link-type="dependency"><path d="M552.002,296.84 C516.632,319.11 394.723,395.866 359.003,418.356" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU1B-to-Baremetal2" codeLine="120"/><polygon points="354.772,421.02,364.519,419.61,359.003,418.356,360.257,412.84,354.772,421.02" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU1A to Baremetal3--><g class="link" data-entity-1="ent0009" data-entity-2="ent0040" id="lnk86" data-source-line="121" data-link-type="dependency"><path d="M453.282,299.1 C453.282,323.23 453.282,389.47 453.282,413.77" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU1A-to-Baremetal3" codeLine="121"/><polygon points="453.282,418.77,457.282,409.77,453.282,413.77,449.282,409.77,453.282,418.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU1B to Baremetal3--><g class="link" data-entity-1="ent0010" data-entity-2="ent0040" id="lnk87" data-source-line="122" data-link-type="dependency"><path d="M554.852,299.1 C535.682,323.23 482.22,390.554 462.93,414.854" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU1B-to-Baremetal3" codeLine="122"/><polygon points="459.822,418.77,468.55,414.208,462.93,414.854,462.285,409.234,459.822,418.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU1A to Baremetal4--><g class="link" data-entity-1="ent0009" data-entity-2="ent0041" id="lnk88" data-source-line="123" data-link-type="dependency"><path d="M459.712,299.1 C478.882,323.23 532.343,390.554 551.633,414.854" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU1A-to-Baremetal4" codeLine="123"/><polygon points="554.742,418.77,552.279,409.234,551.633,414.854,546.013,414.208,554.742,418.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU1B to Baremetal4--><g class="link" data-entity-1="ent0010" data-entity-2="ent0041" id="lnk89" data-source-line="124" data-link-type="dependency"><path d="M561.282,299.1 C561.282,323.23 561.282,389.47 561.282,413.77" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU1B-to-Baremetal4" codeLine="124"/><polygon points="561.282,418.77,565.282,409.77,561.282,413.77,557.282,409.77,561.282,418.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU2A to Baremetal5--><g class="link" data-entity-1="ent0011" data-entity-2="ent0042" id="lnk90" data-source-line="125" data-link-type="dependency"><path d="M770.852,299.1 C751.682,323.23 698.22,390.554 678.93,414.854" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU2A-to-Baremetal5" codeLine="125"/><polygon points="675.822,418.77,684.55,414.208,678.93,414.854,678.285,409.234,675.822,418.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU2B to Baremetal5--><g class="link" data-entity-1="ent0012" data-entity-2="ent0042" id="lnk91" data-source-line="126" data-link-type="dependency"><path d="M876.002,296.84 C840.632,319.11 718.723,395.866 683.003,418.356" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU2B-to-Baremetal5" codeLine="126"/><polygon points="678.772,421.02,688.519,419.61,683.003,418.356,684.257,412.84,678.772,421.02" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU2A to Baremetal6--><g class="link" data-entity-1="ent0011" data-entity-2="ent0043" id="lnk92" data-source-line="127" data-link-type="dependency"><path d="M777.282,299.1 C777.282,323.23 777.282,389.47 777.282,413.77" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU2A-to-Baremetal6" codeLine="127"/><polygon points="777.282,418.77,781.282,409.77,777.282,413.77,773.282,409.77,777.282,418.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU2B to Baremetal6--><g class="link" data-entity-1="ent0012" data-entity-2="ent0043" id="lnk93" data-source-line="128" data-link-type="dependency"><path d="M878.852,299.1 C859.682,323.23 806.22,390.554 786.93,414.854" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU2B-to-Baremetal6" codeLine="128"/><polygon points="783.822,418.77,792.55,414.208,786.93,414.854,786.285,409.234,783.822,418.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU2A to Baremetal7--><g class="link" data-entity-1="ent0011" data-entity-2="ent0044" id="lnk94" data-source-line="129" data-link-type="dependency"><path d="M783.712,299.1 C802.882,323.23 856.343,390.554 875.633,414.854" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU2A-to-Baremetal7" codeLine="129"/><polygon points="878.742,418.77,876.279,409.234,875.633,414.854,870.013,414.208,878.742,418.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU2B to Baremetal7--><g class="link" data-entity-1="ent0012" data-entity-2="ent0044" id="lnk95" data-source-line="130" data-link-type="dependency"><path d="M885.282,299.1 C885.282,323.23 885.282,389.47 885.282,413.77" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU2B-to-Baremetal7" codeLine="130"/><polygon points="885.282,418.77,889.282,409.77,885.282,413.77,881.282,409.77,885.282,418.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU2A to Baremetal8--><g class="link" data-entity-1="ent0011" data-entity-2="ent0045" id="lnk96" data-source-line="131" data-link-type="dependency"><path d="M786.562,296.84 C821.932,319.11 943.841,395.866 979.561,418.356" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU2A-to-Baremetal8" codeLine="131"/><polygon points="983.792,421.02,978.307,412.84,979.561,418.356,974.044,419.61,983.792,421.02" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU2B to Baremetal8--><g class="link" data-entity-1="ent0012" data-entity-2="ent0045" id="lnk97" data-source-line="132" data-link-type="dependency"><path d="M891.712,299.1 C910.882,323.23 964.343,390.554 983.633,414.854" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU2B-to-Baremetal8" codeLine="132"/><polygon points="986.742,418.77,984.279,409.234,983.633,414.854,978.013,414.208,986.742,418.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU3A to Baremetal9--><g class="link" data-entity-1="ent0013" data-entity-2="ent0046" id="lnk98" data-source-line="133" data-link-type="dependency"><path d="M1101.282,299.1 C1101.282,323.23 1101.282,389.47 1101.282,413.77" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU3A-to-Baremetal9" codeLine="133"/><polygon points="1101.282,418.77,1105.282,409.77,1101.282,413.77,1097.282,409.77,1101.282,418.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU3B to Baremetal9--><g class="link" data-entity-1="ent0014" data-entity-2="ent0046" id="lnk99" data-source-line="134" data-link-type="dependency"><path d="M1202.852,299.1 C1183.682,323.23 1130.22,390.554 1110.93,414.854" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU3B-to-Baremetal9" codeLine="134"/><polygon points="1107.822,418.77,1116.55,414.208,1110.93,414.854,1110.285,409.234,1107.822,418.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU3A to Baremetal10--><g class="link" data-entity-1="ent0013" data-entity-2="ent0047" id="lnk100" data-source-line="135" data-link-type="dependency"><path d="M1107.712,299.1 C1126.882,323.23 1180.343,390.554 1199.633,414.854" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU3A-to-Baremetal10" codeLine="135"/><polygon points="1202.742,418.77,1200.279,409.234,1199.633,414.854,1194.013,414.208,1202.742,418.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU3B to Baremetal10--><g class="link" data-entity-1="ent0014" data-entity-2="ent0047" id="lnk101" data-source-line="136" data-link-type="dependency"><path d="M1209.282,299.1 C1209.282,323.23 1209.282,389.47 1209.282,413.77" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU3B-to-Baremetal10" codeLine="136"/><polygon points="1209.282,418.77,1213.282,409.77,1209.282,413.77,1205.282,409.77,1209.282,418.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU3A to Baremetal11--><g class="link" data-entity-1="ent0013" data-entity-2="ent0048" id="lnk102" data-source-line="137" data-link-type="dependency"><path d="M1110.562,296.84 C1145.932,319.11 1267.841,395.866 1303.561,418.356" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU3A-to-Baremetal11" codeLine="137"/><polygon points="1307.792,421.02,1302.307,412.84,1303.561,418.356,1298.044,419.61,1307.792,421.02" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU3B to Baremetal11--><g class="link" data-entity-1="ent0014" data-entity-2="ent0048" id="lnk103" data-source-line="138" data-link-type="dependency"><path d="M1215.712,299.1 C1234.882,323.23 1288.343,390.554 1307.633,414.854" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU3B-to-Baremetal11" codeLine="138"/><polygon points="1310.742,418.77,1308.279,409.234,1307.633,414.854,1302.013,414.208,1310.742,418.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU3A to Baremetal12--><g class="link" data-entity-1="ent0013" data-entity-2="ent0049" id="lnk104" data-source-line="139" data-link-type="dependency"><path d="M1110.632,294.92 C1157.732,314.7 1364.091,401.315 1411.281,421.125" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU3A-to-Baremetal12" codeLine="139"/><polygon points="1415.892,423.06,1409.142,415.888,1411.281,421.125,1406.045,423.265,1415.892,423.06" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link PDU3B to Baremetal12--><g class="link" data-entity-1="ent0014" data-entity-2="ent0049" id="lnk105" data-source-line="140" data-link-type="dependency"><path d="M1218.562,296.84 C1253.932,319.11 1375.841,395.866 1411.561,418.356" style="stroke:#181818;stroke-width:1;" fill="none" id="PDU3B-to-Baremetal12" codeLine="140"/><polygon points="1415.792,421.02,1410.307,412.84,1411.561,418.356,1406.044,419.61,1415.792,421.02" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link Baremetal1 to VM1--><g class="link" data-entity-1="ent0038" data-entity-2="ent0050" id="lnk106" data-source-line="144" data-link-type="dependency"><path d="M228.002,434.84 C192.632,457.11 70.723,533.866 35.003,556.356" style="stroke:#181818;stroke-width:1;" fill="none" id="Baremetal1-to-VM1" codeLine="144"/><polygon points="30.772,559.02,40.519,557.61,35.003,556.356,36.257,550.84,30.772,559.02" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link Baremetal1 to VM2--><g class="link" data-entity-1="ent0038" data-entity-2="ent0051" id="lnk107" data-source-line="145" data-link-type="dependency"><path d="M230.852,437.1 C211.682,461.23 158.22,528.554 138.93,552.854" style="stroke:#181818;stroke-width:1;" fill="none" id="Baremetal1-to-VM2" codeLine="145"/><polygon points="135.822,556.77,144.55,552.208,138.93,552.854,138.285,547.234,135.822,556.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link Baremetal1 to VM3--><g class="link" data-entity-1="ent0038" data-entity-2="ent0052" id="lnk108" data-source-line="146" data-link-type="dependency"><path d="M237.282,437.1 C237.282,461.23 237.282,527.47 237.282,551.77" style="stroke:#181818;stroke-width:1;" fill="none" id="Baremetal1-to-VM3" codeLine="146"/><polygon points="237.282,556.77,241.282,547.77,237.282,551.77,233.282,547.77,237.282,556.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link Baremetal3 to VM4--><g class="link" data-entity-1="ent0040" data-entity-2="ent0053" id="lnk109" data-source-line="147" data-link-type="dependency"><path d="M446.852,437.1 C427.682,461.23 374.22,528.554 354.93,552.854" style="stroke:#181818;stroke-width:1;" fill="none" id="Baremetal3-to-VM4" codeLine="147"/><polygon points="351.822,556.77,360.55,552.208,354.93,552.854,354.285,547.234,351.822,556.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link Baremetal3 to VM5--><g class="link" data-entity-1="ent0040" data-entity-2="ent0054" id="lnk110" data-source-line="148" data-link-type="dependency"><path d="M453.282,437.1 C453.282,461.23 453.282,527.47 453.282,551.77" style="stroke:#181818;stroke-width:1;" fill="none" id="Baremetal3-to-VM5" codeLine="148"/><polygon points="453.282,556.77,457.282,547.77,453.282,551.77,449.282,547.77,453.282,556.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link Baremetal5 to VM6--><g class="link" data-entity-1="ent0042" data-entity-2="ent0055" id="lnk111" data-source-line="149" data-link-type="dependency"><path d="M673.692,437.1 C686.822,461.23 723.192,528.078 736.412,552.378" style="stroke:#181818;stroke-width:1;" fill="none" id="Baremetal5-to-VM6" codeLine="149"/><polygon points="738.802,556.77,738.014,546.953,736.412,552.378,730.987,550.776,738.802,556.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link Baremetal5 to VM7--><g class="link" data-entity-1="ent0042" data-entity-2="ent0056" id="lnk112" data-source-line="150" data-link-type="dependency"><path d="M678.562,435.93 C709.702,459.21 806.357,531.427 837.797,554.927" style="stroke:#181818;stroke-width:1;" fill="none" id="Baremetal5-to-VM7" codeLine="150"/><polygon points="841.802,557.92,836.988,549.328,837.797,554.927,832.198,555.736,841.802,557.92" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link VM4 to Kubernetes1--><g class="link" data-entity-1="ent0053" data-entity-2="ent0057" id="lnk113" data-source-line="153" data-link-type="dependency"><path d="M352.842,575.1 C375.382,599.23 438.489,666.815 461.179,691.115" style="stroke:#181818;stroke-width:1;" fill="none" id="VM4-to-Kubernetes1" codeLine="153"/><polygon points="464.592,694.77,461.373,685.462,461.179,691.115,455.526,690.922,464.592,694.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link VM5 to Kubernetes1--><g class="link" data-entity-1="ent0054" data-entity-2="ent0057" id="lnk114" data-source-line="154" data-link-type="dependency"><path d="M454.412,575.1 C457.782,599.23 467.051,665.518 470.441,689.818" style="stroke:#181818;stroke-width:1;" fill="none" id="VM5-to-Kubernetes1" codeLine="154"/><polygon points="471.132,694.77,473.85,685.304,470.441,689.818,465.927,686.409,471.132,694.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link VM6 to Kubernetes1--><g class="link" data-entity-1="ent0055" data-entity-2="ent0057" id="lnk115" data-source-line="155" data-link-type="dependency"><path d="M733.952,571.68 C692.262,592.61 527.66,675.207 486.04,696.097" style="stroke:#181818;stroke-width:1;" fill="none" id="VM6-to-Kubernetes1" codeLine="155"/><polygon points="481.572,698.34,491.41,697.878,486.04,696.097,487.821,690.728,481.572,698.34" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link Baremetal4 to Kubernetes2--><g class="link" data-entity-1="ent0041" data-entity-2="ent0058" id="lnk116" data-source-line="157" data-link-type="dependency"><path d="M562.392,437.2 C567.822,477.45 590.962,648.835 596.472,689.605" style="stroke:#181818;stroke-width:1;" fill="none" id="Baremetal4-to-Kubernetes2" codeLine="157"/><polygon points="597.142,694.56,599.9,685.105,596.472,689.605,591.972,686.177,597.142,694.56" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link Baremetal7 to Kubernetes2--><g class="link" data-entity-1="ent0044" data-entity-2="ent0058" id="lnk117" data-source-line="158" data-link-type="dependency"><path d="M890.052,437.46 C902.842,461.35 934.932,530.51 905.282,575 C833.222,683.11 655.673,699.768 612.523,702.288" style="stroke:#181818;stroke-width:1;" fill="none" id="Baremetal7-to-Kubernetes2" codeLine="158"/><polygon points="607.532,702.58,616.75,706.048,612.523,702.288,616.283,698.062,607.532,702.58" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link Kubernetes2 to Pod1--><g class="link" data-entity-1="ent0058" data-entity-2="ent0059" id="lnk118" data-source-line="161" data-link-type="dependency"><path d="M591.852,713.1 C572.682,737.23 519.22,804.554 499.93,828.854" style="stroke:#181818;stroke-width:1;" fill="none" id="Kubernetes2-to-Pod1" codeLine="161"/><polygon points="496.822,832.77,505.55,828.208,499.93,828.854,499.285,823.234,496.822,832.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link Kubernetes2 to Pod2--><g class="link" data-entity-1="ent0058" data-entity-2="ent0060" id="lnk119" data-source-line="162" data-link-type="dependency"><path d="M598.282,713.1 C598.282,737.23 598.282,803.47 598.282,827.77" style="stroke:#181818;stroke-width:1;" fill="none" id="Kubernetes2-to-Pod2" codeLine="162"/><polygon points="598.282,832.77,602.282,823.77,598.282,827.77,594.282,823.77,598.282,832.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><!--link Kubernetes2 to Pod3--><g class="link" data-entity-1="ent0058" data-entity-2="ent0061" id="lnk120" data-source-line="163" data-link-type="dependency"><path d="M604.712,713.1 C623.882,737.23 677.343,804.554 696.633,828.854" style="stroke:#181818;stroke-width:1;" fill="none" id="Kubernetes2-to-Pod3" codeLine="163"/><polygon points="699.742,832.77,697.279,823.234,696.633,828.854,691.013,828.208,699.742,832.77" fill="#181818" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><?plantuml-src VPPFYzim4CNFoQSmx7d16lbFSYbObEwX14gXkPGUlB7ecatie7XP-krhnR4ybcPqVU_tLk9bFDhDq5-JeKzU-s7eBqdJ6dqQshxRRZUtzxQxrgQ-95tVw9k-9liKgwRktgqg81tfKsjEPvsycBQfagUVkbb9ofDqfqqzzAPYT8zNzJ1eywyYrGUxtE57_wdDDwtzYpWzJ7pz9KPOdJ_qIbEX1WG712S9JixSUF9KrBDf_xuDlz_Qfj7Td-Slg9aHMLeAkBcHxSPr4_ujM_nqaegSfD19YZr9sKkZPWDkQVTEtXiD8Llgv2hIXUhk0fs5AGjqLavPIMUbGhKt_MU7xrovcdn7uOQ9c1j2Aeb_GUf8L7kOzlgU0LiiSjJAKLm6s0om6SbcfYxTPsZqHG_rMNWJxmn8dbwCrbteI2wISKRE6GLxICb5TcnappeYvIt1Mww2fRVZ8U2F1mWb6Kf-EyT37YX5e9Jk3hFs_UDLcquF-XPSPR5WNbhB7cq2VDI0qEHo91eJOiVCau8uY70ISJB2POZB8boEk3p25OWh8bo9k3B2xH2tYt1xnEqZd4XnqMcC59YC_IO2xD3QQGsOSLwj0vGZhICf9xDEHZcvTNBAAQnJK4vfRuS7EM3GA4zBjH7KyzN0tGFIa-XHU-p1fI3te34EaG4s0sn6iXd9PZ8saxc7rdTozyWo3f4fs4p1PaesKxAP7PlPkSVVT_QJerY7-arJDZHRL4hmAS6dW4_PYLtlpWSoVe-C3epkxKodPupkxKId5unUJciYSnBwA1_VDMqKfB7Ut040wmrB-Akr0EW_h4Qm3h2EtFu7?></g></svg>
+
+<h2 id="energy-accounting">Energy accounting<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>More details on the implementation of energy accounting with Prometheus
+recording rules can be found in the <a href="../../../technical/custom-resources/energy-accounting/">energy accounting</a>
+document.</p>
+
+  <footer class="footline">
+  </footer>
+</article>
+        </div>
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <a id="R-logo" class="R-default direction-column" href="../../../index.html">
+          <span class="logo-image default-animation" data-r-logo-variant="relearn-dark relearn-light">
+<img class="lazy figure-image" loading="lazy" src="../../../logo/chantico-dark.png" style="height: auto;width: auto;">
+          </span>
+        </a>
+        <search><form action="../../../search/index.html" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-fw fa-search"></i></button>
+            <label class="a11y-only" for="R-search-by">Search</label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-fw fa-times" title="Clear search"></i></button>
+          </div>
+        </form></search>
+      </div>
+      <div id="R-homelinks" class="default-animation homelinks">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="/index.html"><a class="padding" href="../../../"><i class="fa-fw fas fa-home"></i> Home</a></li>
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="" data-nav-id="/releases/index.html"><a class="padding" href="../../../releases/">Releases</a></li>
+            <li class="" data-nav-id="/how-tos/index.html"><a class="padding default-animation" href="../../../how-tos/">How to(s)</a><ul id="R-subsections-4b5edafe66bdd2f06bdf218336298eaa" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/roadmap/index.html"><a class="padding default-animation" href="../../../roadmap/">Roadmap</a><ul id="R-subsections-f939c3a1d667647bd0f79ce76e2fcdc8" class="collapsible-menu"></ul></li>
+            <li class="parent " data-nav-id="/technical/index.html"><a class="padding default-animation" href="../../../technical/">Technical documentation</a><ul id="R-subsections-89088df538d3ce442b836678a791ca12" class="collapsible-menu">
+            <li class="" data-nav-id="/technical/proposal/index.html"><a class="padding" href="../../../technical/proposal/">Technical proposal</a></li>
+            <li class="" data-nav-id="/technical/prometheus-operator/index.html"><a class="padding" href="../../../technical/prometheus-operator/">Prometheus Operator integration</a></li>
+            <li class="" data-nav-id="/technical/structure/index.html"><a class="padding" href="../../../technical/structure/">Repository structure</a></li>
+            <li class="parent alwaysopen " data-nav-id="/technical/custom-resources/index.html"><a class="padding default-animation" href="../../../technical/custom-resources/">Custom resources</a><ul id="R-subsections-93e54e41bdd6a24bbfeea3b4e9a64e5d" class="collapsible-menu">
+            <li class="" data-nav-id="/technical/custom-resources/snmp-config/index.html"><a class="padding" href="../../../technical/custom-resources/snmp-config/">SNMP configuration with measurement device resource</a></li>
+            <li class="" data-nav-id="/technical/custom-resources/monitor/index.html"><a class="padding" href="../../../technical/custom-resources/monitor/">Prometheus monitoring configuration with physical measurement resource</a></li>
+            <li class="active " data-nav-id="/technical/custom-resources/graph/index.html"><a class="padding" href="../../../technical/custom-resources/graph/">Data center resource graph</a></li>
+            <li class="" data-nav-id="/technical/custom-resources/energy-accounting/index.html"><a class="padding" href="../../../technical/custom-resources/energy-accounting/">Energy Accounting via Prometheus Recording Rules</a></li></ul></li>
+            <li class="" data-nav-id="/technical/coding-style-guidelines/index.html"><a class="padding" href="../../../technical/coding-style-guidelines/">Development &amp; Coding style guidelines</a></li>
+            <li class="" data-nav-id="/technical/dco-sign-off/index.html"><a class="padding" href="../../../technical/dco-sign-off/">Contributing with DCO sign-off</a></li>
+            <li class="alwaysopen " data-nav-id="/technical/api/index.html"><a class="padding default-animation" href="../../../technical/api/">Reference</a><ul id="R-subsections-078f3b7e24097a61cbbc3aca050ca491" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/technical/changelog/index.html"><a class="padding" href="../../../technical/changelog/">Changelog</a></li></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-variantswitcher">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-paint-brush"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <label class="a11y-only" for="R-select-variant">Theme</label>
+                  <select id="R-select-variant">
+                    <option id="R-select-variant-relearn-dark" value="relearn-dark" selected>Relearn Dark</option>
+                    <option id="R-select-variant-relearn-light" value="relearn-light">Relearn Light</option>
+                  </select>
+                </div>
+                <div class="clear"></div>
+              </div>
+              <script>window.relearn.markVariant();</script>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><p>Built with <a href="https://gohugo.io/" rel="external">Hugo</a> and <a href="https://mcshelby.github.io/hugo-theme-relearn/index.html" rel="external">Relearn</a>.</p>
+<p>Copyright 2025-2026 <a href="https://www.tno.nl/en/">TNO</a>. <a href="https://github.com/chantico-project/chantico">Chantico</a> is licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="license">Apache License, Version 2.0</a>. Published documentation is available under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license">CC-BY 4.0</a>.</p>
+</div>
+      </div>
+    </aside>
+    <script src="../../../js/perfect-scrollbar/perfect-scrollbar.min.js?1797239882" defer></script>
+    <script src="../../../js/theme.min.js?1797239882" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

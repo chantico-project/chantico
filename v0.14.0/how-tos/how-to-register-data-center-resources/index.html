@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.164.0">
+    <meta name="generator" content="Relearn 9.0.3+36307e4ed23582638ab689240ac7b427217803ee">
+    <meta name="description" content="In Chantico, one of the custom resources that can be provided is the data center resource. This resource defines which equipment and customer-facing services live in your cloud, such as PDUs, bare metals and VMs. The resource has relations to physical measurements, which define where the device can be monitored, such as IP address to scrape, and has a further reference to the measurement device, which describes how to monitor the type/brand of resource.">
+    <meta name="author" content="TNO">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="How to register data center resources :: Chantico">
+    <meta name="twitter:description" content="In Chantico, one of the custom resources that can be provided is the data center resource. This resource defines which equipment and customer-facing services live in your cloud, such as PDUs, bare metals and VMs. The resource has relations to physical measurements, which define where the device can be monitored, such as IP address to scrape, and has a further reference to the measurement device, which describes how to monitor the type/brand of resource.">
+    <meta property="og:url" content="/how-tos/how-to-register-data-center-resources/index.html">
+    <meta property="og:site_name" content="Chantico">
+    <meta property="og:title" content="How to register data center resources :: Chantico">
+    <meta property="og:description" content="In Chantico, one of the custom resources that can be provided is the data center resource. This resource defines which equipment and customer-facing services live in your cloud, such as PDUs, bare metals and VMs. The resource has relations to physical measurements, which define where the device can be monitored, such as IP address to scrape, and has a further reference to the measurement device, which describes how to monitor the type/brand of resource.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="How to(s)">
+    <meta itemprop="name" content="How to register data center resources :: Chantico">
+    <meta itemprop="description" content="In Chantico, one of the custom resources that can be provided is the data center resource. This resource defines which equipment and customer-facing services live in your cloud, such as PDUs, bare metals and VMs. The resource has relations to physical measurements, which define where the device can be monitored, such as IP address to scrape, and has a further reference to the measurement device, which describes how to monitor the type/brand of resource.">
+    <meta itemprop="wordCount" content="324">
+    <title>How to register data center resources :: Chantico</title>
+    <link href="../../images/favicon.png?1797239795" rel="icon" type="image/png">
+    <link href="../../css/auto-complete/auto-complete.min.css?1797239795" rel="stylesheet">
+    <script src="../../js/auto-complete/auto-complete.min.js?1797239795" defer></script>
+    <script src="../../js/search-lunr.min.js?1797239795" defer></script>
+    <script src="../../js/search.min.js?1797239795" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="../../searchindex.en.js?1797239795";
+    </script>
+    <script src="../../js/lunr/lunr.min.js?1797239795" defer></script>
+    <script src="../../js/lunr/lunr.stemmer.support.min.js?1797239795" defer></script>
+    <script src="../../js/lunr/lunr.multi.min.js?1797239795" defer></script>
+    <script src="../../js/lunr/lunr.en.min.js?1797239795" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="../../fonts/fontawesome/css/all.min.css?1797239795" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../fonts/fontawesome/css/all.min.css?1797239795" rel="stylesheet"></noscript>
+    <link href="../../css/perfect-scrollbar/perfect-scrollbar.min.css?1797239795" rel="stylesheet">
+    <link href="../../css/theme.min.css?1797239795" rel="stylesheet">
+    <link href="../../css/format-html.min.css?1797239795" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = `.min`;
+      window.relearn.path='\/how-tos\/how-to-register-data-center-resources\/index.html';
+      window.relearn.relBasePath='..\/..';
+      window.relearn.relBaseUri='..\/..';
+      window.relearn.absBaseUri='';
+      window.relearn.disableInlineCopyToClipboard=true;
+      window.relearn.enableBlockCodeWrap=true;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'relearn-dark', 'relearn-light' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="../../css/custom.css?1797239795" rel="stylesheet">
+  </head>
+  <body class="mobile-support html" data-origin="/how-tos/how-to-register-data-center-resources/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#future-steps">Future steps</a></li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../index.html"><span itemprop="name">Chantico</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../how-tos/index.html"><span itemprop="name">How to(s)</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">How to register data center resources</span><meta itemprop="position" content="3"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../how-tos/how-to-register-an-snmp-device-type/" title="How to register an SNMP device type (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../how-tos/how-to-run-the-mock-snmp-device/" title="How to run the mock snmp device (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable how-tos" tabindex="-1">
+        <div class="flex-block-wrapper">
+<article class="default">
+  <header class="headline">
+  </header>
+
+<h1 id="how-to-register-data-center-resources">How to register data center resources</h1>
+
+<p>In Chantico, one of the custom resources that can be provided is the data
+center resource. This resource defines which equipment and customer-facing
+services live in your cloud, such as PDUs, bare metals and VMs. The resource
+has relations to physical measurements, which define where the device can be
+monitored, such as IP address to scrape, and has a further reference to the
+measurement device, which describes how to monitor the type/brand of resource.</p>
+<p>The data center resource also defines relationships with parent devices. A bare
+metal server can be connected to one or more PDUs, for example, and PDUs may
+have multiple dependent bare metals. Together, this forms a resource graph.</p>
+<p>In order to use the graph correctly during aggregation and other calculation,
+the graph must be acyclic, such that no resource is both the parent of another
+resource and the other way around, or indirectly (grand-&hellip;)parent through
+other resources.</p>
+<p>To create data center resources, have a look at
+<code>config/samples/chantico_v1alpha1_datacenterresource.yaml</code>.</p>
+<ol>
+<li>Apply the file to your cluster:</li>
+</ol>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">kubectl apply -n chantico -f config/samples/chantico_v1alpha1_datacenterresource.yaml</span></span></code></pre></div>
+<ol>
+<li>Edit the file to add a parent to one of the PDUs:</li>
+</ol>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l">chantico-project.github.io/v1alpha1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">DataCenterResource</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">metadata</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">labels</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">app.kubernetes.io/name</span><span class="p">:</span><span class="w"> </span><span class="l">chantico</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">app.kubernetes.io/managed-by</span><span class="p">:</span><span class="w"> </span><span class="l">kustomize</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">datacenterresource-pdu2</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">spec</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l">pdu</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">parents</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="l">datacenterresource-misd-gbm-01</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">physicalMeasurements</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="l">physicalMeasurement-pdu2-out</span></span></span></code></pre></div>
+<ol>
+<li>Apply the file again:</li>
+</ol>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">kubectl apply -n chantico -f config/samples/chantico_v1alpha1_datacenterresource.yaml</span></span></code></pre></div>
+<ol>
+<li>Check the resource:</li>
+</ol>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">kubectl describe -n chantico datacenterresource datacenterresource-pdu2</span></span></code></pre></div>
+<p>Notice that the status of the resource is updated to have a validation
+message.</p>
+<ol>
+<li>Revert your changes and apply the file again, to check that the validation
+message disappears.</li>
+</ol>
+<h2 id="future-steps">Future steps<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The current state of the data center resource may change in a future
+development iteration to allow more information to be added about which
+specific time series to monitor from a parent resource in order to aggregate
+and combine measurements. For example, if a bare metal is connected to a PDU on
+specific slots, we would want to include only specific walks from that PDU in
+this resource.</p>
+
+  <footer class="footline">
+  </footer>
+</article>
+        </div>
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <a id="R-logo" class="R-default direction-column" href="../../index.html">
+          <span class="logo-image default-animation" data-r-logo-variant="relearn-dark relearn-light">
+<img class="lazy figure-image" loading="lazy" src="../../logo/chantico.png" style="height: auto;width: auto;">
+          </span>
+          <span class="logo-title default-animation">Chantico</span>
+        </a>
+        <search><form action="../../search/index.html" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-fw fa-search"></i></button>
+            <label class="a11y-only" for="R-search-by">Search</label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-fw fa-times" title="Clear search"></i></button>
+          </div>
+        </form></search>
+      </div>
+      <div id="R-homelinks" class="default-animation homelinks">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="/index.html"><a class="padding" href="../../"><i class="fa-fw fas fa-home"></i> Home</a></li>
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="" data-nav-id="/releases/index.html"><a class="padding" href="../../releases/">Releases</a></li>
+            <li class="parent " data-nav-id="/how-tos/index.html"><a class="padding default-animation" href="../../how-tos/">How to(s)</a><ul id="R-subsections-4b5edafe66bdd2f06bdf218336298eaa" class="collapsible-menu">
+            <li class="" data-nav-id="/how-tos/how-to-create-new-resources/index.html"><a class="padding" href="../../how-tos/how-to-create-new-resources/">How to create new resources</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-install-chantico/index.html"><a class="padding" href="../../how-tos/how-to-install-chantico/">How to install Chantico</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-register-a-physical-snmp-device/index.html"><a class="padding" href="../../how-tos/how-to-register-a-physical-snmp-device/">How to register a physical snmp device</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-register-an-snmp-device-type/index.html"><a class="padding" href="../../how-tos/how-to-register-an-snmp-device-type/">How to register an SNMP device type</a></li>
+            <li class="active " data-nav-id="/how-tos/how-to-register-data-center-resources/index.html"><a class="padding" href="../../how-tos/how-to-register-data-center-resources/">How to register data center resources</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-run-the-mock-snmp-device/index.html"><a class="padding" href="../../how-tos/how-to-run-the-mock-snmp-device/">How to run the mock snmp device</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-run-webapp/index.html"><a class="padding" href="../../how-tos/how-to-run-webapp/">How to run the webapp</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-setup-the-local-development-environment/index.html"><a class="padding" href="../../how-tos/how-to-setup-the-local-development-environment/">How to set-up the local development environment</a></li></ul></li>
+            <li class="" data-nav-id="/roadmap/index.html"><a class="padding default-animation" href="../../roadmap/">Roadmap</a><ul id="R-subsections-f939c3a1d667647bd0f79ce76e2fcdc8" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/technical/index.html"><a class="padding default-animation" href="../../technical/">Technical documentation</a><ul id="R-subsections-89088df538d3ce442b836678a791ca12" class="collapsible-menu"></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-variantswitcher">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-paint-brush"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <label class="a11y-only" for="R-select-variant">Theme</label>
+                  <select id="R-select-variant">
+                    <option id="R-select-variant-relearn-dark" value="relearn-dark" selected>Relearn Dark</option>
+                    <option id="R-select-variant-relearn-light" value="relearn-light">Relearn Light</option>
+                  </select>
+                </div>
+                <div class="clear"></div>
+              </div>
+              <script>window.relearn.markVariant();</script>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><p>Built with <a href="https://gohugo.io/" rel="external">Hugo</a> and <a href="https://mcshelby.github.io/hugo-theme-relearn/index.html" rel="external">Relearn</a>.</p>
+<p>Copyright 2025-2026 <a href="https://www.tno.nl/en/">TNO</a>. <a href="https://github.com/chantico-project/chantico">Chantico</a> is licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="license">Apache License, Version 2.0</a>. Published documentation is available under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license">CC-BY 4.0</a>.</p>
+</div>
+      </div>
+    </aside>
+    <script src="../../js/perfect-scrollbar/perfect-scrollbar.min.js?1797239795" defer></script>
+    <script src="../../js/theme.min.js?1797239795" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

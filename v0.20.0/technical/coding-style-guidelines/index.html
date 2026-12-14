@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.164.0">
+    <meta name="generator" content="Relearn 9.0.3+36307e4ed23582638ab689240ac7b427217803ee">
+    <meta name="description" content="This document defines the coding standards, tooling expectations, and development practices for this project. The goal is to maintain consistency, readability, and long-term maintainability while keeping the rules lightweight and tool-driven.
+Philosophy This project follows standard Go conventions. We prioritize the following principles:
+Clarity over cleverness Simple and readable code and designs over abstract ones in binary formats Tool-enforced rules over manual enforcement Consistency across the codebase over personal style preferences Where possible, formatting and correctness should be checked automatically via tooling and editor integration.">
+    <meta name="author" content="TNO">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Development &amp; Coding style guidelines :: Chantico">
+    <meta name="twitter:description" content="This document defines the coding standards, tooling expectations, and development practices for this project. The goal is to maintain consistency, readability, and long-term maintainability while keeping the rules lightweight and tool-driven.
+Philosophy This project follows standard Go conventions. We prioritize the following principles:
+Clarity over cleverness Simple and readable code and designs over abstract ones in binary formats Tool-enforced rules over manual enforcement Consistency across the codebase over personal style preferences Where possible, formatting and correctness should be checked automatically via tooling and editor integration.">
+    <meta property="og:url" content="/technical/coding-style-guidelines/index.html">
+    <meta property="og:site_name" content="Chantico">
+    <meta property="og:title" content="Development &amp; Coding style guidelines :: Chantico">
+    <meta property="og:description" content="This document defines the coding standards, tooling expectations, and development practices for this project. The goal is to maintain consistency, readability, and long-term maintainability while keeping the rules lightweight and tool-driven.
+Philosophy This project follows standard Go conventions. We prioritize the following principles:
+Clarity over cleverness Simple and readable code and designs over abstract ones in binary formats Tool-enforced rules over manual enforcement Consistency across the codebase over personal style preferences Where possible, formatting and correctness should be checked automatically via tooling and editor integration.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="Technical documentation">
+    <meta itemprop="name" content="Development &amp; Coding style guidelines :: Chantico">
+    <meta itemprop="description" content="This document defines the coding standards, tooling expectations, and development practices for this project. The goal is to maintain consistency, readability, and long-term maintainability while keeping the rules lightweight and tool-driven.
+Philosophy This project follows standard Go conventions. We prioritize the following principles:
+Clarity over cleverness Simple and readable code and designs over abstract ones in binary formats Tool-enforced rules over manual enforcement Consistency across the codebase over personal style preferences Where possible, formatting and correctness should be checked automatically via tooling and editor integration.">
+    <meta itemprop="wordCount" content="1360">
+    <title>Development &amp; Coding style guidelines :: Chantico</title>
+    <link href="../../images/favicon.png?1797239848" rel="icon" type="image/png">
+    <link href="../../css/auto-complete/auto-complete.min.css?1797239848" rel="stylesheet">
+    <script src="../../js/auto-complete/auto-complete.min.js?1797239848" defer></script>
+    <script src="../../js/search-lunr.min.js?1797239848" defer></script>
+    <script src="../../js/search.min.js?1797239848" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="../../searchindex.en.js?1797239848";
+    </script>
+    <script src="../../js/lunr/lunr.min.js?1797239848" defer></script>
+    <script src="../../js/lunr/lunr.stemmer.support.min.js?1797239848" defer></script>
+    <script src="../../js/lunr/lunr.multi.min.js?1797239848" defer></script>
+    <script src="../../js/lunr/lunr.en.min.js?1797239848" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="../../fonts/fontawesome/css/all.min.css?1797239848" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../fonts/fontawesome/css/all.min.css?1797239848" rel="stylesheet"></noscript>
+    <link href="../../css/perfect-scrollbar/perfect-scrollbar.min.css?1797239848" rel="stylesheet">
+    <link href="../../css/theme.min.css?1797239848" rel="stylesheet">
+    <link href="../../css/format-html.min.css?1797239848" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = `.min`;
+      window.relearn.path='\/technical\/coding-style-guidelines\/index.html';
+      window.relearn.relBasePath='..\/..';
+      window.relearn.relBaseUri='..\/..';
+      window.relearn.absBaseUri='';
+      window.relearn.disableInlineCopyToClipboard=true;
+      window.relearn.enableBlockCodeWrap=true;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'relearn-dark', 'relearn-light' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="../../css/custom.css?1797239848" rel="stylesheet">
+  </head>
+  <body class="mobile-support html" data-origin="/technical/coding-style-guidelines/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#code-format-and-typing-correctness">Code format and typing correctness</a>
+      <ul>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#recommended-workflow">Recommended workflow</a></li>
+      </ul>
+    </li>
+    <li><a href="#code-structure-and-readability">Code structure and readability</a>
+      <ul>
+        <li><a href="#functions">Functions</a></li>
+      </ul>
+    </li>
+    <li><a href="#naming-conventions">Naming conventions</a></li>
+    <li><a href="#error-handling-and-reporting">Error handling and reporting</a></li>
+    <li><a href="#documentation">Documentation</a>
+      <ul>
+        <li><a href="#public-apis">Public APIs</a></li>
+      </ul>
+    </li>
+    <li><a href="#testing">Testing</a>
+      <ul>
+        <li><a href="#current-workflow">Current workflow</a></li>
+        <li><a href="#test-expectations">Test expectations</a></li>
+        <li><a href="#future-direction">Future direction</a></li>
+        <li><a href="#code-review-expectations">Code review expectations</a></li>
+        <li><a href="#ci-pipeline-expectations-for-pull-requests">CI pipeline expectations for pull requests</a></li>
+      </ul>
+    </li>
+    <li><a href="#future-changes-of-the-guidelines">Future changes of the guidelines</a></li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../index.html"><span itemprop="name"> </span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../technical/index.html"><span itemprop="name">Technical documentation</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">Development &amp; Coding style guidelines</span><meta itemprop="position" content="3"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../technical/custom-resources/energy-accounting/" title="Energy Accounting via Prometheus Recording Rules (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../technical/dco-sign-off/" title="Contributing with DCO sign-off (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable technical" tabindex="-1">
+        <div class="flex-block-wrapper">
+<article class="default">
+  <header class="headline">
+  </header>
+
+<h1 id="development--coding-style-guidelines">Development &amp; Coding style guidelines</h1>
+
+<p>This document defines the coding standards, tooling expectations, and
+development practices for this project. The goal is to maintain consistency,
+readability, and long-term maintainability while keeping the rules lightweight
+and tool-driven.</p>
+<h2 id="philosophy">Philosophy<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>This project follows standard Go conventions. We prioritize the following
+principles:</p>
+<ul>
+<li>Clarity over cleverness</li>
+<li>Simple and readable code and designs over abstract ones in binary formats</li>
+<li>Tool-enforced rules over manual enforcement</li>
+<li>Consistency across the codebase over personal style preferences</li>
+</ul>
+<p>Where possible, formatting and correctness should be checked automatically via
+tooling and editor integration.</p>
+<h2 id="code-format-and-typing-correctness">Code format and typing correctness<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>All code should be formatted and validated before being included into the main
+repository.</p>
+<h3 id="tools">Tools<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<ul>
+<li><code>go fmt ./...</code> or <code>make fmt</code> (formatting)</li>
+<li><code>go vet ./...</code> or <code>make vet</code> (static correctness checks)</li>
+<li><code>golangci-lint run</code> (optional, for more comprehensive linting, requires
+<a href="https://golangci-lint.run/docs/welcome/install/local/" rel="external">installation</a>)</li>
+</ul>
+<h3 id="recommended-workflow">Recommended workflow<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Run before committing (or before merging if you find there are still issues):</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">make fmt          <span class="c1"># runs go fmt ./...</span>
+</span></span><span class="line"><span class="cl">make vet          <span class="c1"># runs go vet ./...</span>
+</span></span><span class="line"><span class="cl">golangci-lint run <span class="c1"># runs golangci-lint (optional)</span>
+</span></span><span class="line"><span class="cl">make <span class="nb">test</span>         <span class="c1"># runs unit tests</span>
+</span></span><span class="line"><span class="cl">./dev/setup.sh    <span class="c1"># sets up a new cluster as indicated in local development guide</span>
+</span></span><span class="line"><span class="cl">make run          <span class="c1"># runs the application for manual testing</span></span></span></code></pre></div>
+<h4 id="optional-pre-commit-hooks">Optional pre-commit hooks<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<p>Alternatively, you can install a pre-commit hook to run these checks
+automatically before each commit. Note: This framework requires Python and pip
+to be installed, the example below assumes a globally installed pip.</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">pip install --user --break-system-packages pre-commit <span class="c1"># Install pre-commit</span>
+</span></span><span class="line"><span class="cl">pre-commit install                                    <span class="c1"># Install pre-commit hooks</span>
+</span></span><span class="line"><span class="cl">git commit                                            <span class="c1"># Run checks upon commit</span></span></span></code></pre></div>
+<h4 id="integration">Integration<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<p>Several editors support automatic formatting on save. We recommend configuring
+your editor to run <code>go fmt</code> on save to ensure consistent formatting. Have a look
+at the following:</p>
+<ul>
+<li><a href="https://code.visualstudio.com/docs/languages/go" rel="external">VSCode Go extension</a></li>
+<li>Neovim: Install <a href="https://github.com/neovim/nvim-lspconfig" rel="external">nvim-lspconfig</a> and
+then install <code>gopls</code>: <code>go install golang.org/x/tools/gopls@latest</code></li>
+</ul>
+<h4 id="rules">Rules<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>All code should pass <code>fmt</code> and <code>vet</code> checks</li>
+<li>Avoid long discussions on formatting style or structures; upon disagreement,
+use formatting tools for a consistent style and code correctness</li>
+<li>CI should enforce these checks</li>
+</ul>
+<h2 id="code-structure-and-readability">Code structure and readability<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Go favors explicit and simple code structure.</p>
+<h3 id="functions">Functions<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<ul>
+<li>Prefer small, focused functions</li>
+<li>Aim for functions that do <strong>one thing well</strong></li>
+<li>If you have many small &ldquo;getter&rdquo; functions, group them together in the file to
+form a block of related functions.</li>
+<li>As a guideline: the majority of functions should not be more than 15 lines,
+75% of the functions should not be more than 30 lines, and only rare functions
+should be above 60 lines per function.</li>
+<li>If it fits on one screen without scrolling and is still easy to follow, then
+it is probably fine.</li>
+<li>Avoid deep nesting; prefer early returns</li>
+</ul>
+<h4 id="preferred-pattern">Preferred pattern<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<p>Use early returns:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="nx">Or</span><span class="w"> </span><span class="nx">more</span><span class="w"> </span><span class="nx">specific</span><span class="w"> </span><span class="nx">information</span><span class="o">/</span><span class="k">return</span><span class="w"> </span><span class="nx">values</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+<p>instead of deeply nested logic.</p>
+<h4 id="function-and-module-complexity">Function and module complexity<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Avoid high cyclomatic complexity: Reduce the number of (nested) <code>if</code> branches
+inside one function. Similarly, <code>for</code> loops should not become too complicated
+with many different conditions upon which the loop may be exited early. There
+is no strict threshold currently pending choices regarding code style tooling
+for this, but try not to scatter these around too much.</li>
+<li>In particular, reduce the <a href="https://dev.to/l_walid/understanding-cyclomatic-complexity-in-go-a-comprehensive-guide-2lpl" rel="external">McCabe cyclomatic
+complexity</a>
+of functions: most functions should have a complexity of 5 or less, only rare
+functions should be around 10 and 25 is a hard limit. You can check this
+McCabe cyclomatic complexity by installing <code>gocyclo</code>:</li>
+</ul>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">go install github.com/fzipp/gocyclo/cmd/gocyclo@latest <span class="c1"># Install gocyclo</span>
+</span></span><span class="line"><span class="cl">gocyclo -over <span class="m">5</span> ./...                                  <span class="c1"># Reports complexity &gt;5</span></span></span></code></pre></div>
+<ul>
+<li>Avoid functions with a large number of parameters: Most functions should have
+3 or fewer parameters, and only rare functions should have around 5. There are
+linters such as <code>revive</code> in <code>golangci-lint</code> to check for this.</li>
+<li>Modules should not have too many dependencies. If you find that a module has
+many (external) imports, then consider moving logical parts of the module into
+a new reusable module. Most modules should not have more than 10 imports.</li>
+<li>Prefer splitting logic into helper functions over large monolithic blocks</li>
+<li>Complexity should be primarily enforced via linting tools</li>
+</ul>
+<h2 id="naming-conventions">Naming conventions<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<ul>
+<li>Use clear, descriptive names for variables, functions and types. We may
+occasionally review and consider renaming some of the existing resources, such
+as how we name our controllers and the resources they manage. This is to make
+it clearer what their scope is and how they relate to the objects/concepts
+that they represent. At some point, a stable API should have clear naming that
+remains the same for a longer time.</li>
+<li>Avoid abbreviations unless widely understood (e.g., <code>cfg</code> for configuration
+and <code>err</code> for error are okay, but use <code>resourceID</code> instead of <code>rid</code> or
+<code>configPath</code> instead of <code>cfgp</code>).</li>
+</ul>
+<p>Package names should be:</p>
+<ul>
+<li>Lowercase with no underscores or mixed caps, while filenames can have
+underscores but <code>*_test.go</code> is reserved for test files.</li>
+<li>A single word where possible, or a combination of words that are closely
+related (a noun phrase).</li>
+<li>Short but meaningful.</li>
+</ul>
+<h2 id="error-handling-and-reporting">Error handling and reporting<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Errors should be explicitly handled. Do not ignore errors using <code>_</code> unless
+justified in the code or comments. Prefer returning errors up to the caller, or
+log the error using a standard structured logging approach. If the error is
+a critical failure, consider using a panic or postmortem package.</p>
+<h2 id="documentation">Documentation<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Our goal with documentation is to explain why we choose do something, not just
+what we are doing. We have public-facing documentation in Markdown to explain
+milestones and technical design choices. In code, keep comments concise and
+relevant, and focus on explaining the intent and rationale behind the code
+rather than describing what the code is doing; the code itself should be clear
+enough unless it becomes very complicated. Basically, avoid redundant comments
+and documentation that restates code since this is also tough to keep up to date
+when changes are made.</p>
+<ul>
+<li>Documentation should be kept up to date with code changes.</li>
+<li>Public-facing features should include explanation of how to use the feature,
+how to run/test it, and minimal example files to achieve this (such as sample
+resources). This depends on the type of feature, but is generally recommended.</li>
+<li>Complex logic should include inline clarification: if you need to think about
+it to understand it, it should be explained in the code.</li>
+</ul>
+<h3 id="public-apis">Public APIs<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>All exported functions, types, and packages should include GoDoc-style comments.</p>
+<p>Example:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="c1">// WriteSNMPConfig writes a new configuration file in the volume location.</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="nf">WriteSNMPConfig</span><span class="p">(</span><span class="nx">fileName</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="kt">error</span><span class="w"> </span><span class="p">{</span></span></span></code></pre></div>
+<p>For current development, the focus here is on the <code>api</code> directory, but we aim to
+also do this for other packages.</p>
+<h2 id="testing">Testing<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Testing is necessary for all additions and changes of meaningful logic.</p>
+<h3 id="current-workflow">Current workflow<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>At minimum, one of the following is expected:</p>
+<ul>
+<li>Unit tests for separate functions in the internal logic, OR</li>
+<li>A documented, reproducible execution flow (test by example/steps to run)</li>
+</ul>
+<h3 id="test-expectations">Test expectations<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<ul>
+<li>Use Go&rsquo;s built-in testing framework</li>
+<li>Tests should be deterministic and independent</li>
+<li>Prefer table-driven tests where appropriate</li>
+</ul>
+<h3 id="future-direction">Future direction<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>The project plans to evolve toward:</p>
+<ul>
+<li>Higher unit test coverage</li>
+<li>Integration tests</li>
+<li>End-to-end testing in CI pipelines</li>
+</ul>
+<h3 id="code-review-expectations">Code review expectations<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>All changes must go through pull request review.</p>
+<p>Reviewers should focus on:</p>
+<ul>
+<li>Correctness</li>
+<li>Readability</li>
+<li>Maintainability</li>
+<li>Test coverage</li>
+<li>Adherence to this document</li>
+</ul>
+<p>Style debates should be resolved by existing tooling reporting, this document,
+or Go idioms, rather than with subjective discussions.</p>
+<h3 id="ci-pipeline-expectations-for-pull-requests">CI pipeline expectations for pull requests<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Pull requests must pass most of the pipeline jobs before merging. At minimum,
+the test and linting jobs must pass, and the documentation jobs should not fail
+(this includes checking for broken links). However, some jobs might occasionally
+fail due to external factors such as detected vulnerabilities in dependencies or
+temporary issues with external services.</p>
+<p>In the end, it is up to the contributor and maintainer to weigh the current
+risks and benefits of merging a pull request if some steps are failing.
+Sometimes it may be better to create a separate issue to address the problems
+that are encountered, as it would otherwise affect other work as well.</p>
+<h2 id="future-changes-of-the-guidelines">Future changes of the guidelines<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>This project is in an incubation and initial startup phase. These rules will
+evolve over time once the project becomes more adopted in open source.</p>
+<p>Future versions may include:</p>
+<ul>
+<li>More clarified thresholds in code style rules</li>
+<li>Complexity limits via CI integration</li>
+<li>Expanded unit/integration testing requirements</li>
+</ul>
+
+  <footer class="footline">
+  </footer>
+</article>
+        </div>
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <a id="R-logo" class="R-default direction-column" href="../../index.html">
+          <span class="logo-image default-animation" data-r-logo-variant="relearn-dark relearn-light">
+<img class="lazy figure-image" loading="lazy" src="../../logo/chantico-dark.png" style="height: auto;width: auto;">
+          </span>
+        </a>
+        <search><form action="../../search/index.html" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-fw fa-search"></i></button>
+            <label class="a11y-only" for="R-search-by">Search</label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-fw fa-times" title="Clear search"></i></button>
+          </div>
+        </form></search>
+      </div>
+      <div id="R-homelinks" class="default-animation homelinks">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="/index.html"><a class="padding" href="../../"><i class="fa-fw fas fa-home"></i> Home</a></li>
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="" data-nav-id="/releases/index.html"><a class="padding" href="../../releases/">Releases</a></li>
+            <li class="" data-nav-id="/how-tos/index.html"><a class="padding default-animation" href="../../how-tos/">How to(s)</a><ul id="R-subsections-4b5edafe66bdd2f06bdf218336298eaa" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/roadmap/index.html"><a class="padding default-animation" href="../../roadmap/">Roadmap</a><ul id="R-subsections-f939c3a1d667647bd0f79ce76e2fcdc8" class="collapsible-menu"></ul></li>
+            <li class="parent " data-nav-id="/technical/index.html"><a class="padding default-animation" href="../../technical/">Technical documentation</a><ul id="R-subsections-89088df538d3ce442b836678a791ca12" class="collapsible-menu">
+            <li class="" data-nav-id="/technical/proposal/index.html"><a class="padding" href="../../technical/proposal/">Technical proposal</a></li>
+            <li class="" data-nav-id="/technical/structure/index.html"><a class="padding" href="../../technical/structure/">Repository structure</a></li>
+            <li class="alwaysopen " data-nav-id="/technical/custom-resources/index.html"><a class="padding default-animation" href="../../technical/custom-resources/">Custom resources</a><ul id="R-subsections-93e54e41bdd6a24bbfeea3b4e9a64e5d" class="collapsible-menu"></ul></li>
+            <li class="active " data-nav-id="/technical/coding-style-guidelines/index.html"><a class="padding" href="../../technical/coding-style-guidelines/">Development &amp; Coding style guidelines</a></li>
+            <li class="" data-nav-id="/technical/dco-sign-off/index.html"><a class="padding" href="../../technical/dco-sign-off/">Contributing with DCO sign-off</a></li>
+            <li class="alwaysopen " data-nav-id="/technical/api/index.html"><a class="padding default-animation" href="../../technical/api/">Reference</a><ul id="R-subsections-078f3b7e24097a61cbbc3aca050ca491" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/technical/changelog/index.html"><a class="padding" href="../../technical/changelog/">Changelog</a></li></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-variantswitcher">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-paint-brush"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <label class="a11y-only" for="R-select-variant">Theme</label>
+                  <select id="R-select-variant">
+                    <option id="R-select-variant-relearn-dark" value="relearn-dark" selected>Relearn Dark</option>
+                    <option id="R-select-variant-relearn-light" value="relearn-light">Relearn Light</option>
+                  </select>
+                </div>
+                <div class="clear"></div>
+              </div>
+              <script>window.relearn.markVariant();</script>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><p>Built with <a href="https://gohugo.io/" rel="external">Hugo</a> and <a href="https://mcshelby.github.io/hugo-theme-relearn/index.html" rel="external">Relearn</a>.</p>
+<p>Copyright 2025-2026 <a href="https://www.tno.nl/en/">TNO</a>. <a href="https://github.com/chantico-project/chantico">Chantico</a> is licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="license">Apache License, Version 2.0</a>. Published documentation is available under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license">CC-BY 4.0</a>.</p>
+</div>
+      </div>
+    </aside>
+    <script src="../../js/perfect-scrollbar/perfect-scrollbar.min.js?1797239848" defer></script>
+    <script src="../../js/theme.min.js?1797239848" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

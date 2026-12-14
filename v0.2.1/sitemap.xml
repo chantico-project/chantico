@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>/releases/</loc>
+  </url><url>
+    <loc>/categories/</loc>
+  </url><url>
+    <loc>/</loc>
+  </url><url>
+    <loc>/how-to-install-chantico/</loc>
+  </url><url>
+    <loc>/how-to-register-a-physical-snmp-device/</loc>
+  </url><url>
+    <loc>/how-to-register-an-snmp-device-type/</loc>
+  </url><url>
+    <loc>/how-to-register-data-center-resources/</loc>
+  </url><url>
+    <loc>/how-to-run-the-mock-snmp-device/</loc>
+  </url><url>
+    <loc>/how-to-run-webapp/</loc>
+  </url><url>
+    <loc>/how-to-setup-the-local-development-environment/</loc>
+  </url><url>
+    <loc>/tags/</loc>
+  </url><url>
+    <loc>/use-cases/</loc>
+  </url>
+</urlset>

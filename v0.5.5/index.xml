@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Chantico</title>
+    <link>/index.html</link>
+    <description>Streamlining Energy Management for Cloud Operators.&#xA;Naming In Aztec religion, Chantico (“she who dwells in the house”) is the deity reigning over the fires&#xA;As the aforecited extract of the Wikipedia page of Chantico, Chantico is reigning. It therefore felt natural to call the energy domain controller developped within the MISD project according to that deity.&#xA;Installation Please refer to the following document</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>Copyright 2025-2026 TNO. Chantico is licensed under the &lt;a href=&#34;https://www.apache.org/licenses/LICENSE-2.0&#34;&gt;Apache License, Version 2.0&lt;/a&gt;. Published documentation is available under &lt;a href=&#34;https://creativecommons.org/licenses/by-sa/4.0/deed.en&#34;&gt;CC-BY-SA 4.0&lt;/a&gt;.</copyright>
+    <atom:link href="/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Releases</title>
+      <link>/releases/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/releases/index.html</guid>
+      <description>Latest Chantico documentation&#xA;Version Release Source Documentation v0.5.5 release source docs v0.5.4 release source docs v0.5.3 release source docs v0.5.2 release source docs v0.5.1 release source docs v0.5.0 release source docs v0.4.5 release source docs v0.4.4 release source docs v0.4.3 release source docs v0.4.2 release source docs v0.4.1 release source docs v0.4.0 release source docs v0.3.0 release source docs v0.2.3 release source docs v0.2.2 release source docs v0.2.1 release source docs v0.2.0 release source docs v0.1.0 release source docs v0.0.1 release source docs</description>
+    </item>
+    <item>
+      <title>How to(s)</title>
+      <link>/how-tos/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/how-tos/index.html</guid>
+      <description>How to(s) The files contained in this documentation starting with how-to-... are there to help the developers / users using chantico.&#xA;Here is an overview:&#xA;How to install Chantico&#xA;How to register a physical snmp device&#xA;How to register an SNMP device type&#xA;How to register data center resources&#xA;How to run the mock snmp device&#xA;How to run the webapp</description>
+    </item>
+    <item>
+      <title>Roadmap</title>
+      <link>/roadmap/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/roadmap/index.html</guid>
+      <description>This section consists out of two parts:&#xA;Vision - here we will document our overall vision for the project. We will update this document according to our findings from milestones. Milestones - here we will define our current focus/work. We will make the implementation, and report back our findings for the vision. We also have a section of upcoming milestones.</description>
+    </item>
+    <item>
+      <title>Technical documentation</title>
+      <link>/technical/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/technical/index.html</guid>
+      <description>This section consists out of technical documentation for the project. This includes information on components, architecture, design decisions, etc. We also elaborate on implementation details, testing framework and other choices. In addition, we outline the repository structure and reference of internal (and at some point external) APIs.</description>
+    </item>
+  </channel>
+</rss>

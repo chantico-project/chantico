@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>cmd :: Chantico</title>
+    <link>/technical/api/chantico/cmd/index.html</link>
+    <description>Directories operator webapp</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>Copyright 2025-2026 TNO. Chantico is licensed under the &lt;a href=&#34;https://www.apache.org/licenses/LICENSE-2.0&#34;&gt;Apache License, Version 2.0&lt;/a&gt;. Published documentation is available under &lt;a href=&#34;https://creativecommons.org/licenses/by/4.0/deed.en&#34;&gt;CC-BY 4.0&lt;/a&gt;.</copyright>
+    <atom:link href="/technical/api/chantico/cmd/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>operator</title>
+      <link>/technical/api/chantico/cmd/operator/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/technical/api/chantico/cmd/operator/index.html</guid>
+      <description>operator</description>
+    </item>
+    <item>
+      <title>webapp</title>
+      <link>/technical/api/chantico/cmd/webapp/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/technical/api/chantico/cmd/webapp/index.html</guid>
+      <description>webapp</description>
+    </item>
+  </channel>
+</rss>

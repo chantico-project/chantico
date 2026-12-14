@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.164.0">
+    <meta name="generator" content="Relearn 9.0.3+36307e4ed23582638ab689240ac7b427217803ee">
+    <meta name="description" content="0.29.0 (2026-12-02) Feature Add Metrics path to PhysicalMeasurementSpec and apply some Sigrid recommendations (#292) (87ce11d3) Chores docs: Reorganise the how-to documentation with weights (#299) (ec8d8168) 0.28.0 (2026-11-20) Feature Add more data center resource types (#293) (f8fb1d8d) Chores docs: Add documentation of Alumet Deployment (#286) (f98a89c6) docs: Merge duplicate v0.27.0 changelog entry and add feature (925b0275) 0.27.0 (2026-11-20) Feature Improve webapp visualizer to show more nodes and update automatically (#278) Pod affinity, seperate VictoriaMetrics pvc, MIB to SNMP config in ConfigMaps (#283) (195c2964) 0.26.0 (2026-11-17) Feature Use Prometheus Operator (#279) (0f0a954d) 0.25.0 (2026-11-13) Feature Drop unused PhysicalMeasurements field from DataCenterResource (#284) (ec96b625) Chores docs: Support generation of diagrams in documentation (#269) (0173d76a) 0.24.0 (2026-11-05) Feature Create a stress test to find the limit of custom resources deployed (#268) (6b64b838) 0.23.1 (2026-11-04) Bug Fixes deploy: Merge resource rules (#277) (ba6fe416) deploy: Watch release namespace as default and add missing permission (#277) (1a7010ec) 0.23.0 (2026-11-03) Feature Replace resourceIds with additionalLabels on PhysicalMeasurement (#272) (51deb68b) 0.22.0 (2026-11-02) Feature Delete measurementdevice from different namespace, configure watch namespace (#232) (36d2adb7) Chores ci: Upload coverage report to GitHub code coverage action bot (#204) (5dee2a8e) 0.21.0 (2026-10-30) Feature Drop serviceId from data center resource, favor additionalLabel instead (#265) (202c3631) 0.20.0 (2026-10-27) Feature Refactor template params use secret config map selector (#258) (4a2d04dc) 0.19.0 (2026-10-26) Feature Physical measurement type prometheus exporter (#240) (68e08403) 0.18.2 (2026-10-16) Bug Fixes Deployment for dcr graph visualisation webapp (#254) (385a2354) 0.18.1 (2026-10-15) Bug Fixes Remove patch helper, use external patch package for referenced DCR (#262) (fd56a8cb) 0.18.0 (2026-10-09) Feature Move SNMP auth from measurementdevices into secrets and configmaps (#256) (0b91b13d) 0.17.2 (2026-10-05) Bug Fixes nil pointer panic in ConfigMap watch (75fff728) 0.17.1 (2026-10-05) Bug Fixes Updated CI to tag PR images and charts with commit SHA (#249) (17f8a6be) 0.17.0 (2026-10-05) Feature New logo of Chantico and its favicon. (#247) (5ac6ed58) Chores ci: Cache Hugo modules and download before serving documentation, token permission (#239) (389ff68a) Add datacenter resource field validate (#207) (c436d933) 0.16.1 (2026-10-02) Bug Fixes Redesign of physical measurement controller (#221) (3132deb5) Chores dev-tooling: Add bounded simulations to the development mocks (#235) (38facedb) deps: bump go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc (#236) (3b543dc3) 0.16.0 (2026-09-25) Feature PromQL Templates for datacenterresource coefficient and energyMetric (#219) (037a0701) 0.15.1 (2026-09-25) Bug Fixes remove windows support (#229) (4c58499d) 0.15.0 (2026-09-24) Feature align datacenterresource metric names with prometheus convention (#220) (4cc7beeb) Chores deps: bump google.golang.org/grpc from 1.82.1 to 1.83.2 (#225) (8432d131) Address Sigrid finding about host request and do not block pipeline (#222) (1d30c09f) 0.14.0 (2026-09-22) Feature Add filestore interface and filesystem implementation (#193) (2c0f359d) 0.13.0 (2026-09-16) Feature refactor state machine of data center resource (#206) (2d6294da) Chores docs: Keep image/API build out of time limit of serving in CI (#216) (20942d76) ci: Split sigrid into open-source health (allowed to fail) and others (not allowed) (#214) (a93b3712) Update sigrid configuration for components, security scan and open source health (#199) (661d3072) docs: Technical documentation on measurement device and physical measurement (#197) (677a9a70) Update sigrid configuration to track components from internal directory again (#194) (d6fe9f3a) 0.12.0 (2026-07-31) Feature Allow deployment in different namespace (#192) (ba7f9963) Documentation Add explanation about DCO. (#180) (94199026) Chores docs: Update documentation for milestone 2 (#184) (24e62522) deps: bump github.com/google/cel-go from 0.28.0 to 0.29.0 (#186) (340dc96c) deps: bump google.golang.org/grpc from 1.80.0 to 1.82.1 (#185) (0b0fe64f) docs: select which mib to provide to snmp generator (#170) (aa9619bb) 0.11.0 (2026-07-23) Feature Track prometheus scraping interval and add panel on timeliness (#177) (42a40548) 0.10.0 (2026-07-20) Feature Add sigrid.yaml config file. (#179) (ab0e340d) 0.9.0 (2026-07-14) Feature Front-end with metrics (#161) (96c5da72) 0.8.0 (2026-07-14) Feature Sigrid publish and pull-request CI (#174) (a389845b) 0.7.0 (2026-07-14) Feature Perform relabeling to track which service a resource belongs to (#166) (237a6d29) Chores deps: bump golang.org/x/net from 0.53.0 to 0.55.0 (#172) (01ad34c9) Disable docker build for dependabot due to missing tokens (50759d71) 0.6.5 (2026-07-07) Bug Fixes Correct clean ref variable for docs release (#171) (f036a471) 0.6.4 (2026-07-07) Bug Fixes Upgrade minimum go version to 1.25.11 and default to 1.26 (#169) (895fa43c) update docs pipeline (#164) (e49f1098) Chores ci: Include sanitized ref name in docs workflow artifacts (c6a33a50) 0.6.3 (2026-06-26) Bug Fixes ci: Update documentation website upon release via reusable workflow (#152) (940f1d67) 0.6.2 (2026-06-19) Bug Fixes Release new Chart (#159) (9e467c33) 0.6.1 (2026-06-18) Bug Fixes Development lifecycle: improve stability (#147) (d0b2509f) 0.6.0 (2026-06-18) Feature Time series aggregation with VictoriaMetrics (#106) (271040cc) 0.5.21 (2026-06-16) Bug Fixes Prometheus reloading fails after configuring a DataCenterResource (#149) (fea1417d) Chores New dev targets in Makefile (#137) (1a274f49) 0.5.20 (2026-06-05) Bug Fixes Rewrite of MeasurementDevice state machine to idempotent step-wise functionality (#107) (45a5f90b) Chores ci: Trigger main branch (latest tag) build with empty PR number (0eeac2de) 0.5.19 (2026-05-29) Bug Fixes Extract reusable Docker workflow to run on release tag (#133) (d02bd1ed) 0.5.18 (2026-05-29) Bug Fixes Resolve “Early validation of environment variables” (#108) (45963125) 0.5.17 (2026-05-22) Bug Fixes ci: Correct reusable workflow inputs (8878d5a7) 0.5.16 (2026-05-22) Bug Fixes ci: Add step ID to actually pass through version output (9e3a7eb7) 0.5.15 (2026-05-22) Bug Fixes ci: Specify output of release job (ac674bd6) 0.5.14 (2026-05-22) Bug Fixes ci: Use workflow call instead of tag push for consistent release (24bc7242) 0.5.13 (2026-05-22) Bug Fixes ci: Ensure atomicity and make new release with workflow token (74a9cf35) 0.5.12 (2026-05-22) Bug Fixes Rename domains in CRDs, API versions/groups, and finalizers (#129) (af454f7b) 0.5.11 (2026-05-22) Bug Fixes Create release for latest commit and only run on source repository (#131) (692c7612) Chores Add cleanup policy and push PR images to separate registry name (#119) (2176c2dc) ci: Only run docker CI step from PR inside Chantico repo. (#128) (5213a2c7) docs: Changed license for documentation to CC-BY 4.0. (#127) (e0e4314c) 0.5.10 (2026-05-18) Bug Fixes Ensure CRDs and full image registries are included in Helm package (#123) (7f64dc29) 0.5.9 (2026-05-12) Bug Fixes change GitLab image references to GitHub counterparts. (#117) (0de94c5f) Chores Introduce Github templates (#112) (8c239660) 0.5.8 (2026-05-08) Bug Fixes ci: Replace GitHub token for release and push with service account (ed9e22d1) 0.5.6 (2026-04-17) Bug Fixes Rename finalizer of datacenter resource (3336af53) Chores Rename GitHub organization to chantico-project (fabcd75d) docs: Update installation links and more future milestone content (dc8de4c9) 0.5.5 (2026-04-14) Bug Fixes Publish release changelog to GitHub via semantic-release (1afed199) Make crds before packaging helm. (a2ce90c2) 0.5.4 (2026-04-14) Bug Fixes move organisation labels from builder image to final image (b64e6823) 0.5.3 (2026-04-14) Bug Fixes Dockerfile organisation labels and removal of image pull regcred (8ac1dacb) 0.5.2 (2026-04-13) Bug Fixes Explicit helm versioning and correct registry paths. (764faabe) 0.5.1 (2026-04-13) Bug Fixes Typo’s and documentation updates (1d352f83) Chores Write roadmap in documentation with use-cases and limitations (0eaefd17) 0.5.0 (2026-03-31) Feature Build chantico recording rules logic into datacenterresource (45eb6acb) Bug Fixes Context needed in action function of datacenterresource (9a4bcc3e) 0.4.5 (2026-03-31) Bug Fixes unchange snmp root access. (5025721b) update rbac. (261709d0) add warning in docs. (7cc4898b) Documentation add additional text in installment guide. (84cd8908) add getting started section install page. (41f142ed) Chores remove dev pvc. (2d8ff776) packages upgrade. (e4619073) change filebrowser database path. (215263d3) remove hardcoded namespace naming. (c2b4832b) remove (part of) unused kustomize code. (ec73189e) add permissions for chantico in cluster. (56677396) CI Goreleaser build separation, fix Chart.yaml path, inject Docker Hub token (44b6f7ed) 0.4.4 (2026-03-30) Bug Fixes adds Chantico gopher back to README.md (ec5b8a34) Documentation Correct relative content directory (d732d12b) Chores cleanup: Initial restructure of hugo and docs (9eac3f58) update packages. (8951ff83) 0.4.3 (2026-03-20) Bug Fixes ci: Avoid redundant changelog entry and publish changelog to GitHub (0e6c069c) Chores release: bump version to v0.4.2 [skip ci] (d4c50a47) 0.4.2 (2026-03-20) Bug Fixes release: Correct GitLab URLs (aa17dcb7) 0.4.1 (2026-03-20) Bug Fixes ci: Correct syntax for file existence check in release job (4f2d2345) ci: Use goreleaser image for release job (f53e34ed) ci: Improvements for release, with changelog and version bumps (ad49cf6b) Documentation Update links, menus, and add more sections and add link checker to CI (ca0829e0) Link architecture figure from use cases (9a0b86b1) Chores update docs (3b12f9b8) 0.4.0 (2026-03-13) Feature replace Prometheus config merging with service discovery (67ce0300) Chores Clean up old Postgres-specific code for storing measurements (76264d03) 0.3.0 (2026-03-05) Feature seperate method and write unit test. (7c067f56) implement polling of Prometheus to regulary check endpoints. (8a914bdd) 0.2.3 (2026-03-05) Bug Fixes Correct links in API reference (a2272083) Documentation Improve license/URLs (67b54845) Chores Upgrade minimum Go version to 1.24.13 and default to 1.25.8 (a8c23b5a) Fix formatting of webapp files (6e3dae28) CI Fix link style variable (c2a4ffca) Run test on tag job (5d6b5a2e) 0.2.2 (2026-02-26) Bug Fixes Resolve merge conflicts. (9acfa575) show error instead of status message for Prometheus reloading. (523ae569) resolve giving r/w permissions per folder. (63d40288) 0.2.1 (2026-02-26) Bug Fixes Do not validate convergent parents in data center resource graph (fecfb9a9) Documentation Add namespace to kubectl command (3bcb8717) Tests Add unit test for self-reference in data center resource (4b655290) Chores Update variable name of data center resource (bcf3c2d9) CI Token from variables instead (9994f589) Commit change to helm chart before goreleaser (3a12aa88) 0.2.0 (2026-02-26) Feature improve k8s installation docs (fb4f7afe) wait in migration job and update goose image for better encryption (7dcabb02) Correct postgres service selector and goose migration path within pod (d9aa9a30) Add image pull secret and docs on setting up token in GitLab (331b2378) correct job namespace (4b975958) correct syntax and add hook annotation (8d0f04b8) job to perform goose migration and wait for postgres to be up in initcontainer (bebf961c) cache layers during build, build some images only on main branch (1d018fac) Bug Fixes docs: Correct indentation of the code blocks in local setup doc (2a92fea8) re-introduce SetupWithManager (ef7da1f2) Documentation Update README.md chantico description (9edfe8f4) Update README.md with contributing/code/docs, add LICENSE file (8c8abf9b) Add autogeneration of how-to list (113b82c3) Chores Remove old persistent claim volume on teardown (bc5259db) CI Handle semantic-release exit code gracefully (861cfa75) No CI for manual release test job (8cf3ad0c) Provide branch name for manual release test job (d1283bc1) Allow running manual test without deps (8eca9b55) Make manual job for build release test more like release (69cf1e54) Make separate line for GitLab and improve config (1cad91e8) Change image for build test (df0f6ac5) Test build on non-main branches (7cb172fd) Initial configuration of release pipeline (f74fc2ef) Remove missing dependency (135e6d4d) Set up release pipeline (a1057ca8) Provide scanner job ID for artifact URL in deploy (955c0d24) Deploy scan even if job fails (1c2e8cda) Adjust stage dependencies, allow scan failure for deployment (9a737224) Make lint steps a warning and indicate all outputs/files involved (b90223c0) Move fmt/vet recipes to run only in dedicated stage (3eb8a9a1) Add preview build of documentation for merge request (5d4389b8) build chantico aggregator as well (1ccbd7ac) add build/publish stage for main chantico image (b98de476) update command information (59fc9624) add chantico-goose build (3033941d) design change os.Setenv to t.Setenv (6c866854) remove outdated test folder based on the operator-sdk (85f03fa0) document the testing approach (8ac7db10) run all tests in CI and track total coverage (0a8e9088) add create SNMP generator (546cae37) fix yaml indentation (18d6725e) rewrite TestGetState (a90c9a65) remove end-to-end testing (34d4488c) start testing the interaction with the snmp exporter (8a7e9f5a) delegate volume creation to its own package (62de24fc) add used docker images to its own package (77fc2341) implement requeue with delay (55869db3) improve test (13409d55) add test report and adjust coverage pattern (b5805b0d) Add CI test stage for measurementdevice tests (4e764d50) remove duplicate test (fb8f74a0) Format tests with subtests and failure messages (b0c171ab) add nil case for measurementDevice (cbd35af7) clean up old structure (9a4afe89) add test to check the ActionMap (18b32d2b) regroup actions and state of measurementdevice (c74e915f) move actions to a separate module (fa96f284) initial concept of action tests (a4a2480b) readme Mention local registry (8a3cde65) docker Increase Go version to 1.23 for go mod download (45b6f7ea) bug fix race condition on redeployment (and more) (fa4e6b59) 0.1.0 (2025-07-11) Bug Fixes change master to main (bd28ff0) json format in .releaserc.json (1c54aed) Features add ci (0146922)">
+    <meta name="author" content="TNO">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Changelog :: Chantico">
+    <meta name="twitter:description" content="0.29.0 (2026-12-02) Feature Add Metrics path to PhysicalMeasurementSpec and apply some Sigrid recommendations (#292) (87ce11d3) Chores docs: Reorganise the how-to documentation with weights (#299) (ec8d8168) 0.28.0 (2026-11-20) Feature Add more data center resource types (#293) (f8fb1d8d) Chores docs: Add documentation of Alumet Deployment (#286) (f98a89c6) docs: Merge duplicate v0.27.0 changelog entry and add feature (925b0275) 0.27.0 (2026-11-20) Feature Improve webapp visualizer to show more nodes and update automatically (#278) Pod affinity, seperate VictoriaMetrics pvc, MIB to SNMP config in ConfigMaps (#283) (195c2964) 0.26.0 (2026-11-17) Feature Use Prometheus Operator (#279) (0f0a954d) 0.25.0 (2026-11-13) Feature Drop unused PhysicalMeasurements field from DataCenterResource (#284) (ec96b625) Chores docs: Support generation of diagrams in documentation (#269) (0173d76a) 0.24.0 (2026-11-05) Feature Create a stress test to find the limit of custom resources deployed (#268) (6b64b838) 0.23.1 (2026-11-04) Bug Fixes deploy: Merge resource rules (#277) (ba6fe416) deploy: Watch release namespace as default and add missing permission (#277) (1a7010ec) 0.23.0 (2026-11-03) Feature Replace resourceIds with additionalLabels on PhysicalMeasurement (#272) (51deb68b) 0.22.0 (2026-11-02) Feature Delete measurementdevice from different namespace, configure watch namespace (#232) (36d2adb7) Chores ci: Upload coverage report to GitHub code coverage action bot (#204) (5dee2a8e) 0.21.0 (2026-10-30) Feature Drop serviceId from data center resource, favor additionalLabel instead (#265) (202c3631) 0.20.0 (2026-10-27) Feature Refactor template params use secret config map selector (#258) (4a2d04dc) 0.19.0 (2026-10-26) Feature Physical measurement type prometheus exporter (#240) (68e08403) 0.18.2 (2026-10-16) Bug Fixes Deployment for dcr graph visualisation webapp (#254) (385a2354) 0.18.1 (2026-10-15) Bug Fixes Remove patch helper, use external patch package for referenced DCR (#262) (fd56a8cb) 0.18.0 (2026-10-09) Feature Move SNMP auth from measurementdevices into secrets and configmaps (#256) (0b91b13d) 0.17.2 (2026-10-05) Bug Fixes nil pointer panic in ConfigMap watch (75fff728) 0.17.1 (2026-10-05) Bug Fixes Updated CI to tag PR images and charts with commit SHA (#249) (17f8a6be) 0.17.0 (2026-10-05) Feature New logo of Chantico and its favicon. (#247) (5ac6ed58) Chores ci: Cache Hugo modules and download before serving documentation, token permission (#239) (389ff68a) Add datacenter resource field validate (#207) (c436d933) 0.16.1 (2026-10-02) Bug Fixes Redesign of physical measurement controller (#221) (3132deb5) Chores dev-tooling: Add bounded simulations to the development mocks (#235) (38facedb) deps: bump go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc (#236) (3b543dc3) 0.16.0 (2026-09-25) Feature PromQL Templates for datacenterresource coefficient and energyMetric (#219) (037a0701) 0.15.1 (2026-09-25) Bug Fixes remove windows support (#229) (4c58499d) 0.15.0 (2026-09-24) Feature align datacenterresource metric names with prometheus convention (#220) (4cc7beeb) Chores deps: bump google.golang.org/grpc from 1.82.1 to 1.83.2 (#225) (8432d131) Address Sigrid finding about host request and do not block pipeline (#222) (1d30c09f) 0.14.0 (2026-09-22) Feature Add filestore interface and filesystem implementation (#193) (2c0f359d) 0.13.0 (2026-09-16) Feature refactor state machine of data center resource (#206) (2d6294da) Chores docs: Keep image/API build out of time limit of serving in CI (#216) (20942d76) ci: Split sigrid into open-source health (allowed to fail) and others (not allowed) (#214) (a93b3712) Update sigrid configuration for components, security scan and open source health (#199) (661d3072) docs: Technical documentation on measurement device and physical measurement (#197) (677a9a70) Update sigrid configuration to track components from internal directory again (#194) (d6fe9f3a) 0.12.0 (2026-07-31) Feature Allow deployment in different namespace (#192) (ba7f9963) Documentation Add explanation about DCO. (#180) (94199026) Chores docs: Update documentation for milestone 2 (#184) (24e62522) deps: bump github.com/google/cel-go from 0.28.0 to 0.29.0 (#186) (340dc96c) deps: bump google.golang.org/grpc from 1.80.0 to 1.82.1 (#185) (0b0fe64f) docs: select which mib to provide to snmp generator (#170) (aa9619bb) 0.11.0 (2026-07-23) Feature Track prometheus scraping interval and add panel on timeliness (#177) (42a40548) 0.10.0 (2026-07-20) Feature Add sigrid.yaml config file. (#179) (ab0e340d) 0.9.0 (2026-07-14) Feature Front-end with metrics (#161) (96c5da72) 0.8.0 (2026-07-14) Feature Sigrid publish and pull-request CI (#174) (a389845b) 0.7.0 (2026-07-14) Feature Perform relabeling to track which service a resource belongs to (#166) (237a6d29) Chores deps: bump golang.org/x/net from 0.53.0 to 0.55.0 (#172) (01ad34c9) Disable docker build for dependabot due to missing tokens (50759d71) 0.6.5 (2026-07-07) Bug Fixes Correct clean ref variable for docs release (#171) (f036a471) 0.6.4 (2026-07-07) Bug Fixes Upgrade minimum go version to 1.25.11 and default to 1.26 (#169) (895fa43c) update docs pipeline (#164) (e49f1098) Chores ci: Include sanitized ref name in docs workflow artifacts (c6a33a50) 0.6.3 (2026-06-26) Bug Fixes ci: Update documentation website upon release via reusable workflow (#152) (940f1d67) 0.6.2 (2026-06-19) Bug Fixes Release new Chart (#159) (9e467c33) 0.6.1 (2026-06-18) Bug Fixes Development lifecycle: improve stability (#147) (d0b2509f) 0.6.0 (2026-06-18) Feature Time series aggregation with VictoriaMetrics (#106) (271040cc) 0.5.21 (2026-06-16) Bug Fixes Prometheus reloading fails after configuring a DataCenterResource (#149) (fea1417d) Chores New dev targets in Makefile (#137) (1a274f49) 0.5.20 (2026-06-05) Bug Fixes Rewrite of MeasurementDevice state machine to idempotent step-wise functionality (#107) (45a5f90b) Chores ci: Trigger main branch (latest tag) build with empty PR number (0eeac2de) 0.5.19 (2026-05-29) Bug Fixes Extract reusable Docker workflow to run on release tag (#133) (d02bd1ed) 0.5.18 (2026-05-29) Bug Fixes Resolve “Early validation of environment variables” (#108) (45963125) 0.5.17 (2026-05-22) Bug Fixes ci: Correct reusable workflow inputs (8878d5a7) 0.5.16 (2026-05-22) Bug Fixes ci: Add step ID to actually pass through version output (9e3a7eb7) 0.5.15 (2026-05-22) Bug Fixes ci: Specify output of release job (ac674bd6) 0.5.14 (2026-05-22) Bug Fixes ci: Use workflow call instead of tag push for consistent release (24bc7242) 0.5.13 (2026-05-22) Bug Fixes ci: Ensure atomicity and make new release with workflow token (74a9cf35) 0.5.12 (2026-05-22) Bug Fixes Rename domains in CRDs, API versions/groups, and finalizers (#129) (af454f7b) 0.5.11 (2026-05-22) Bug Fixes Create release for latest commit and only run on source repository (#131) (692c7612) Chores Add cleanup policy and push PR images to separate registry name (#119) (2176c2dc) ci: Only run docker CI step from PR inside Chantico repo. (#128) (5213a2c7) docs: Changed license for documentation to CC-BY 4.0. (#127) (e0e4314c) 0.5.10 (2026-05-18) Bug Fixes Ensure CRDs and full image registries are included in Helm package (#123) (7f64dc29) 0.5.9 (2026-05-12) Bug Fixes change GitLab image references to GitHub counterparts. (#117) (0de94c5f) Chores Introduce Github templates (#112) (8c239660) 0.5.8 (2026-05-08) Bug Fixes ci: Replace GitHub token for release and push with service account (ed9e22d1) 0.5.6 (2026-04-17) Bug Fixes Rename finalizer of datacenter resource (3336af53) Chores Rename GitHub organization to chantico-project (fabcd75d) docs: Update installation links and more future milestone content (dc8de4c9) 0.5.5 (2026-04-14) Bug Fixes Publish release changelog to GitHub via semantic-release (1afed199) Make crds before packaging helm. (a2ce90c2) 0.5.4 (2026-04-14) Bug Fixes move organisation labels from builder image to final image (b64e6823) 0.5.3 (2026-04-14) Bug Fixes Dockerfile organisation labels and removal of image pull regcred (8ac1dacb) 0.5.2 (2026-04-13) Bug Fixes Explicit helm versioning and correct registry paths. (764faabe) 0.5.1 (2026-04-13) Bug Fixes Typo’s and documentation updates (1d352f83) Chores Write roadmap in documentation with use-cases and limitations (0eaefd17) 0.5.0 (2026-03-31) Feature Build chantico recording rules logic into datacenterresource (45eb6acb) Bug Fixes Context needed in action function of datacenterresource (9a4bcc3e) 0.4.5 (2026-03-31) Bug Fixes unchange snmp root access. (5025721b) update rbac. (261709d0) add warning in docs. (7cc4898b) Documentation add additional text in installment guide. (84cd8908) add getting started section install page. (41f142ed) Chores remove dev pvc. (2d8ff776) packages upgrade. (e4619073) change filebrowser database path. (215263d3) remove hardcoded namespace naming. (c2b4832b) remove (part of) unused kustomize code. (ec73189e) add permissions for chantico in cluster. (56677396) CI Goreleaser build separation, fix Chart.yaml path, inject Docker Hub token (44b6f7ed) 0.4.4 (2026-03-30) Bug Fixes adds Chantico gopher back to README.md (ec5b8a34) Documentation Correct relative content directory (d732d12b) Chores cleanup: Initial restructure of hugo and docs (9eac3f58) update packages. (8951ff83) 0.4.3 (2026-03-20) Bug Fixes ci: Avoid redundant changelog entry and publish changelog to GitHub (0e6c069c) Chores release: bump version to v0.4.2 [skip ci] (d4c50a47) 0.4.2 (2026-03-20) Bug Fixes release: Correct GitLab URLs (aa17dcb7) 0.4.1 (2026-03-20) Bug Fixes ci: Correct syntax for file existence check in release job (4f2d2345) ci: Use goreleaser image for release job (f53e34ed) ci: Improvements for release, with changelog and version bumps (ad49cf6b) Documentation Update links, menus, and add more sections and add link checker to CI (ca0829e0) Link architecture figure from use cases (9a0b86b1) Chores update docs (3b12f9b8) 0.4.0 (2026-03-13) Feature replace Prometheus config merging with service discovery (67ce0300) Chores Clean up old Postgres-specific code for storing measurements (76264d03) 0.3.0 (2026-03-05) Feature seperate method and write unit test. (7c067f56) implement polling of Prometheus to regulary check endpoints. (8a914bdd) 0.2.3 (2026-03-05) Bug Fixes Correct links in API reference (a2272083) Documentation Improve license/URLs (67b54845) Chores Upgrade minimum Go version to 1.24.13 and default to 1.25.8 (a8c23b5a) Fix formatting of webapp files (6e3dae28) CI Fix link style variable (c2a4ffca) Run test on tag job (5d6b5a2e) 0.2.2 (2026-02-26) Bug Fixes Resolve merge conflicts. (9acfa575) show error instead of status message for Prometheus reloading. (523ae569) resolve giving r/w permissions per folder. (63d40288) 0.2.1 (2026-02-26) Bug Fixes Do not validate convergent parents in data center resource graph (fecfb9a9) Documentation Add namespace to kubectl command (3bcb8717) Tests Add unit test for self-reference in data center resource (4b655290) Chores Update variable name of data center resource (bcf3c2d9) CI Token from variables instead (9994f589) Commit change to helm chart before goreleaser (3a12aa88) 0.2.0 (2026-02-26) Feature improve k8s installation docs (fb4f7afe) wait in migration job and update goose image for better encryption (7dcabb02) Correct postgres service selector and goose migration path within pod (d9aa9a30) Add image pull secret and docs on setting up token in GitLab (331b2378) correct job namespace (4b975958) correct syntax and add hook annotation (8d0f04b8) job to perform goose migration and wait for postgres to be up in initcontainer (bebf961c) cache layers during build, build some images only on main branch (1d018fac) Bug Fixes docs: Correct indentation of the code blocks in local setup doc (2a92fea8) re-introduce SetupWithManager (ef7da1f2) Documentation Update README.md chantico description (9edfe8f4) Update README.md with contributing/code/docs, add LICENSE file (8c8abf9b) Add autogeneration of how-to list (113b82c3) Chores Remove old persistent claim volume on teardown (bc5259db) CI Handle semantic-release exit code gracefully (861cfa75) No CI for manual release test job (8cf3ad0c) Provide branch name for manual release test job (d1283bc1) Allow running manual test without deps (8eca9b55) Make manual job for build release test more like release (69cf1e54) Make separate line for GitLab and improve config (1cad91e8) Change image for build test (df0f6ac5) Test build on non-main branches (7cb172fd) Initial configuration of release pipeline (f74fc2ef) Remove missing dependency (135e6d4d) Set up release pipeline (a1057ca8) Provide scanner job ID for artifact URL in deploy (955c0d24) Deploy scan even if job fails (1c2e8cda) Adjust stage dependencies, allow scan failure for deployment (9a737224) Make lint steps a warning and indicate all outputs/files involved (b90223c0) Move fmt/vet recipes to run only in dedicated stage (3eb8a9a1) Add preview build of documentation for merge request (5d4389b8) build chantico aggregator as well (1ccbd7ac) add build/publish stage for main chantico image (b98de476) update command information (59fc9624) add chantico-goose build (3033941d) design change os.Setenv to t.Setenv (6c866854) remove outdated test folder based on the operator-sdk (85f03fa0) document the testing approach (8ac7db10) run all tests in CI and track total coverage (0a8e9088) add create SNMP generator (546cae37) fix yaml indentation (18d6725e) rewrite TestGetState (a90c9a65) remove end-to-end testing (34d4488c) start testing the interaction with the snmp exporter (8a7e9f5a) delegate volume creation to its own package (62de24fc) add used docker images to its own package (77fc2341) implement requeue with delay (55869db3) improve test (13409d55) add test report and adjust coverage pattern (b5805b0d) Add CI test stage for measurementdevice tests (4e764d50) remove duplicate test (fb8f74a0) Format tests with subtests and failure messages (b0c171ab) add nil case for measurementDevice (cbd35af7) clean up old structure (9a4afe89) add test to check the ActionMap (18b32d2b) regroup actions and state of measurementdevice (c74e915f) move actions to a separate module (fa96f284) initial concept of action tests (a4a2480b) readme Mention local registry (8a3cde65) docker Increase Go version to 1.23 for go mod download (45b6f7ea) bug fix race condition on redeployment (and more) (fa4e6b59) 0.1.0 (2025-07-11) Bug Fixes change master to main (bd28ff0) json format in .releaserc.json (1c54aed) Features add ci (0146922)">
+    <meta property="og:url" content="/technical/changelog/index.html">
+    <meta property="og:site_name" content="Chantico">
+    <meta property="og:title" content="Changelog :: Chantico">
+    <meta property="og:description" content="0.29.0 (2026-12-02) Feature Add Metrics path to PhysicalMeasurementSpec and apply some Sigrid recommendations (#292) (87ce11d3) Chores docs: Reorganise the how-to documentation with weights (#299) (ec8d8168) 0.28.0 (2026-11-20) Feature Add more data center resource types (#293) (f8fb1d8d) Chores docs: Add documentation of Alumet Deployment (#286) (f98a89c6) docs: Merge duplicate v0.27.0 changelog entry and add feature (925b0275) 0.27.0 (2026-11-20) Feature Improve webapp visualizer to show more nodes and update automatically (#278) Pod affinity, seperate VictoriaMetrics pvc, MIB to SNMP config in ConfigMaps (#283) (195c2964) 0.26.0 (2026-11-17) Feature Use Prometheus Operator (#279) (0f0a954d) 0.25.0 (2026-11-13) Feature Drop unused PhysicalMeasurements field from DataCenterResource (#284) (ec96b625) Chores docs: Support generation of diagrams in documentation (#269) (0173d76a) 0.24.0 (2026-11-05) Feature Create a stress test to find the limit of custom resources deployed (#268) (6b64b838) 0.23.1 (2026-11-04) Bug Fixes deploy: Merge resource rules (#277) (ba6fe416) deploy: Watch release namespace as default and add missing permission (#277) (1a7010ec) 0.23.0 (2026-11-03) Feature Replace resourceIds with additionalLabels on PhysicalMeasurement (#272) (51deb68b) 0.22.0 (2026-11-02) Feature Delete measurementdevice from different namespace, configure watch namespace (#232) (36d2adb7) Chores ci: Upload coverage report to GitHub code coverage action bot (#204) (5dee2a8e) 0.21.0 (2026-10-30) Feature Drop serviceId from data center resource, favor additionalLabel instead (#265) (202c3631) 0.20.0 (2026-10-27) Feature Refactor template params use secret config map selector (#258) (4a2d04dc) 0.19.0 (2026-10-26) Feature Physical measurement type prometheus exporter (#240) (68e08403) 0.18.2 (2026-10-16) Bug Fixes Deployment for dcr graph visualisation webapp (#254) (385a2354) 0.18.1 (2026-10-15) Bug Fixes Remove patch helper, use external patch package for referenced DCR (#262) (fd56a8cb) 0.18.0 (2026-10-09) Feature Move SNMP auth from measurementdevices into secrets and configmaps (#256) (0b91b13d) 0.17.2 (2026-10-05) Bug Fixes nil pointer panic in ConfigMap watch (75fff728) 0.17.1 (2026-10-05) Bug Fixes Updated CI to tag PR images and charts with commit SHA (#249) (17f8a6be) 0.17.0 (2026-10-05) Feature New logo of Chantico and its favicon. (#247) (5ac6ed58) Chores ci: Cache Hugo modules and download before serving documentation, token permission (#239) (389ff68a) Add datacenter resource field validate (#207) (c436d933) 0.16.1 (2026-10-02) Bug Fixes Redesign of physical measurement controller (#221) (3132deb5) Chores dev-tooling: Add bounded simulations to the development mocks (#235) (38facedb) deps: bump go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc (#236) (3b543dc3) 0.16.0 (2026-09-25) Feature PromQL Templates for datacenterresource coefficient and energyMetric (#219) (037a0701) 0.15.1 (2026-09-25) Bug Fixes remove windows support (#229) (4c58499d) 0.15.0 (2026-09-24) Feature align datacenterresource metric names with prometheus convention (#220) (4cc7beeb) Chores deps: bump google.golang.org/grpc from 1.82.1 to 1.83.2 (#225) (8432d131) Address Sigrid finding about host request and do not block pipeline (#222) (1d30c09f) 0.14.0 (2026-09-22) Feature Add filestore interface and filesystem implementation (#193) (2c0f359d) 0.13.0 (2026-09-16) Feature refactor state machine of data center resource (#206) (2d6294da) Chores docs: Keep image/API build out of time limit of serving in CI (#216) (20942d76) ci: Split sigrid into open-source health (allowed to fail) and others (not allowed) (#214) (a93b3712) Update sigrid configuration for components, security scan and open source health (#199) (661d3072) docs: Technical documentation on measurement device and physical measurement (#197) (677a9a70) Update sigrid configuration to track components from internal directory again (#194) (d6fe9f3a) 0.12.0 (2026-07-31) Feature Allow deployment in different namespace (#192) (ba7f9963) Documentation Add explanation about DCO. (#180) (94199026) Chores docs: Update documentation for milestone 2 (#184) (24e62522) deps: bump github.com/google/cel-go from 0.28.0 to 0.29.0 (#186) (340dc96c) deps: bump google.golang.org/grpc from 1.80.0 to 1.82.1 (#185) (0b0fe64f) docs: select which mib to provide to snmp generator (#170) (aa9619bb) 0.11.0 (2026-07-23) Feature Track prometheus scraping interval and add panel on timeliness (#177) (42a40548) 0.10.0 (2026-07-20) Feature Add sigrid.yaml config file. (#179) (ab0e340d) 0.9.0 (2026-07-14) Feature Front-end with metrics (#161) (96c5da72) 0.8.0 (2026-07-14) Feature Sigrid publish and pull-request CI (#174) (a389845b) 0.7.0 (2026-07-14) Feature Perform relabeling to track which service a resource belongs to (#166) (237a6d29) Chores deps: bump golang.org/x/net from 0.53.0 to 0.55.0 (#172) (01ad34c9) Disable docker build for dependabot due to missing tokens (50759d71) 0.6.5 (2026-07-07) Bug Fixes Correct clean ref variable for docs release (#171) (f036a471) 0.6.4 (2026-07-07) Bug Fixes Upgrade minimum go version to 1.25.11 and default to 1.26 (#169) (895fa43c) update docs pipeline (#164) (e49f1098) Chores ci: Include sanitized ref name in docs workflow artifacts (c6a33a50) 0.6.3 (2026-06-26) Bug Fixes ci: Update documentation website upon release via reusable workflow (#152) (940f1d67) 0.6.2 (2026-06-19) Bug Fixes Release new Chart (#159) (9e467c33) 0.6.1 (2026-06-18) Bug Fixes Development lifecycle: improve stability (#147) (d0b2509f) 0.6.0 (2026-06-18) Feature Time series aggregation with VictoriaMetrics (#106) (271040cc) 0.5.21 (2026-06-16) Bug Fixes Prometheus reloading fails after configuring a DataCenterResource (#149) (fea1417d) Chores New dev targets in Makefile (#137) (1a274f49) 0.5.20 (2026-06-05) Bug Fixes Rewrite of MeasurementDevice state machine to idempotent step-wise functionality (#107) (45a5f90b) Chores ci: Trigger main branch (latest tag) build with empty PR number (0eeac2de) 0.5.19 (2026-05-29) Bug Fixes Extract reusable Docker workflow to run on release tag (#133) (d02bd1ed) 0.5.18 (2026-05-29) Bug Fixes Resolve “Early validation of environment variables” (#108) (45963125) 0.5.17 (2026-05-22) Bug Fixes ci: Correct reusable workflow inputs (8878d5a7) 0.5.16 (2026-05-22) Bug Fixes ci: Add step ID to actually pass through version output (9e3a7eb7) 0.5.15 (2026-05-22) Bug Fixes ci: Specify output of release job (ac674bd6) 0.5.14 (2026-05-22) Bug Fixes ci: Use workflow call instead of tag push for consistent release (24bc7242) 0.5.13 (2026-05-22) Bug Fixes ci: Ensure atomicity and make new release with workflow token (74a9cf35) 0.5.12 (2026-05-22) Bug Fixes Rename domains in CRDs, API versions/groups, and finalizers (#129) (af454f7b) 0.5.11 (2026-05-22) Bug Fixes Create release for latest commit and only run on source repository (#131) (692c7612) Chores Add cleanup policy and push PR images to separate registry name (#119) (2176c2dc) ci: Only run docker CI step from PR inside Chantico repo. (#128) (5213a2c7) docs: Changed license for documentation to CC-BY 4.0. (#127) (e0e4314c) 0.5.10 (2026-05-18) Bug Fixes Ensure CRDs and full image registries are included in Helm package (#123) (7f64dc29) 0.5.9 (2026-05-12) Bug Fixes change GitLab image references to GitHub counterparts. (#117) (0de94c5f) Chores Introduce Github templates (#112) (8c239660) 0.5.8 (2026-05-08) Bug Fixes ci: Replace GitHub token for release and push with service account (ed9e22d1) 0.5.6 (2026-04-17) Bug Fixes Rename finalizer of datacenter resource (3336af53) Chores Rename GitHub organization to chantico-project (fabcd75d) docs: Update installation links and more future milestone content (dc8de4c9) 0.5.5 (2026-04-14) Bug Fixes Publish release changelog to GitHub via semantic-release (1afed199) Make crds before packaging helm. (a2ce90c2) 0.5.4 (2026-04-14) Bug Fixes move organisation labels from builder image to final image (b64e6823) 0.5.3 (2026-04-14) Bug Fixes Dockerfile organisation labels and removal of image pull regcred (8ac1dacb) 0.5.2 (2026-04-13) Bug Fixes Explicit helm versioning and correct registry paths. (764faabe) 0.5.1 (2026-04-13) Bug Fixes Typo’s and documentation updates (1d352f83) Chores Write roadmap in documentation with use-cases and limitations (0eaefd17) 0.5.0 (2026-03-31) Feature Build chantico recording rules logic into datacenterresource (45eb6acb) Bug Fixes Context needed in action function of datacenterresource (9a4bcc3e) 0.4.5 (2026-03-31) Bug Fixes unchange snmp root access. (5025721b) update rbac. (261709d0) add warning in docs. (7cc4898b) Documentation add additional text in installment guide. (84cd8908) add getting started section install page. (41f142ed) Chores remove dev pvc. (2d8ff776) packages upgrade. (e4619073) change filebrowser database path. (215263d3) remove hardcoded namespace naming. (c2b4832b) remove (part of) unused kustomize code. (ec73189e) add permissions for chantico in cluster. (56677396) CI Goreleaser build separation, fix Chart.yaml path, inject Docker Hub token (44b6f7ed) 0.4.4 (2026-03-30) Bug Fixes adds Chantico gopher back to README.md (ec5b8a34) Documentation Correct relative content directory (d732d12b) Chores cleanup: Initial restructure of hugo and docs (9eac3f58) update packages. (8951ff83) 0.4.3 (2026-03-20) Bug Fixes ci: Avoid redundant changelog entry and publish changelog to GitHub (0e6c069c) Chores release: bump version to v0.4.2 [skip ci] (d4c50a47) 0.4.2 (2026-03-20) Bug Fixes release: Correct GitLab URLs (aa17dcb7) 0.4.1 (2026-03-20) Bug Fixes ci: Correct syntax for file existence check in release job (4f2d2345) ci: Use goreleaser image for release job (f53e34ed) ci: Improvements for release, with changelog and version bumps (ad49cf6b) Documentation Update links, menus, and add more sections and add link checker to CI (ca0829e0) Link architecture figure from use cases (9a0b86b1) Chores update docs (3b12f9b8) 0.4.0 (2026-03-13) Feature replace Prometheus config merging with service discovery (67ce0300) Chores Clean up old Postgres-specific code for storing measurements (76264d03) 0.3.0 (2026-03-05) Feature seperate method and write unit test. (7c067f56) implement polling of Prometheus to regulary check endpoints. (8a914bdd) 0.2.3 (2026-03-05) Bug Fixes Correct links in API reference (a2272083) Documentation Improve license/URLs (67b54845) Chores Upgrade minimum Go version to 1.24.13 and default to 1.25.8 (a8c23b5a) Fix formatting of webapp files (6e3dae28) CI Fix link style variable (c2a4ffca) Run test on tag job (5d6b5a2e) 0.2.2 (2026-02-26) Bug Fixes Resolve merge conflicts. (9acfa575) show error instead of status message for Prometheus reloading. (523ae569) resolve giving r/w permissions per folder. (63d40288) 0.2.1 (2026-02-26) Bug Fixes Do not validate convergent parents in data center resource graph (fecfb9a9) Documentation Add namespace to kubectl command (3bcb8717) Tests Add unit test for self-reference in data center resource (4b655290) Chores Update variable name of data center resource (bcf3c2d9) CI Token from variables instead (9994f589) Commit change to helm chart before goreleaser (3a12aa88) 0.2.0 (2026-02-26) Feature improve k8s installation docs (fb4f7afe) wait in migration job and update goose image for better encryption (7dcabb02) Correct postgres service selector and goose migration path within pod (d9aa9a30) Add image pull secret and docs on setting up token in GitLab (331b2378) correct job namespace (4b975958) correct syntax and add hook annotation (8d0f04b8) job to perform goose migration and wait for postgres to be up in initcontainer (bebf961c) cache layers during build, build some images only on main branch (1d018fac) Bug Fixes docs: Correct indentation of the code blocks in local setup doc (2a92fea8) re-introduce SetupWithManager (ef7da1f2) Documentation Update README.md chantico description (9edfe8f4) Update README.md with contributing/code/docs, add LICENSE file (8c8abf9b) Add autogeneration of how-to list (113b82c3) Chores Remove old persistent claim volume on teardown (bc5259db) CI Handle semantic-release exit code gracefully (861cfa75) No CI for manual release test job (8cf3ad0c) Provide branch name for manual release test job (d1283bc1) Allow running manual test without deps (8eca9b55) Make manual job for build release test more like release (69cf1e54) Make separate line for GitLab and improve config (1cad91e8) Change image for build test (df0f6ac5) Test build on non-main branches (7cb172fd) Initial configuration of release pipeline (f74fc2ef) Remove missing dependency (135e6d4d) Set up release pipeline (a1057ca8) Provide scanner job ID for artifact URL in deploy (955c0d24) Deploy scan even if job fails (1c2e8cda) Adjust stage dependencies, allow scan failure for deployment (9a737224) Make lint steps a warning and indicate all outputs/files involved (b90223c0) Move fmt/vet recipes to run only in dedicated stage (3eb8a9a1) Add preview build of documentation for merge request (5d4389b8) build chantico aggregator as well (1ccbd7ac) add build/publish stage for main chantico image (b98de476) update command information (59fc9624) add chantico-goose build (3033941d) design change os.Setenv to t.Setenv (6c866854) remove outdated test folder based on the operator-sdk (85f03fa0) document the testing approach (8ac7db10) run all tests in CI and track total coverage (0a8e9088) add create SNMP generator (546cae37) fix yaml indentation (18d6725e) rewrite TestGetState (a90c9a65) remove end-to-end testing (34d4488c) start testing the interaction with the snmp exporter (8a7e9f5a) delegate volume creation to its own package (62de24fc) add used docker images to its own package (77fc2341) implement requeue with delay (55869db3) improve test (13409d55) add test report and adjust coverage pattern (b5805b0d) Add CI test stage for measurementdevice tests (4e764d50) remove duplicate test (fb8f74a0) Format tests with subtests and failure messages (b0c171ab) add nil case for measurementDevice (cbd35af7) clean up old structure (9a4afe89) add test to check the ActionMap (18b32d2b) regroup actions and state of measurementdevice (c74e915f) move actions to a separate module (fa96f284) initial concept of action tests (a4a2480b) readme Mention local registry (8a3cde65) docker Increase Go version to 1.23 for go mod download (45b6f7ea) bug fix race condition on redeployment (and more) (fa4e6b59) 0.1.0 (2025-07-11) Bug Fixes change master to main (bd28ff0) json format in .releaserc.json (1c54aed) Features add ci (0146922)">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="Technical documentation">
+    <meta itemprop="name" content="Changelog :: Chantico">
+    <meta itemprop="description" content="0.29.0 (2026-12-02) Feature Add Metrics path to PhysicalMeasurementSpec and apply some Sigrid recommendations (#292) (87ce11d3) Chores docs: Reorganise the how-to documentation with weights (#299) (ec8d8168) 0.28.0 (2026-11-20) Feature Add more data center resource types (#293) (f8fb1d8d) Chores docs: Add documentation of Alumet Deployment (#286) (f98a89c6) docs: Merge duplicate v0.27.0 changelog entry and add feature (925b0275) 0.27.0 (2026-11-20) Feature Improve webapp visualizer to show more nodes and update automatically (#278) Pod affinity, seperate VictoriaMetrics pvc, MIB to SNMP config in ConfigMaps (#283) (195c2964) 0.26.0 (2026-11-17) Feature Use Prometheus Operator (#279) (0f0a954d) 0.25.0 (2026-11-13) Feature Drop unused PhysicalMeasurements field from DataCenterResource (#284) (ec96b625) Chores docs: Support generation of diagrams in documentation (#269) (0173d76a) 0.24.0 (2026-11-05) Feature Create a stress test to find the limit of custom resources deployed (#268) (6b64b838) 0.23.1 (2026-11-04) Bug Fixes deploy: Merge resource rules (#277) (ba6fe416) deploy: Watch release namespace as default and add missing permission (#277) (1a7010ec) 0.23.0 (2026-11-03) Feature Replace resourceIds with additionalLabels on PhysicalMeasurement (#272) (51deb68b) 0.22.0 (2026-11-02) Feature Delete measurementdevice from different namespace, configure watch namespace (#232) (36d2adb7) Chores ci: Upload coverage report to GitHub code coverage action bot (#204) (5dee2a8e) 0.21.0 (2026-10-30) Feature Drop serviceId from data center resource, favor additionalLabel instead (#265) (202c3631) 0.20.0 (2026-10-27) Feature Refactor template params use secret config map selector (#258) (4a2d04dc) 0.19.0 (2026-10-26) Feature Physical measurement type prometheus exporter (#240) (68e08403) 0.18.2 (2026-10-16) Bug Fixes Deployment for dcr graph visualisation webapp (#254) (385a2354) 0.18.1 (2026-10-15) Bug Fixes Remove patch helper, use external patch package for referenced DCR (#262) (fd56a8cb) 0.18.0 (2026-10-09) Feature Move SNMP auth from measurementdevices into secrets and configmaps (#256) (0b91b13d) 0.17.2 (2026-10-05) Bug Fixes nil pointer panic in ConfigMap watch (75fff728) 0.17.1 (2026-10-05) Bug Fixes Updated CI to tag PR images and charts with commit SHA (#249) (17f8a6be) 0.17.0 (2026-10-05) Feature New logo of Chantico and its favicon. (#247) (5ac6ed58) Chores ci: Cache Hugo modules and download before serving documentation, token permission (#239) (389ff68a) Add datacenter resource field validate (#207) (c436d933) 0.16.1 (2026-10-02) Bug Fixes Redesign of physical measurement controller (#221) (3132deb5) Chores dev-tooling: Add bounded simulations to the development mocks (#235) (38facedb) deps: bump go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc (#236) (3b543dc3) 0.16.0 (2026-09-25) Feature PromQL Templates for datacenterresource coefficient and energyMetric (#219) (037a0701) 0.15.1 (2026-09-25) Bug Fixes remove windows support (#229) (4c58499d) 0.15.0 (2026-09-24) Feature align datacenterresource metric names with prometheus convention (#220) (4cc7beeb) Chores deps: bump google.golang.org/grpc from 1.82.1 to 1.83.2 (#225) (8432d131) Address Sigrid finding about host request and do not block pipeline (#222) (1d30c09f) 0.14.0 (2026-09-22) Feature Add filestore interface and filesystem implementation (#193) (2c0f359d) 0.13.0 (2026-09-16) Feature refactor state machine of data center resource (#206) (2d6294da) Chores docs: Keep image/API build out of time limit of serving in CI (#216) (20942d76) ci: Split sigrid into open-source health (allowed to fail) and others (not allowed) (#214) (a93b3712) Update sigrid configuration for components, security scan and open source health (#199) (661d3072) docs: Technical documentation on measurement device and physical measurement (#197) (677a9a70) Update sigrid configuration to track components from internal directory again (#194) (d6fe9f3a) 0.12.0 (2026-07-31) Feature Allow deployment in different namespace (#192) (ba7f9963) Documentation Add explanation about DCO. (#180) (94199026) Chores docs: Update documentation for milestone 2 (#184) (24e62522) deps: bump github.com/google/cel-go from 0.28.0 to 0.29.0 (#186) (340dc96c) deps: bump google.golang.org/grpc from 1.80.0 to 1.82.1 (#185) (0b0fe64f) docs: select which mib to provide to snmp generator (#170) (aa9619bb) 0.11.0 (2026-07-23) Feature Track prometheus scraping interval and add panel on timeliness (#177) (42a40548) 0.10.0 (2026-07-20) Feature Add sigrid.yaml config file. (#179) (ab0e340d) 0.9.0 (2026-07-14) Feature Front-end with metrics (#161) (96c5da72) 0.8.0 (2026-07-14) Feature Sigrid publish and pull-request CI (#174) (a389845b) 0.7.0 (2026-07-14) Feature Perform relabeling to track which service a resource belongs to (#166) (237a6d29) Chores deps: bump golang.org/x/net from 0.53.0 to 0.55.0 (#172) (01ad34c9) Disable docker build for dependabot due to missing tokens (50759d71) 0.6.5 (2026-07-07) Bug Fixes Correct clean ref variable for docs release (#171) (f036a471) 0.6.4 (2026-07-07) Bug Fixes Upgrade minimum go version to 1.25.11 and default to 1.26 (#169) (895fa43c) update docs pipeline (#164) (e49f1098) Chores ci: Include sanitized ref name in docs workflow artifacts (c6a33a50) 0.6.3 (2026-06-26) Bug Fixes ci: Update documentation website upon release via reusable workflow (#152) (940f1d67) 0.6.2 (2026-06-19) Bug Fixes Release new Chart (#159) (9e467c33) 0.6.1 (2026-06-18) Bug Fixes Development lifecycle: improve stability (#147) (d0b2509f) 0.6.0 (2026-06-18) Feature Time series aggregation with VictoriaMetrics (#106) (271040cc) 0.5.21 (2026-06-16) Bug Fixes Prometheus reloading fails after configuring a DataCenterResource (#149) (fea1417d) Chores New dev targets in Makefile (#137) (1a274f49) 0.5.20 (2026-06-05) Bug Fixes Rewrite of MeasurementDevice state machine to idempotent step-wise functionality (#107) (45a5f90b) Chores ci: Trigger main branch (latest tag) build with empty PR number (0eeac2de) 0.5.19 (2026-05-29) Bug Fixes Extract reusable Docker workflow to run on release tag (#133) (d02bd1ed) 0.5.18 (2026-05-29) Bug Fixes Resolve “Early validation of environment variables” (#108) (45963125) 0.5.17 (2026-05-22) Bug Fixes ci: Correct reusable workflow inputs (8878d5a7) 0.5.16 (2026-05-22) Bug Fixes ci: Add step ID to actually pass through version output (9e3a7eb7) 0.5.15 (2026-05-22) Bug Fixes ci: Specify output of release job (ac674bd6) 0.5.14 (2026-05-22) Bug Fixes ci: Use workflow call instead of tag push for consistent release (24bc7242) 0.5.13 (2026-05-22) Bug Fixes ci: Ensure atomicity and make new release with workflow token (74a9cf35) 0.5.12 (2026-05-22) Bug Fixes Rename domains in CRDs, API versions/groups, and finalizers (#129) (af454f7b) 0.5.11 (2026-05-22) Bug Fixes Create release for latest commit and only run on source repository (#131) (692c7612) Chores Add cleanup policy and push PR images to separate registry name (#119) (2176c2dc) ci: Only run docker CI step from PR inside Chantico repo. (#128) (5213a2c7) docs: Changed license for documentation to CC-BY 4.0. (#127) (e0e4314c) 0.5.10 (2026-05-18) Bug Fixes Ensure CRDs and full image registries are included in Helm package (#123) (7f64dc29) 0.5.9 (2026-05-12) Bug Fixes change GitLab image references to GitHub counterparts. (#117) (0de94c5f) Chores Introduce Github templates (#112) (8c239660) 0.5.8 (2026-05-08) Bug Fixes ci: Replace GitHub token for release and push with service account (ed9e22d1) 0.5.6 (2026-04-17) Bug Fixes Rename finalizer of datacenter resource (3336af53) Chores Rename GitHub organization to chantico-project (fabcd75d) docs: Update installation links and more future milestone content (dc8de4c9) 0.5.5 (2026-04-14) Bug Fixes Publish release changelog to GitHub via semantic-release (1afed199) Make crds before packaging helm. (a2ce90c2) 0.5.4 (2026-04-14) Bug Fixes move organisation labels from builder image to final image (b64e6823) 0.5.3 (2026-04-14) Bug Fixes Dockerfile organisation labels and removal of image pull regcred (8ac1dacb) 0.5.2 (2026-04-13) Bug Fixes Explicit helm versioning and correct registry paths. (764faabe) 0.5.1 (2026-04-13) Bug Fixes Typo’s and documentation updates (1d352f83) Chores Write roadmap in documentation with use-cases and limitations (0eaefd17) 0.5.0 (2026-03-31) Feature Build chantico recording rules logic into datacenterresource (45eb6acb) Bug Fixes Context needed in action function of datacenterresource (9a4bcc3e) 0.4.5 (2026-03-31) Bug Fixes unchange snmp root access. (5025721b) update rbac. (261709d0) add warning in docs. (7cc4898b) Documentation add additional text in installment guide. (84cd8908) add getting started section install page. (41f142ed) Chores remove dev pvc. (2d8ff776) packages upgrade. (e4619073) change filebrowser database path. (215263d3) remove hardcoded namespace naming. (c2b4832b) remove (part of) unused kustomize code. (ec73189e) add permissions for chantico in cluster. (56677396) CI Goreleaser build separation, fix Chart.yaml path, inject Docker Hub token (44b6f7ed) 0.4.4 (2026-03-30) Bug Fixes adds Chantico gopher back to README.md (ec5b8a34) Documentation Correct relative content directory (d732d12b) Chores cleanup: Initial restructure of hugo and docs (9eac3f58) update packages. (8951ff83) 0.4.3 (2026-03-20) Bug Fixes ci: Avoid redundant changelog entry and publish changelog to GitHub (0e6c069c) Chores release: bump version to v0.4.2 [skip ci] (d4c50a47) 0.4.2 (2026-03-20) Bug Fixes release: Correct GitLab URLs (aa17dcb7) 0.4.1 (2026-03-20) Bug Fixes ci: Correct syntax for file existence check in release job (4f2d2345) ci: Use goreleaser image for release job (f53e34ed) ci: Improvements for release, with changelog and version bumps (ad49cf6b) Documentation Update links, menus, and add more sections and add link checker to CI (ca0829e0) Link architecture figure from use cases (9a0b86b1) Chores update docs (3b12f9b8) 0.4.0 (2026-03-13) Feature replace Prometheus config merging with service discovery (67ce0300) Chores Clean up old Postgres-specific code for storing measurements (76264d03) 0.3.0 (2026-03-05) Feature seperate method and write unit test. (7c067f56) implement polling of Prometheus to regulary check endpoints. (8a914bdd) 0.2.3 (2026-03-05) Bug Fixes Correct links in API reference (a2272083) Documentation Improve license/URLs (67b54845) Chores Upgrade minimum Go version to 1.24.13 and default to 1.25.8 (a8c23b5a) Fix formatting of webapp files (6e3dae28) CI Fix link style variable (c2a4ffca) Run test on tag job (5d6b5a2e) 0.2.2 (2026-02-26) Bug Fixes Resolve merge conflicts. (9acfa575) show error instead of status message for Prometheus reloading. (523ae569) resolve giving r/w permissions per folder. (63d40288) 0.2.1 (2026-02-26) Bug Fixes Do not validate convergent parents in data center resource graph (fecfb9a9) Documentation Add namespace to kubectl command (3bcb8717) Tests Add unit test for self-reference in data center resource (4b655290) Chores Update variable name of data center resource (bcf3c2d9) CI Token from variables instead (9994f589) Commit change to helm chart before goreleaser (3a12aa88) 0.2.0 (2026-02-26) Feature improve k8s installation docs (fb4f7afe) wait in migration job and update goose image for better encryption (7dcabb02) Correct postgres service selector and goose migration path within pod (d9aa9a30) Add image pull secret and docs on setting up token in GitLab (331b2378) correct job namespace (4b975958) correct syntax and add hook annotation (8d0f04b8) job to perform goose migration and wait for postgres to be up in initcontainer (bebf961c) cache layers during build, build some images only on main branch (1d018fac) Bug Fixes docs: Correct indentation of the code blocks in local setup doc (2a92fea8) re-introduce SetupWithManager (ef7da1f2) Documentation Update README.md chantico description (9edfe8f4) Update README.md with contributing/code/docs, add LICENSE file (8c8abf9b) Add autogeneration of how-to list (113b82c3) Chores Remove old persistent claim volume on teardown (bc5259db) CI Handle semantic-release exit code gracefully (861cfa75) No CI for manual release test job (8cf3ad0c) Provide branch name for manual release test job (d1283bc1) Allow running manual test without deps (8eca9b55) Make manual job for build release test more like release (69cf1e54) Make separate line for GitLab and improve config (1cad91e8) Change image for build test (df0f6ac5) Test build on non-main branches (7cb172fd) Initial configuration of release pipeline (f74fc2ef) Remove missing dependency (135e6d4d) Set up release pipeline (a1057ca8) Provide scanner job ID for artifact URL in deploy (955c0d24) Deploy scan even if job fails (1c2e8cda) Adjust stage dependencies, allow scan failure for deployment (9a737224) Make lint steps a warning and indicate all outputs/files involved (b90223c0) Move fmt/vet recipes to run only in dedicated stage (3eb8a9a1) Add preview build of documentation for merge request (5d4389b8) build chantico aggregator as well (1ccbd7ac) add build/publish stage for main chantico image (b98de476) update command information (59fc9624) add chantico-goose build (3033941d) design change os.Setenv to t.Setenv (6c866854) remove outdated test folder based on the operator-sdk (85f03fa0) document the testing approach (8ac7db10) run all tests in CI and track total coverage (0a8e9088) add create SNMP generator (546cae37) fix yaml indentation (18d6725e) rewrite TestGetState (a90c9a65) remove end-to-end testing (34d4488c) start testing the interaction with the snmp exporter (8a7e9f5a) delegate volume creation to its own package (62de24fc) add used docker images to its own package (77fc2341) implement requeue with delay (55869db3) improve test (13409d55) add test report and adjust coverage pattern (b5805b0d) Add CI test stage for measurementdevice tests (4e764d50) remove duplicate test (fb8f74a0) Format tests with subtests and failure messages (b0c171ab) add nil case for measurementDevice (cbd35af7) clean up old structure (9a4afe89) add test to check the ActionMap (18b32d2b) regroup actions and state of measurementdevice (c74e915f) move actions to a separate module (fa96f284) initial concept of action tests (a4a2480b) readme Mention local registry (8a3cde65) docker Increase Go version to 1.23 for go mod download (45b6f7ea) bug fix race condition on redeployment (and more) (fa4e6b59) 0.1.0 (2025-07-11) Bug Fixes change master to main (bd28ff0) json format in .releaserc.json (1c54aed) Features add ci (0146922)">
+    <meta itemprop="wordCount" content="1942">
+    <title>Changelog :: Chantico</title>
+    <link href="../../images/favicon.png?1797239895" rel="icon" type="image/png">
+    <link href="../../css/auto-complete/auto-complete.min.css?1797239895" rel="stylesheet">
+    <script src="../../js/auto-complete/auto-complete.min.js?1797239895" defer></script>
+    <script src="../../js/search-lunr.min.js?1797239895" defer></script>
+    <script src="../../js/search.min.js?1797239895" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="../../searchindex.en.js?1797239895";
+    </script>
+    <script src="../../js/lunr/lunr.min.js?1797239895" defer></script>
+    <script src="../../js/lunr/lunr.stemmer.support.min.js?1797239895" defer></script>
+    <script src="../../js/lunr/lunr.multi.min.js?1797239895" defer></script>
+    <script src="../../js/lunr/lunr.en.min.js?1797239895" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="../../fonts/fontawesome/css/all.min.css?1797239895" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../fonts/fontawesome/css/all.min.css?1797239895" rel="stylesheet"></noscript>
+    <link href="../../css/perfect-scrollbar/perfect-scrollbar.min.css?1797239895" rel="stylesheet">
+    <link href="../../css/theme.min.css?1797239895" rel="stylesheet">
+    <link href="../../css/format-html.min.css?1797239895" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = `.min`;
+      window.relearn.path='\/technical\/changelog\/index.html';
+      window.relearn.relBasePath='..\/..';
+      window.relearn.relBaseUri='..\/..';
+      window.relearn.absBaseUri='';
+      window.relearn.disableInlineCopyToClipboard=true;
+      window.relearn.enableBlockCodeWrap=true;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'relearn-dark', 'relearn-light' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="../../css/custom.css?1797239895" rel="stylesheet">
+  </head>
+  <body class="mobile-support html" data-origin="/technical/changelog/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#0290-2026-12-02">0.29.0 (2026-12-02)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0280-2026-11-20">0.28.0 (2026-11-20)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0270-2026-11-20">0.27.0 (2026-11-20)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0260-2026-11-17">0.26.0 (2026-11-17)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0250-2026-11-13">0.25.0 (2026-11-13)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0240-2026-11-05">0.24.0 (2026-11-05)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0231-2026-11-04">0.23.1 (2026-11-04)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0230-2026-11-03">0.23.0 (2026-11-03)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0220-2026-11-02">0.22.0 (2026-11-02)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0210-2026-10-30">0.21.0 (2026-10-30)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0200-2026-10-27">0.20.0 (2026-10-27)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0190-2026-10-26">0.19.0 (2026-10-26)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0182-2026-10-16">0.18.2 (2026-10-16)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0181-2026-10-15">0.18.1 (2026-10-15)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0180-2026-10-09">0.18.0 (2026-10-09)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0172-2026-10-05">0.17.2 (2026-10-05)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0171-2026-10-05">0.17.1 (2026-10-05)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0170-2026-10-05">0.17.0 (2026-10-05)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0161-2026-10-02">0.16.1 (2026-10-02)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0160-2026-09-25">0.16.0 (2026-09-25)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0151-2026-09-25">0.15.1 (2026-09-25)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0150-2026-09-24">0.15.0 (2026-09-24)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0140-2026-09-22">0.14.0 (2026-09-22)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0130-2026-09-16">0.13.0 (2026-09-16)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0120-2026-07-31">0.12.0 (2026-07-31)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0110-2026-07-23">0.11.0 (2026-07-23)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0100-2026-07-20">0.10.0 (2026-07-20)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#090-2026-07-14">0.9.0 (2026-07-14)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#080-2026-07-14">0.8.0 (2026-07-14)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#070-2026-07-14">0.7.0 (2026-07-14)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#065-2026-07-07">0.6.5 (2026-07-07)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#064-2026-07-07">0.6.4 (2026-07-07)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#063-2026-06-26">0.6.3 (2026-06-26)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#062-2026-06-19">0.6.2 (2026-06-19)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#061-2026-06-18">0.6.1 (2026-06-18)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#060-2026-06-18">0.6.0 (2026-06-18)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0521-2026-06-16">0.5.21 (2026-06-16)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0520-2026-06-05">0.5.20 (2026-06-05)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0519-2026-05-29">0.5.19 (2026-05-29)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0518-2026-05-29">0.5.18 (2026-05-29)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0517-2026-05-22">0.5.17 (2026-05-22)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0516-2026-05-22">0.5.16 (2026-05-22)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0515-2026-05-22">0.5.15 (2026-05-22)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0514-2026-05-22">0.5.14 (2026-05-22)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0513-2026-05-22">0.5.13 (2026-05-22)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0512-2026-05-22">0.5.12 (2026-05-22)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0511-2026-05-22">0.5.11 (2026-05-22)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#0510-2026-05-18">0.5.10 (2026-05-18)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#059-2026-05-12">0.5.9 (2026-05-12)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#058-2026-05-08">0.5.8 (2026-05-08)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#056-2026-04-17">0.5.6 (2026-04-17)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#055-2026-04-14">0.5.5 (2026-04-14)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#054-2026-04-14">0.5.4 (2026-04-14)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#053-2026-04-14">0.5.3 (2026-04-14)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#052-2026-04-13">0.5.2 (2026-04-13)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#051-2026-04-13">0.5.1 (2026-04-13)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#050-2026-03-31">0.5.0 (2026-03-31)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#045-2026-03-31">0.4.5 (2026-03-31)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#044-2026-03-30">0.4.4 (2026-03-30)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#043-2026-03-20">0.4.3 (2026-03-20)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#042-2026-03-20">0.4.2 (2026-03-20)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#041-2026-03-20">0.4.1 (2026-03-20)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#040-2026-03-13">0.4.0 (2026-03-13)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#030-2026-03-05">0.3.0 (2026-03-05)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#023-2026-03-05">0.2.3 (2026-03-05)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#022-2026-02-26">0.2.2 (2026-02-26)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#021-2026-02-26">0.2.1 (2026-02-26)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#020-2026-02-26">0.2.0 (2026-02-26)</a>
+      <ul>
+        <li></li>
+      </ul>
+    </li>
+    <li><a href="#010-2025-07-11">0.1.0 (2025-07-11)</a>
+      <ul>
+        <li><a href="#bug-fixes-42">Bug Fixes</a></li>
+        <li><a href="#features">Features</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../index.html"><span itemprop="name"> </span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../technical/index.html"><span itemprop="name">Technical documentation</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">Changelog</span><meta itemprop="position" content="3"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../technical/api/chantico/internal/webapp/internal/kubernetes/" title="kubernetes (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle"><span><i class="fa-fw fas fa-chevron-right"></i></span></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable technical" tabindex="-1">
+        <div class="flex-block-wrapper">
+<article class="default">
+  <header class="headline">
+  </header>
+
+<h1 id="changelog">Changelog</h1>
+
+<h2 id="0290-2026-12-02"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.29.0" rel="external">0.29.0</a> (2026-12-02)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Add Metrics path to PhysicalMeasurementSpec and apply some Sigrid recommendations (<a href="https://github.com/chantico-project/chantico/issues/292" rel="external">#292</a>) (<a href="https://github.com/chantico-project/chantico/commit/87ce11d3" rel="external">87ce11d3</a>)</li>
+</ul>
+<h4 id="chores">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>docs:</strong> Reorganise the how-to documentation with weights (<a href="https://github.com/chantico-project/chantico/issues/299" rel="external">#299</a>) (<a href="https://github.com/chantico-project/chantico/commit/ec8d8168" rel="external">ec8d8168</a>)</li>
+</ul>
+<h2 id="0280-2026-11-20"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.28.0" rel="external">0.28.0</a> (2026-11-20)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-1">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Add more data center resource types (<a href="https://github.com/chantico-project/chantico/issues/293" rel="external">#293</a>) (<a href="https://github.com/chantico-project/chantico/commit/f8fb1d8d" rel="external">f8fb1d8d</a>)</li>
+</ul>
+<h4 id="chores-1">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>docs:</strong> Add documentation of Alumet Deployment (<a href="https://github.com/chantico-project/chantico/issues/286" rel="external">#286</a>) (<a href="https://github.com/chantico-project/chantico/commit/f98a89c6" rel="external">f98a89c6</a>)</li>
+<li><strong>docs:</strong> Merge duplicate v0.27.0 changelog entry and add feature (<a href="https://github.com/chantico-project/chantico/commit/925b0275" rel="external">925b0275</a>)</li>
+</ul>
+<h2 id="0270-2026-11-20"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.27.0" rel="external">0.27.0</a> (2026-11-20)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-2">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Improve webapp visualizer to show more nodes and update automatically (<a href="https://github.com/chantico-project/chantico/issues/278" rel="external">#278</a>)</li>
+<li>Pod affinity, seperate VictoriaMetrics pvc, MIB to SNMP config in ConfigMaps (<a href="https://github.com/chantico-project/chantico/issues/283" rel="external">#283</a>) (<a href="https://github.com/chantico-project/chantico/commit/195c2964" rel="external">195c2964</a>)</li>
+</ul>
+<h2 id="0260-2026-11-17"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.26.0" rel="external">0.26.0</a> (2026-11-17)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-3">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Use Prometheus Operator (<a href="https://github.com/chantico-project/chantico/issues/279" rel="external">#279</a>) (<a href="https://github.com/chantico-project/chantico/commit/0f0a954d" rel="external">0f0a954d</a>)</li>
+</ul>
+<h2 id="0250-2026-11-13"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.25.0" rel="external">0.25.0</a> (2026-11-13)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-4">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Drop unused PhysicalMeasurements field from DataCenterResource (<a href="https://github.com/chantico-project/chantico/issues/284" rel="external">#284</a>) (<a href="https://github.com/chantico-project/chantico/commit/ec96b625" rel="external">ec96b625</a>)</li>
+</ul>
+<h4 id="chores-2">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>docs:</strong> Support generation of diagrams in documentation (<a href="https://github.com/chantico-project/chantico/issues/269" rel="external">#269</a>) (<a href="https://github.com/chantico-project/chantico/commit/0173d76a" rel="external">0173d76a</a>)</li>
+</ul>
+<h2 id="0240-2026-11-05"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.24.0" rel="external">0.24.0</a> (2026-11-05)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-5">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Create a stress test to find the limit of custom resources deployed (<a href="https://github.com/chantico-project/chantico/issues/268" rel="external">#268</a>) (<a href="https://github.com/chantico-project/chantico/commit/6b64b838" rel="external">6b64b838</a>)</li>
+</ul>
+<h2 id="0231-2026-11-04"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.23.1" rel="external">0.23.1</a> (2026-11-04)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>deploy:</strong> Merge resource rules (<a href="https://github.com/chantico-project/chantico/issues/277" rel="external">#277</a>) (<a href="https://github.com/chantico-project/chantico/commit/ba6fe416" rel="external">ba6fe416</a>)</li>
+<li><strong>deploy:</strong> Watch release namespace as default and add missing permission (<a href="https://github.com/chantico-project/chantico/issues/277" rel="external">#277</a>) (<a href="https://github.com/chantico-project/chantico/commit/1a7010ec" rel="external">1a7010ec</a>)</li>
+</ul>
+<h2 id="0230-2026-11-03"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.23.0" rel="external">0.23.0</a> (2026-11-03)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-6">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Replace resourceIds with additionalLabels on PhysicalMeasurement (<a href="https://github.com/chantico-project/chantico/issues/272" rel="external">#272</a>) (<a href="https://github.com/chantico-project/chantico/commit/51deb68b" rel="external">51deb68b</a>)</li>
+</ul>
+<h2 id="0220-2026-11-02"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.22.0" rel="external">0.22.0</a> (2026-11-02)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-7">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Delete measurementdevice from different namespace, configure watch namespace (<a href="https://github.com/chantico-project/chantico/issues/232" rel="external">#232</a>) (<a href="https://github.com/chantico-project/chantico/commit/36d2adb7" rel="external">36d2adb7</a>)</li>
+</ul>
+<h4 id="chores-3">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>ci:</strong> Upload coverage report to GitHub code coverage action bot (<a href="https://github.com/chantico-project/chantico/issues/204" rel="external">#204</a>) (<a href="https://github.com/chantico-project/chantico/commit/5dee2a8e" rel="external">5dee2a8e</a>)</li>
+</ul>
+<h2 id="0210-2026-10-30"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.21.0" rel="external">0.21.0</a> (2026-10-30)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-8">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Drop serviceId from data center resource, favor additionalLabel instead (<a href="https://github.com/chantico-project/chantico/issues/265" rel="external">#265</a>) (<a href="https://github.com/chantico-project/chantico/commit/202c3631" rel="external">202c3631</a>)</li>
+</ul>
+<h2 id="0200-2026-10-27"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.20.0" rel="external">0.20.0</a> (2026-10-27)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-9">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Refactor template params use secret config map selector (<a href="https://github.com/chantico-project/chantico/issues/258" rel="external">#258</a>) (<a href="https://github.com/chantico-project/chantico/commit/4a2d04dc" rel="external">4a2d04dc</a>)</li>
+</ul>
+<h2 id="0190-2026-10-26"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.19.0" rel="external">0.19.0</a> (2026-10-26)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-10">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Physical measurement type prometheus exporter (<a href="https://github.com/chantico-project/chantico/issues/240" rel="external">#240</a>) (<a href="https://github.com/chantico-project/chantico/commit/68e08403" rel="external">68e08403</a>)</li>
+</ul>
+<h2 id="0182-2026-10-16"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.18.2" rel="external">0.18.2</a> (2026-10-16)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-1">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Deployment for dcr graph visualisation webapp (<a href="https://github.com/chantico-project/chantico/issues/254" rel="external">#254</a>) (<a href="https://github.com/chantico-project/chantico/commit/385a2354" rel="external">385a2354</a>)</li>
+</ul>
+<h2 id="0181-2026-10-15"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.18.1" rel="external">0.18.1</a> (2026-10-15)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-2">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Remove patch helper, use external patch package for referenced DCR (<a href="https://github.com/chantico-project/chantico/issues/262" rel="external">#262</a>) (<a href="https://github.com/chantico-project/chantico/commit/fd56a8cb" rel="external">fd56a8cb</a>)</li>
+</ul>
+<h2 id="0180-2026-10-09"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.18.0" rel="external">0.18.0</a> (2026-10-09)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-11">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Move SNMP auth from measurementdevices into secrets and configmaps (<a href="https://github.com/chantico-project/chantico/issues/256" rel="external">#256</a>) (<a href="https://github.com/chantico-project/chantico/commit/0b91b13d" rel="external">0b91b13d</a>)</li>
+</ul>
+<h2 id="0172-2026-10-05"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.17.2" rel="external">0.17.2</a> (2026-10-05)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-3">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>nil pointer panic in ConfigMap watch (<a href="https://github.com/chantico-project/chantico/commit/75fff728" rel="external">75fff728</a>)</li>
+</ul>
+<h2 id="0171-2026-10-05"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.17.1" rel="external">0.17.1</a> (2026-10-05)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-4">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Updated CI to tag PR images and charts with commit SHA (<a href="https://github.com/chantico-project/chantico/issues/249" rel="external">#249</a>) (<a href="https://github.com/chantico-project/chantico/commit/17f8a6be" rel="external">17f8a6be</a>)</li>
+</ul>
+<h2 id="0170-2026-10-05"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.17.0" rel="external">0.17.0</a> (2026-10-05)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-12">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>New logo of Chantico and its favicon. (<a href="https://github.com/chantico-project/chantico/issues/247" rel="external">#247</a>) (<a href="https://github.com/chantico-project/chantico/commit/5ac6ed58" rel="external">5ac6ed58</a>)</li>
+</ul>
+<h4 id="chores-4">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>ci:</strong> Cache Hugo modules and download before serving documentation, token permission (<a href="https://github.com/chantico-project/chantico/issues/239" rel="external">#239</a>) (<a href="https://github.com/chantico-project/chantico/commit/389ff68a" rel="external">389ff68a</a>)</li>
+<li>Add datacenter resource field validate (<a href="https://github.com/chantico-project/chantico/issues/207" rel="external">#207</a>) (<a href="https://github.com/chantico-project/chantico/commit/c436d933" rel="external">c436d933</a>)</li>
+</ul>
+<h2 id="0161-2026-10-02"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.16.1" rel="external">0.16.1</a> (2026-10-02)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-5">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Redesign of physical measurement controller (<a href="https://github.com/chantico-project/chantico/issues/221" rel="external">#221</a>) (<a href="https://github.com/chantico-project/chantico/commit/3132deb5" rel="external">3132deb5</a>)</li>
+</ul>
+<h4 id="chores-5">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>dev-tooling:</strong> Add bounded simulations to the development mocks (<a href="https://github.com/chantico-project/chantico/issues/235" rel="external">#235</a>) (<a href="https://github.com/chantico-project/chantico/commit/38facedb" rel="external">38facedb</a>)</li>
+<li><strong>deps:</strong> bump go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc (<a href="https://github.com/chantico-project/chantico/issues/236" rel="external">#236</a>) (<a href="https://github.com/chantico-project/chantico/commit/3b543dc3" rel="external">3b543dc3</a>)</li>
+</ul>
+<h2 id="0160-2026-09-25"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.16.0" rel="external">0.16.0</a> (2026-09-25)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-13">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>PromQL Templates for datacenterresource coefficient and energyMetric (<a href="https://github.com/chantico-project/chantico/issues/219" rel="external">#219</a>) (<a href="https://github.com/chantico-project/chantico/commit/037a0701" rel="external">037a0701</a>)</li>
+</ul>
+<h2 id="0151-2026-09-25"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.15.1" rel="external">0.15.1</a> (2026-09-25)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-6">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>remove windows support (<a href="https://github.com/chantico-project/chantico/issues/229" rel="external">#229</a>) (<a href="https://github.com/chantico-project/chantico/commit/4c58499d" rel="external">4c58499d</a>)</li>
+</ul>
+<h2 id="0150-2026-09-24"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.15.0" rel="external">0.15.0</a> (2026-09-24)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-14">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>align datacenterresource metric names with prometheus convention (<a href="https://github.com/chantico-project/chantico/issues/220" rel="external">#220</a>) (<a href="https://github.com/chantico-project/chantico/commit/4cc7beeb" rel="external">4cc7beeb</a>)</li>
+</ul>
+<h4 id="chores-6">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>deps:</strong> bump google.golang.org/grpc from 1.82.1 to 1.83.2 (<a href="https://github.com/chantico-project/chantico/issues/225" rel="external">#225</a>) (<a href="https://github.com/chantico-project/chantico/commit/8432d131" rel="external">8432d131</a>)</li>
+<li>Address Sigrid finding about host request and do not block pipeline (<a href="https://github.com/chantico-project/chantico/issues/222" rel="external">#222</a>) (<a href="https://github.com/chantico-project/chantico/commit/1d30c09f" rel="external">1d30c09f</a>)</li>
+</ul>
+<h2 id="0140-2026-09-22"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.14.0" rel="external">0.14.0</a> (2026-09-22)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-15">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Add filestore interface and filesystem implementation (<a href="https://github.com/chantico-project/chantico/issues/193" rel="external">#193</a>) (<a href="https://github.com/chantico-project/chantico/commit/2c0f359d" rel="external">2c0f359d</a>)</li>
+</ul>
+<h2 id="0130-2026-09-16"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.13.0" rel="external">0.13.0</a> (2026-09-16)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-16">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>refactor state machine of data center resource (<a href="https://github.com/chantico-project/chantico/issues/206" rel="external">#206</a>) (<a href="https://github.com/chantico-project/chantico/commit/2d6294da" rel="external">2d6294da</a>)</li>
+</ul>
+<h4 id="chores-7">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>docs:</strong> Keep image/API build out of time limit of serving in CI (<a href="https://github.com/chantico-project/chantico/issues/216" rel="external">#216</a>) (<a href="https://github.com/chantico-project/chantico/commit/20942d76" rel="external">20942d76</a>)</li>
+<li><strong>ci:</strong> Split sigrid into open-source health (allowed to fail) and others (not allowed) (<a href="https://github.com/chantico-project/chantico/issues/214" rel="external">#214</a>) (<a href="https://github.com/chantico-project/chantico/commit/a93b3712" rel="external">a93b3712</a>)</li>
+<li>Update sigrid configuration for components, security scan and open source health (<a href="https://github.com/chantico-project/chantico/issues/199" rel="external">#199</a>) (<a href="https://github.com/chantico-project/chantico/commit/661d3072" rel="external">661d3072</a>)</li>
+<li><strong>docs:</strong> Technical documentation on measurement device and physical measurement (<a href="https://github.com/chantico-project/chantico/issues/197" rel="external">#197</a>) (<a href="https://github.com/chantico-project/chantico/commit/677a9a70" rel="external">677a9a70</a>)</li>
+<li>Update sigrid configuration to track components from internal directory again (<a href="https://github.com/chantico-project/chantico/issues/194" rel="external">#194</a>) (<a href="https://github.com/chantico-project/chantico/commit/d6fe9f3a" rel="external">d6fe9f3a</a>)</li>
+</ul>
+<h2 id="0120-2026-07-31"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.12.0" rel="external">0.12.0</a> (2026-07-31)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-17">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Allow deployment in different namespace (<a href="https://github.com/chantico-project/chantico/issues/192" rel="external">#192</a>) (<a href="https://github.com/chantico-project/chantico/commit/ba7f9963" rel="external">ba7f9963</a>)</li>
+</ul>
+<h4 id="documentation">Documentation<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Add explanation about DCO. (<a href="https://github.com/chantico-project/chantico/issues/180" rel="external">#180</a>) (<a href="https://github.com/chantico-project/chantico/commit/94199026" rel="external">94199026</a>)</li>
+</ul>
+<h4 id="chores-8">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>docs:</strong> Update documentation for milestone 2 (<a href="https://github.com/chantico-project/chantico/issues/184" rel="external">#184</a>) (<a href="https://github.com/chantico-project/chantico/commit/24e62522" rel="external">24e62522</a>)</li>
+<li><strong>deps:</strong> bump github.com/google/cel-go from 0.28.0 to 0.29.0 (<a href="https://github.com/chantico-project/chantico/issues/186" rel="external">#186</a>) (<a href="https://github.com/chantico-project/chantico/commit/340dc96c" rel="external">340dc96c</a>)</li>
+<li><strong>deps:</strong> bump google.golang.org/grpc from 1.80.0 to 1.82.1 (<a href="https://github.com/chantico-project/chantico/issues/185" rel="external">#185</a>) (<a href="https://github.com/chantico-project/chantico/commit/0b0fe64f" rel="external">0b0fe64f</a>)</li>
+<li><strong>docs:</strong> select which mib to provide to snmp generator (<a href="https://github.com/chantico-project/chantico/issues/170" rel="external">#170</a>) (<a href="https://github.com/chantico-project/chantico/commit/aa9619bb" rel="external">aa9619bb</a>)</li>
+</ul>
+<h2 id="0110-2026-07-23"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.11.0" rel="external">0.11.0</a> (2026-07-23)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-18">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Track prometheus scraping interval and add panel on timeliness (<a href="https://github.com/chantico-project/chantico/issues/177" rel="external">#177</a>) (<a href="https://github.com/chantico-project/chantico/commit/42a40548" rel="external">42a40548</a>)</li>
+</ul>
+<h2 id="0100-2026-07-20"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.10.0" rel="external">0.10.0</a> (2026-07-20)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-19">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Add sigrid.yaml config file. (<a href="https://github.com/chantico-project/chantico/issues/179" rel="external">#179</a>) (<a href="https://github.com/chantico-project/chantico/commit/ab0e340d" rel="external">ab0e340d</a>)</li>
+</ul>
+<h2 id="090-2026-07-14"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.9.0" rel="external">0.9.0</a> (2026-07-14)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-20">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Front-end with metrics (<a href="https://github.com/chantico-project/chantico/issues/161" rel="external">#161</a>) (<a href="https://github.com/chantico-project/chantico/commit/96c5da72" rel="external">96c5da72</a>)</li>
+</ul>
+<h2 id="080-2026-07-14"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.8.0" rel="external">0.8.0</a> (2026-07-14)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-21">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Sigrid publish and pull-request CI (<a href="https://github.com/chantico-project/chantico/issues/174" rel="external">#174</a>) (<a href="https://github.com/chantico-project/chantico/commit/a389845b" rel="external">a389845b</a>)</li>
+</ul>
+<h2 id="070-2026-07-14"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.7.0" rel="external">0.7.0</a> (2026-07-14)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-22">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Perform relabeling to track which service a resource belongs to (<a href="https://github.com/chantico-project/chantico/issues/166" rel="external">#166</a>) (<a href="https://github.com/chantico-project/chantico/commit/237a6d29" rel="external">237a6d29</a>)</li>
+</ul>
+<h4 id="chores-9">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>deps:</strong> bump golang.org/x/net from 0.53.0 to 0.55.0 (<a href="https://github.com/chantico-project/chantico/issues/172" rel="external">#172</a>) (<a href="https://github.com/chantico-project/chantico/commit/01ad34c9" rel="external">01ad34c9</a>)</li>
+<li>Disable docker build for dependabot due to missing tokens (<a href="https://github.com/chantico-project/chantico/commit/50759d71" rel="external">50759d71</a>)</li>
+</ul>
+<h2 id="065-2026-07-07"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.6.5" rel="external">0.6.5</a> (2026-07-07)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-7">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Correct clean ref variable for docs release (<a href="https://github.com/chantico-project/chantico/issues/171" rel="external">#171</a>) (<a href="https://github.com/chantico-project/chantico/commit/f036a471" rel="external">f036a471</a>)</li>
+</ul>
+<h2 id="064-2026-07-07"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.6.4" rel="external">0.6.4</a> (2026-07-07)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-8">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Upgrade minimum go version to 1.25.11 and default to 1.26 (<a href="https://github.com/chantico-project/chantico/issues/169" rel="external">#169</a>) (<a href="https://github.com/chantico-project/chantico/commit/895fa43c" rel="external">895fa43c</a>)</li>
+<li>update docs pipeline (<a href="https://github.com/chantico-project/chantico/issues/164" rel="external">#164</a>) (<a href="https://github.com/chantico-project/chantico/commit/e49f1098" rel="external">e49f1098</a>)</li>
+</ul>
+<h4 id="chores-10">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>ci:</strong> Include sanitized ref name in docs workflow artifacts (<a href="https://github.com/chantico-project/chantico/commit/c6a33a50" rel="external">c6a33a50</a>)</li>
+</ul>
+<h2 id="063-2026-06-26"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.6.3" rel="external">0.6.3</a> (2026-06-26)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-9">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>ci:</strong> Update documentation website upon release via reusable workflow (<a href="https://github.com/chantico-project/chantico/issues/152" rel="external">#152</a>) (<a href="https://github.com/chantico-project/chantico/commit/940f1d67" rel="external">940f1d67</a>)</li>
+</ul>
+<h2 id="062-2026-06-19"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.6.2" rel="external">0.6.2</a> (2026-06-19)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-10">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Release new Chart (<a href="https://github.com/chantico-project/chantico/issues/159" rel="external">#159</a>) (<a href="https://github.com/chantico-project/chantico/commit/9e467c33" rel="external">9e467c33</a>)</li>
+</ul>
+<h2 id="061-2026-06-18"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.6.1" rel="external">0.6.1</a> (2026-06-18)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-11">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Development lifecycle: improve stability (<a href="https://github.com/chantico-project/chantico/issues/147" rel="external">#147</a>) (<a href="https://github.com/chantico-project/chantico/commit/d0b2509f" rel="external">d0b2509f</a>)</li>
+</ul>
+<h2 id="060-2026-06-18"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.6.0" rel="external">0.6.0</a> (2026-06-18)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-23">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Time series aggregation with VictoriaMetrics (<a href="https://github.com/chantico-project/chantico/issues/106" rel="external">#106</a>) (<a href="https://github.com/chantico-project/chantico/commit/271040cc" rel="external">271040cc</a>)</li>
+</ul>
+<h2 id="0521-2026-06-16"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.21" rel="external">0.5.21</a> (2026-06-16)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-12">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Prometheus reloading fails after configuring a DataCenterResource (<a href="https://github.com/chantico-project/chantico/issues/149" rel="external">#149</a>) (<a href="https://github.com/chantico-project/chantico/commit/fea1417d" rel="external">fea1417d</a>)</li>
+</ul>
+<h4 id="chores-11">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>New dev targets in Makefile (<a href="https://github.com/chantico-project/chantico/issues/137" rel="external">#137</a>) (<a href="https://github.com/chantico-project/chantico/commit/1a274f49" rel="external">1a274f49</a>)</li>
+</ul>
+<h2 id="0520-2026-06-05"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.20" rel="external">0.5.20</a> (2026-06-05)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-13">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Rewrite of MeasurementDevice state machine to idempotent step-wise functionality (<a href="https://github.com/chantico-project/chantico/issues/107" rel="external">#107</a>) (<a href="https://github.com/chantico-project/chantico/commit/45a5f90b" rel="external">45a5f90b</a>)</li>
+</ul>
+<h4 id="chores-12">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>ci:</strong> Trigger main branch (latest tag) build with empty PR number (<a href="https://github.com/chantico-project/chantico/commit/0eeac2de" rel="external">0eeac2de</a>)</li>
+</ul>
+<h2 id="0519-2026-05-29"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.19" rel="external">0.5.19</a> (2026-05-29)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-14">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Extract reusable Docker workflow to run on release tag (<a href="https://github.com/chantico-project/chantico/issues/133" rel="external">#133</a>) (<a href="https://github.com/chantico-project/chantico/commit/d02bd1ed" rel="external">d02bd1ed</a>)</li>
+</ul>
+<h2 id="0518-2026-05-29"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.18" rel="external">0.5.18</a> (2026-05-29)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-15">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Resolve &ldquo;Early validation of environment variables&rdquo; (<a href="https://github.com/chantico-project/chantico/issues/108" rel="external">#108</a>) (<a href="https://github.com/chantico-project/chantico/commit/45963125" rel="external">45963125</a>)</li>
+</ul>
+<h2 id="0517-2026-05-22"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.17" rel="external">0.5.17</a> (2026-05-22)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-16">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>ci:</strong> Correct reusable workflow inputs (<a href="https://github.com/chantico-project/chantico/commit/8878d5a7" rel="external">8878d5a7</a>)</li>
+</ul>
+<h2 id="0516-2026-05-22"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.16" rel="external">0.5.16</a> (2026-05-22)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-17">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>ci:</strong> Add step ID to actually pass through version output (<a href="https://github.com/chantico-project/chantico/commit/9e3a7eb7" rel="external">9e3a7eb7</a>)</li>
+</ul>
+<h2 id="0515-2026-05-22"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.15" rel="external">0.5.15</a> (2026-05-22)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-18">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>ci:</strong> Specify output of release job (<a href="https://github.com/chantico-project/chantico/commit/ac674bd6" rel="external">ac674bd6</a>)</li>
+</ul>
+<h2 id="0514-2026-05-22"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.14" rel="external">0.5.14</a> (2026-05-22)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-19">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>ci:</strong> Use workflow call instead of tag push for consistent release (<a href="https://github.com/chantico-project/chantico/commit/24bc7242" rel="external">24bc7242</a>)</li>
+</ul>
+<h2 id="0513-2026-05-22"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.13" rel="external">0.5.13</a> (2026-05-22)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-20">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>ci:</strong> Ensure atomicity and make new release with workflow token (<a href="https://github.com/chantico-project/chantico/commit/74a9cf35" rel="external">74a9cf35</a>)</li>
+</ul>
+<h2 id="0512-2026-05-22"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.12" rel="external">0.5.12</a> (2026-05-22)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-21">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Rename domains in CRDs, API versions/groups, and finalizers (<a href="https://github.com/chantico-project/chantico/issues/129" rel="external">#129</a>) (<a href="https://github.com/chantico-project/chantico/commit/af454f7b" rel="external">af454f7b</a>)</li>
+</ul>
+<h2 id="0511-2026-05-22"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.11" rel="external">0.5.11</a> (2026-05-22)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-22">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Create release for latest commit and only run on source repository (<a href="https://github.com/chantico-project/chantico/issues/131" rel="external">#131</a>) (<a href="https://github.com/chantico-project/chantico/commit/692c7612" rel="external">692c7612</a>)</li>
+</ul>
+<h4 id="chores-13">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Add cleanup policy and push PR images to separate registry name (<a href="https://github.com/chantico-project/chantico/issues/119" rel="external">#119</a>) (<a href="https://github.com/chantico-project/chantico/commit/2176c2dc" rel="external">2176c2dc</a>)</li>
+<li><strong>ci:</strong> Only run docker CI step from PR inside Chantico repo. (<a href="https://github.com/chantico-project/chantico/issues/128" rel="external">#128</a>) (<a href="https://github.com/chantico-project/chantico/commit/5213a2c7" rel="external">5213a2c7</a>)</li>
+<li><strong>docs:</strong> Changed license for documentation to CC-BY 4.0. (<a href="https://github.com/chantico-project/chantico/issues/127" rel="external">#127</a>) (<a href="https://github.com/chantico-project/chantico/commit/e0e4314c" rel="external">e0e4314c</a>)</li>
+</ul>
+<h2 id="0510-2026-05-18"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.10" rel="external">0.5.10</a> (2026-05-18)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-23">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Ensure CRDs and full image registries are included in Helm package (<a href="https://github.com/chantico-project/chantico/issues/123" rel="external">#123</a>) (<a href="https://github.com/chantico-project/chantico/commit/7f64dc29" rel="external">7f64dc29</a>)</li>
+</ul>
+<h2 id="059-2026-05-12"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.9" rel="external">0.5.9</a> (2026-05-12)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-24">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>change GitLab image references to GitHub counterparts. (<a href="https://github.com/chantico-project/chantico/issues/117" rel="external">#117</a>) (<a href="https://github.com/chantico-project/chantico/commit/0de94c5f" rel="external">0de94c5f</a>)</li>
+</ul>
+<h4 id="chores-14">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Introduce Github templates (<a href="https://github.com/chantico-project/chantico/issues/112" rel="external">#112</a>) (<a href="https://github.com/chantico-project/chantico/commit/8c239660" rel="external">8c239660</a>)</li>
+</ul>
+<h2 id="058-2026-05-08"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.8" rel="external">0.5.8</a> (2026-05-08)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-25">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>ci:</strong> Replace GitHub token for release and push with service account (<a href="https://github.com/chantico-project/chantico/commit/ed9e22d1" rel="external">ed9e22d1</a>)</li>
+</ul>
+<h2 id="056-2026-04-17"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.6" rel="external">0.5.6</a> (2026-04-17)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-26">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Rename finalizer of datacenter resource (<a href="https://github.com/chantico-project/chantico/commit/3336af53" rel="external">3336af53</a>)</li>
+</ul>
+<h4 id="chores-15">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Rename GitHub organization to chantico-project (<a href="https://github.com/chantico-project/chantico/commit/fabcd75d" rel="external">fabcd75d</a>)</li>
+<li><strong>docs:</strong> Update installation links and more future milestone content (<a href="https://github.com/chantico-project/chantico/commit/dc8de4c9" rel="external">dc8de4c9</a>)</li>
+</ul>
+<h2 id="055-2026-04-14"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.5" rel="external">0.5.5</a> (2026-04-14)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-27">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Publish release changelog to GitHub via semantic-release (<a href="https://github.com/chantico-project/chantico/commit/1afed199" rel="external">1afed199</a>)</li>
+<li>Make crds before packaging helm. (<a href="https://github.com/chantico-project/chantico/commit/a2ce90c2" rel="external">a2ce90c2</a>)</li>
+</ul>
+<h2 id="054-2026-04-14"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.4" rel="external">0.5.4</a> (2026-04-14)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-28">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>move organisation labels from builder image to final image (<a href="https://github.com/chantico-project/chantico/commit/b64e6823" rel="external">b64e6823</a>)</li>
+</ul>
+<h2 id="053-2026-04-14"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.3" rel="external">0.5.3</a> (2026-04-14)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-29">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Dockerfile organisation labels and removal of image pull regcred (<a href="https://github.com/chantico-project/chantico/commit/8ac1dacb" rel="external">8ac1dacb</a>)</li>
+</ul>
+<h2 id="052-2026-04-13"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.2" rel="external">0.5.2</a> (2026-04-13)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-30">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Explicit helm versioning and correct registry paths. (<a href="https://github.com/chantico-project/chantico/commit/764faabe" rel="external">764faabe</a>)</li>
+</ul>
+<h2 id="051-2026-04-13"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.1" rel="external">0.5.1</a> (2026-04-13)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-31">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Typo&rsquo;s and documentation updates (<a href="https://github.com/chantico-project/chantico/commit/1d352f83" rel="external">1d352f83</a>)</li>
+</ul>
+<h4 id="chores-16">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Write roadmap in documentation with use-cases and limitations (<a href="https://github.com/chantico-project/chantico/commit/0eaefd17" rel="external">0eaefd17</a>)</li>
+</ul>
+<h2 id="050-2026-03-31"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.0" rel="external">0.5.0</a> (2026-03-31)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-24">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Build chantico recording rules logic into datacenterresource (<a href="https://github.com/chantico-project/chantico/commit/45eb6acb" rel="external">45eb6acb</a>)</li>
+</ul>
+<h4 id="bug-fixes-32">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Context needed in action function of datacenterresource (<a href="https://github.com/chantico-project/chantico/commit/9a4bcc3e" rel="external">9a4bcc3e</a>)</li>
+</ul>
+<h2 id="045-2026-03-31"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.4.5" rel="external">0.4.5</a> (2026-03-31)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-33">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>unchange snmp root access. (<a href="https://github.com/chantico-project/chantico/commit/5025721b" rel="external">5025721b</a>)</li>
+<li>update rbac. (<a href="https://github.com/chantico-project/chantico/commit/261709d0" rel="external">261709d0</a>)</li>
+<li>add warning in docs. (<a href="https://github.com/chantico-project/chantico/commit/7cc4898b" rel="external">7cc4898b</a>)</li>
+</ul>
+<h4 id="documentation-1">Documentation<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>add additional text in installment guide. (<a href="https://github.com/chantico-project/chantico/commit/84cd8908" rel="external">84cd8908</a>)</li>
+<li>add getting started section install page. (<a href="https://github.com/chantico-project/chantico/commit/41f142ed" rel="external">41f142ed</a>)</li>
+</ul>
+<h4 id="chores-17">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>remove dev pvc. (<a href="https://github.com/chantico-project/chantico/commit/2d8ff776" rel="external">2d8ff776</a>)</li>
+<li>packages upgrade. (<a href="https://github.com/chantico-project/chantico/commit/e4619073" rel="external">e4619073</a>)</li>
+<li>change filebrowser database path. (<a href="https://github.com/chantico-project/chantico/commit/215263d3" rel="external">215263d3</a>)</li>
+<li>remove hardcoded namespace naming. (<a href="https://github.com/chantico-project/chantico/commit/c2b4832b" rel="external">c2b4832b</a>)</li>
+<li>remove (part of) unused kustomize code. (<a href="https://github.com/chantico-project/chantico/commit/ec73189e" rel="external">ec73189e</a>)</li>
+<li>add permissions for chantico in cluster. (<a href="https://github.com/chantico-project/chantico/commit/56677396" rel="external">56677396</a>)</li>
+</ul>
+<h4 id="ci">CI<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Goreleaser build separation, fix Chart.yaml path, inject Docker Hub token (<a href="https://github.com/chantico-project/chantico/commit/44b6f7ed" rel="external">44b6f7ed</a>)</li>
+</ul>
+<h2 id="044-2026-03-30"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.4.4" rel="external">0.4.4</a> (2026-03-30)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-34">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>adds Chantico gopher back to README.md (<a href="https://github.com/chantico-project/chantico/commit/ec5b8a34" rel="external">ec5b8a34</a>)</li>
+</ul>
+<h4 id="documentation-2">Documentation<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Correct relative content directory (<a href="https://github.com/chantico-project/chantico/commit/d732d12b" rel="external">d732d12b</a>)</li>
+</ul>
+<h4 id="chores-18">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>cleanup:</strong> Initial restructure of hugo and docs (<a href="https://github.com/chantico-project/chantico/commit/9eac3f58" rel="external">9eac3f58</a>)</li>
+<li>update packages. (<a href="https://github.com/chantico-project/chantico/commit/8951ff83" rel="external">8951ff83</a>)</li>
+</ul>
+<h2 id="043-2026-03-20"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.4.3" rel="external">0.4.3</a> (2026-03-20)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-35">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>ci:</strong> Avoid redundant changelog entry and publish changelog to GitHub (<a href="https://github.com/chantico-project/chantico/commit/0e6c069c" rel="external">0e6c069c</a>)</li>
+</ul>
+<h4 id="chores-19">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>release:</strong> bump version to v0.4.2 [skip ci] (<a href="https://github.com/chantico-project/chantico/commit/d4c50a47" rel="external">d4c50a47</a>)</li>
+</ul>
+<h2 id="042-2026-03-20"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.4.2" rel="external">0.4.2</a> (2026-03-20)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-36">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>release:</strong> Correct GitLab URLs (<a href="https://github.com/chantico-project/chantico/commit/aa17dcb7" rel="external">aa17dcb7</a>)</li>
+</ul>
+<h2 id="041-2026-03-20"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.4.1" rel="external">0.4.1</a> (2026-03-20)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-37">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>ci:</strong> Correct syntax for file existence check in release job (<a href="https://github.com/chantico-project/chantico/commit/4f2d2345" rel="external">4f2d2345</a>)</li>
+<li><strong>ci:</strong> Use goreleaser image for release job (<a href="https://github.com/chantico-project/chantico/commit/f53e34ed" rel="external">f53e34ed</a>)</li>
+<li><strong>ci:</strong> Improvements for release, with changelog and version bumps (<a href="https://github.com/chantico-project/chantico/commit/ad49cf6b" rel="external">ad49cf6b</a>)</li>
+</ul>
+<h4 id="documentation-3">Documentation<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Update links, menus, and add more sections and add link checker to CI (<a href="https://github.com/chantico-project/chantico/commit/ca0829e0" rel="external">ca0829e0</a>)</li>
+<li>Link architecture figure from use cases (<a href="https://github.com/chantico-project/chantico/commit/9a0b86b1" rel="external">9a0b86b1</a>)</li>
+</ul>
+<h4 id="chores-20">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>update docs (<a href="https://github.com/chantico-project/chantico/commit/3b12f9b8" rel="external">3b12f9b8</a>)</li>
+</ul>
+<h2 id="040-2026-03-13"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.4.0" rel="external">0.4.0</a> (2026-03-13)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-25">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>replace Prometheus config merging with service discovery (<a href="https://github.com/chantico-project/chantico/commit/67ce0300" rel="external">67ce0300</a>)</li>
+</ul>
+<h4 id="chores-21">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Clean up old Postgres-specific code for storing measurements (<a href="https://github.com/chantico-project/chantico/commit/76264d03" rel="external">76264d03</a>)</li>
+</ul>
+<h2 id="030-2026-03-05"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.3.0" rel="external">0.3.0</a> (2026-03-05)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-26">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>seperate method and write unit test. (<a href="https://github.com/chantico-project/chantico/commit/7c067f56" rel="external">7c067f56</a>)</li>
+<li>implement polling of Prometheus to regulary check endpoints. (<a href="https://github.com/chantico-project/chantico/commit/8a914bdd" rel="external">8a914bdd</a>)</li>
+</ul>
+<h2 id="023-2026-03-05"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.2.3" rel="external">0.2.3</a> (2026-03-05)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-38">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Correct links in API reference (<a href="https://github.com/chantico-project/chantico/commit/a2272083" rel="external">a2272083</a>)</li>
+</ul>
+<h4 id="documentation-4">Documentation<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Improve license/URLs (<a href="https://github.com/chantico-project/chantico/commit/67b54845" rel="external">67b54845</a>)</li>
+</ul>
+<h4 id="chores-22">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Upgrade minimum Go version to 1.24.13 and default to 1.25.8 (<a href="https://github.com/chantico-project/chantico/commit/a8c23b5a" rel="external">a8c23b5a</a>)</li>
+<li>Fix formatting of webapp files (<a href="https://github.com/chantico-project/chantico/commit/6e3dae28" rel="external">6e3dae28</a>)</li>
+</ul>
+<h4 id="ci-1">CI<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Fix link style variable (<a href="https://github.com/chantico-project/chantico/commit/c2a4ffca" rel="external">c2a4ffca</a>)</li>
+<li>Run test on tag job (<a href="https://github.com/chantico-project/chantico/commit/5d6b5a2e" rel="external">5d6b5a2e</a>)</li>
+</ul>
+<h2 id="022-2026-02-26"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.2.2" rel="external">0.2.2</a> (2026-02-26)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-39">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Resolve merge conflicts. (<a href="https://github.com/chantico-project/chantico/commit/9acfa575" rel="external">9acfa575</a>)</li>
+<li>show error instead of status message for Prometheus reloading. (<a href="https://github.com/chantico-project/chantico/commit/523ae569" rel="external">523ae569</a>)</li>
+<li>resolve giving r/w permissions per folder. (<a href="https://github.com/chantico-project/chantico/commit/63d40288" rel="external">63d40288</a>)</li>
+</ul>
+<h2 id="021-2026-02-26"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.2.1" rel="external">0.2.1</a> (2026-02-26)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="bug-fixes-40">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Do not validate convergent parents in data center resource graph (<a href="https://github.com/chantico-project/chantico/commit/fecfb9a9" rel="external">fecfb9a9</a>)</li>
+</ul>
+<h4 id="documentation-5">Documentation<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Add namespace to kubectl command (<a href="https://github.com/chantico-project/chantico/commit/3bcb8717" rel="external">3bcb8717</a>)</li>
+</ul>
+<h4 id="tests">Tests<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Add unit test for self-reference in data center resource (<a href="https://github.com/chantico-project/chantico/commit/4b655290" rel="external">4b655290</a>)</li>
+</ul>
+<h4 id="chores-23">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Update variable name of data center resource (<a href="https://github.com/chantico-project/chantico/commit/bcf3c2d9" rel="external">bcf3c2d9</a>)</li>
+</ul>
+<h4 id="ci-2">CI<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Token from variables instead (<a href="https://github.com/chantico-project/chantico/commit/9994f589" rel="external">9994f589</a>)</li>
+<li>Commit change to helm chart before goreleaser (<a href="https://github.com/chantico-project/chantico/commit/3a12aa88" rel="external">3a12aa88</a>)</li>
+</ul>
+<h2 id="020-2026-02-26"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.2.0" rel="external">0.2.0</a> (2026-02-26)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h4 id="feature-27">Feature<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>improve k8s installation docs (<a href="https://github.com/chantico-project/chantico/commit/fb4f7afe" rel="external">fb4f7afe</a>)</li>
+<li>wait in migration job and update goose image for better encryption (<a href="https://github.com/chantico-project/chantico/commit/7dcabb02" rel="external">7dcabb02</a>)</li>
+<li>Correct postgres service selector and goose migration path within pod (<a href="https://github.com/chantico-project/chantico/commit/d9aa9a30" rel="external">d9aa9a30</a>)</li>
+<li>Add image pull secret and docs on setting up token in GitLab (<a href="https://github.com/chantico-project/chantico/commit/331b2378" rel="external">331b2378</a>)</li>
+<li>correct job namespace (<a href="https://github.com/chantico-project/chantico/commit/4b975958" rel="external">4b975958</a>)</li>
+<li>correct syntax and add hook annotation (<a href="https://github.com/chantico-project/chantico/commit/8d0f04b8" rel="external">8d0f04b8</a>)</li>
+<li>job to perform goose migration and wait for postgres to be up in initcontainer (<a href="https://github.com/chantico-project/chantico/commit/bebf961c" rel="external">bebf961c</a>)</li>
+<li>cache layers during build, build some images only on main branch (<a href="https://github.com/chantico-project/chantico/commit/1d018fac" rel="external">1d018fac</a>)</li>
+</ul>
+<h4 id="bug-fixes-41">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li><strong>docs:</strong> Correct indentation of the code blocks in local setup doc (<a href="https://github.com/chantico-project/chantico/commit/2a92fea8" rel="external">2a92fea8</a>)</li>
+<li>re-introduce SetupWithManager (<a href="https://github.com/chantico-project/chantico/commit/ef7da1f2" rel="external">ef7da1f2</a>)</li>
+</ul>
+<h4 id="documentation-6">Documentation<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Update README.md chantico description (<a href="https://github.com/chantico-project/chantico/commit/9edfe8f4" rel="external">9edfe8f4</a>)</li>
+<li>Update README.md with contributing/code/docs, add LICENSE file (<a href="https://github.com/chantico-project/chantico/commit/8c8abf9b" rel="external">8c8abf9b</a>)</li>
+<li>Add autogeneration of how-to list (<a href="https://github.com/chantico-project/chantico/commit/113b82c3" rel="external">113b82c3</a>)</li>
+</ul>
+<h4 id="chores-24">Chores<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Remove old persistent claim volume on teardown (<a href="https://github.com/chantico-project/chantico/commit/bc5259db" rel="external">bc5259db</a>)</li>
+</ul>
+<h4 id="ci-3">CI<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Handle semantic-release exit code gracefully (<a href="https://github.com/chantico-project/chantico/commit/861cfa75" rel="external">861cfa75</a>)</li>
+<li>No CI for manual release test job (<a href="https://github.com/chantico-project/chantico/commit/8cf3ad0c" rel="external">8cf3ad0c</a>)</li>
+<li>Provide branch name for manual release test job (<a href="https://github.com/chantico-project/chantico/commit/d1283bc1" rel="external">d1283bc1</a>)</li>
+<li>Allow running manual test without deps (<a href="https://github.com/chantico-project/chantico/commit/8eca9b55" rel="external">8eca9b55</a>)</li>
+<li>Make manual job for build release test more like release (<a href="https://github.com/chantico-project/chantico/commit/69cf1e54" rel="external">69cf1e54</a>)</li>
+<li>Make separate line for GitLab and improve config (<a href="https://github.com/chantico-project/chantico/commit/1cad91e8" rel="external">1cad91e8</a>)</li>
+<li>Change image for build test (<a href="https://github.com/chantico-project/chantico/commit/df0f6ac5" rel="external">df0f6ac5</a>)</li>
+<li>Test build on non-main branches (<a href="https://github.com/chantico-project/chantico/commit/7cb172fd" rel="external">7cb172fd</a>)</li>
+<li>Initial configuration of release pipeline (<a href="https://github.com/chantico-project/chantico/commit/f74fc2ef" rel="external">f74fc2ef</a>)</li>
+<li>Remove missing dependency (<a href="https://github.com/chantico-project/chantico/commit/135e6d4d" rel="external">135e6d4d</a>)</li>
+<li>Set up release pipeline (<a href="https://github.com/chantico-project/chantico/commit/a1057ca8" rel="external">a1057ca8</a>)</li>
+<li>Provide scanner job ID for artifact URL in deploy (<a href="https://github.com/chantico-project/chantico/commit/955c0d24" rel="external">955c0d24</a>)</li>
+<li>Deploy scan even if job fails (<a href="https://github.com/chantico-project/chantico/commit/1c2e8cda" rel="external">1c2e8cda</a>)</li>
+<li>Adjust stage dependencies, allow scan failure for deployment (<a href="https://github.com/chantico-project/chantico/commit/9a737224" rel="external">9a737224</a>)</li>
+<li>Make lint steps a warning and indicate all outputs/files involved (<a href="https://github.com/chantico-project/chantico/commit/b90223c0" rel="external">b90223c0</a>)</li>
+<li>Move fmt/vet recipes to run only in dedicated stage (<a href="https://github.com/chantico-project/chantico/commit/3eb8a9a1" rel="external">3eb8a9a1</a>)</li>
+<li>Add preview build of documentation for merge request (<a href="https://github.com/chantico-project/chantico/commit/5d4389b8" rel="external">5d4389b8</a>)</li>
+<li>build chantico aggregator as well (<a href="https://github.com/chantico-project/chantico/commit/1ccbd7ac" rel="external">1ccbd7ac</a>)</li>
+<li>add build/publish stage for main chantico image (<a href="https://github.com/chantico-project/chantico/commit/b98de476" rel="external">b98de476</a>)</li>
+<li>update command information (<a href="https://github.com/chantico-project/chantico/commit/59fc9624" rel="external">59fc9624</a>)</li>
+<li>add chantico-goose build (<a href="https://github.com/chantico-project/chantico/commit/3033941d" rel="external">3033941d</a>)</li>
+</ul>
+<h4 id="design">design<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>change os.Setenv to t.Setenv (<a href="https://github.com/chantico-project/chantico/commit/6c866854" rel="external">6c866854</a>)</li>
+<li>remove outdated test folder based on the operator-sdk (<a href="https://github.com/chantico-project/chantico/commit/85f03fa0" rel="external">85f03fa0</a>)</li>
+<li>document the testing approach (<a href="https://github.com/chantico-project/chantico/commit/8ac7db10" rel="external">8ac7db10</a>)</li>
+<li>run all tests in CI and track total coverage (<a href="https://github.com/chantico-project/chantico/commit/0a8e9088" rel="external">0a8e9088</a>)</li>
+<li>add create SNMP generator (<a href="https://github.com/chantico-project/chantico/commit/546cae37" rel="external">546cae37</a>)</li>
+<li>fix yaml indentation (<a href="https://github.com/chantico-project/chantico/commit/18d6725e" rel="external">18d6725e</a>)</li>
+<li>rewrite TestGetState (<a href="https://github.com/chantico-project/chantico/commit/a90c9a65" rel="external">a90c9a65</a>)</li>
+<li>remove end-to-end testing (<a href="https://github.com/chantico-project/chantico/commit/34d4488c" rel="external">34d4488c</a>)</li>
+<li>start testing the interaction with the snmp exporter (<a href="https://github.com/chantico-project/chantico/commit/8a7e9f5a" rel="external">8a7e9f5a</a>)</li>
+<li>delegate volume creation to its own package (<a href="https://github.com/chantico-project/chantico/commit/62de24fc" rel="external">62de24fc</a>)</li>
+<li>add used docker images to its own package (<a href="https://github.com/chantico-project/chantico/commit/77fc2341" rel="external">77fc2341</a>)</li>
+<li>implement requeue with delay (<a href="https://github.com/chantico-project/chantico/commit/55869db3" rel="external">55869db3</a>)</li>
+<li>improve test (<a href="https://github.com/chantico-project/chantico/commit/13409d55" rel="external">13409d55</a>)</li>
+<li>add test report and adjust coverage pattern (<a href="https://github.com/chantico-project/chantico/commit/b5805b0d" rel="external">b5805b0d</a>)</li>
+<li>Add CI test stage for measurementdevice tests (<a href="https://github.com/chantico-project/chantico/commit/4e764d50" rel="external">4e764d50</a>)</li>
+<li>remove duplicate test (<a href="https://github.com/chantico-project/chantico/commit/fb8f74a0" rel="external">fb8f74a0</a>)</li>
+<li>Format tests with subtests and failure messages (<a href="https://github.com/chantico-project/chantico/commit/b0c171ab" rel="external">b0c171ab</a>)</li>
+<li>add nil case for measurementDevice (<a href="https://github.com/chantico-project/chantico/commit/cbd35af7" rel="external">cbd35af7</a>)</li>
+<li>clean up old structure (<a href="https://github.com/chantico-project/chantico/commit/9a4afe89" rel="external">9a4afe89</a>)</li>
+<li>add test to check the ActionMap (<a href="https://github.com/chantico-project/chantico/commit/18b32d2b" rel="external">18b32d2b</a>)</li>
+<li>regroup actions and state of measurementdevice (<a href="https://github.com/chantico-project/chantico/commit/c74e915f" rel="external">c74e915f</a>)</li>
+<li>move actions to a separate module (<a href="https://github.com/chantico-project/chantico/commit/fa96f284" rel="external">fa96f284</a>)</li>
+<li>initial concept of action tests (<a href="https://github.com/chantico-project/chantico/commit/a4a2480b" rel="external">a4a2480b</a>)</li>
+</ul>
+<h4 id="readme">readme<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Mention local registry (<a href="https://github.com/chantico-project/chantico/commit/8a3cde65" rel="external">8a3cde65</a>)</li>
+</ul>
+<h4 id="docker">docker<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Increase Go version to 1.23 for <code>go mod download</code> (<a href="https://github.com/chantico-project/chantico/commit/45b6f7ea" rel="external">45b6f7ea</a>)</li>
+</ul>
+<h4 id="bug">bug<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>fix race condition on redeployment (and more) (<a href="https://github.com/chantico-project/chantico/commit/fa4e6b59" rel="external">fa4e6b59</a>)</li>
+</ul>
+<h2 id="010-2025-07-11"><a href="https://github.com/chantico-project/chantico/releases/tag/v0.1.0" rel="external">0.1.0</a> (2025-07-11)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h3 id="bug-fixes-42">Bug Fixes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<ul>
+<li>change master to main (<a href="https://github.com/chantico-project/chantico/commit/bd28ff0" rel="external">bd28ff0</a>)</li>
+<li>json format in .releaserc.json (<a href="https://github.com/chantico-project/chantico/commit/1c54aed" rel="external">1c54aed</a>)</li>
+</ul>
+<h3 id="features">Features<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<ul>
+<li>add ci (<a href="https://github.com/chantico-project/chantico/commit/0146922" rel="external">0146922</a>)</li>
+</ul>
+
+  <footer class="footline">
+  </footer>
+</article>
+        </div>
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <a id="R-logo" class="R-default direction-column" href="../../index.html">
+          <span class="logo-image default-animation" data-r-logo-variant="relearn-dark relearn-light">
+<img class="lazy figure-image" loading="lazy" src="../../logo/chantico-dark.png" style="height: auto;width: auto;">
+          </span>
+        </a>
+        <search><form action="../../search/index.html" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-fw fa-search"></i></button>
+            <label class="a11y-only" for="R-search-by">Search</label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-fw fa-times" title="Clear search"></i></button>
+          </div>
+        </form></search>
+      </div>
+      <div id="R-homelinks" class="default-animation homelinks">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="/index.html"><a class="padding" href="../../"><i class="fa-fw fas fa-home"></i> Home</a></li>
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="" data-nav-id="/releases/index.html"><a class="padding" href="../../releases/">Releases</a></li>
+            <li class="" data-nav-id="/how-tos/index.html"><a class="padding default-animation" href="../../how-tos/">How to(s)</a><ul id="R-subsections-4b5edafe66bdd2f06bdf218336298eaa" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/roadmap/index.html"><a class="padding default-animation" href="../../roadmap/">Roadmap</a><ul id="R-subsections-f939c3a1d667647bd0f79ce76e2fcdc8" class="collapsible-menu"></ul></li>
+            <li class="parent " data-nav-id="/technical/index.html"><a class="padding default-animation" href="../../technical/">Technical documentation</a><ul id="R-subsections-89088df538d3ce442b836678a791ca12" class="collapsible-menu">
+            <li class="" data-nav-id="/technical/proposal/index.html"><a class="padding" href="../../technical/proposal/">Technical proposal</a></li>
+            <li class="" data-nav-id="/technical/prometheus-operator/index.html"><a class="padding" href="../../technical/prometheus-operator/">Prometheus Operator integration</a></li>
+            <li class="" data-nav-id="/technical/controller-architecture/index.html"><a class="padding" href="../../technical/controller-architecture/">System architecture</a></li>
+            <li class="" data-nav-id="/technical/structure/index.html"><a class="padding" href="../../technical/structure/">Repository structure</a></li>
+            <li class="alwaysopen " data-nav-id="/technical/custom-resources/index.html"><a class="padding default-animation" href="../../technical/custom-resources/">Custom resources</a><ul id="R-subsections-93e54e41bdd6a24bbfeea3b4e9a64e5d" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/technical/coding-style-guidelines/index.html"><a class="padding" href="../../technical/coding-style-guidelines/">Development &amp; Coding style guidelines</a></li>
+            <li class="" data-nav-id="/technical/dco-sign-off/index.html"><a class="padding" href="../../technical/dco-sign-off/">Contributing with DCO sign-off</a></li>
+            <li class="alwaysopen " data-nav-id="/technical/api/index.html"><a class="padding default-animation" href="../../technical/api/">Reference</a><ul id="R-subsections-078f3b7e24097a61cbbc3aca050ca491" class="collapsible-menu"></ul></li>
+            <li class="active " data-nav-id="/technical/changelog/index.html"><a class="padding" href="../../technical/changelog/">Changelog</a></li></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-variantswitcher">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-paint-brush"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <label class="a11y-only" for="R-select-variant">Theme</label>
+                  <select id="R-select-variant">
+                    <option id="R-select-variant-relearn-dark" value="relearn-dark" selected>Relearn Dark</option>
+                    <option id="R-select-variant-relearn-light" value="relearn-light">Relearn Light</option>
+                  </select>
+                </div>
+                <div class="clear"></div>
+              </div>
+              <script>window.relearn.markVariant();</script>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><p>Built with <a href="https://gohugo.io/" rel="external">Hugo</a> and <a href="https://mcshelby.github.io/hugo-theme-relearn/index.html" rel="external">Relearn</a>.</p>
+<p>Copyright 2025-2026 <a href="https://www.tno.nl/en/">TNO</a>. <a href="https://github.com/chantico-project/chantico">Chantico</a> is licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="license">Apache License, Version 2.0</a>. Published documentation is available under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license">CC-BY 4.0</a>.</p>
+</div>
+      </div>
+    </aside>
+    <script src="../../js/perfect-scrollbar/perfect-scrollbar.min.js?1797239895" defer></script>
+    <script src="../../js/theme.min.js?1797239895" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.164.0">
+    <meta name="generator" content="Relearn 9.0.3+36307e4ed23582638ab689240ac7b427217803ee">
+    <meta name="description" content="Latest Chantico documentation
+Version Release Source Documentation v0.5.20 release source docs v0.5.19 release source docs v0.5.18 release source docs v0.5.17 release source docs v0.5.16 release source docs v0.5.15 release source docs v0.5.14 release source docs v0.5.13 release source docs v0.5.12 release source docs v0.5.11 release source docs v0.5.10 release source docs v0.5.9 release source docs v0.5.8 release source docs v0.5.7 release source docs v0.5.6 release source docs v0.5.5 release source docs v0.5.4 release source docs v0.5.3 release source docs v0.5.2 release source docs v0.5.1 release source docs v0.5.0 release source docs v0.4.5 release source docs v0.4.4 release source docs v0.4.3 release source docs v0.4.2 release source docs v0.4.1 release source docs v0.4.0 release source docs v0.3.0 release source docs v0.2.3 release source docs v0.2.2 release source docs v0.2.1 release source docs v0.2.0 release source docs v0.1.0 release source docs v0.0.1 release source docs">
+    <meta name="author" content="TNO">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Releases :: Chantico">
+    <meta name="twitter:description" content="Latest Chantico documentation
+Version Release Source Documentation v0.5.20 release source docs v0.5.19 release source docs v0.5.18 release source docs v0.5.17 release source docs v0.5.16 release source docs v0.5.15 release source docs v0.5.14 release source docs v0.5.13 release source docs v0.5.12 release source docs v0.5.11 release source docs v0.5.10 release source docs v0.5.9 release source docs v0.5.8 release source docs v0.5.7 release source docs v0.5.6 release source docs v0.5.5 release source docs v0.5.4 release source docs v0.5.3 release source docs v0.5.2 release source docs v0.5.1 release source docs v0.5.0 release source docs v0.4.5 release source docs v0.4.4 release source docs v0.4.3 release source docs v0.4.2 release source docs v0.4.1 release source docs v0.4.0 release source docs v0.3.0 release source docs v0.2.3 release source docs v0.2.2 release source docs v0.2.1 release source docs v0.2.0 release source docs v0.1.0 release source docs v0.0.1 release source docs">
+    <meta property="og:url" content="/releases/index.html">
+    <meta property="og:site_name" content="Chantico">
+    <meta property="og:title" content="Releases :: Chantico">
+    <meta property="og:description" content="Latest Chantico documentation
+Version Release Source Documentation v0.5.20 release source docs v0.5.19 release source docs v0.5.18 release source docs v0.5.17 release source docs v0.5.16 release source docs v0.5.15 release source docs v0.5.14 release source docs v0.5.13 release source docs v0.5.12 release source docs v0.5.11 release source docs v0.5.10 release source docs v0.5.9 release source docs v0.5.8 release source docs v0.5.7 release source docs v0.5.6 release source docs v0.5.5 release source docs v0.5.4 release source docs v0.5.3 release source docs v0.5.2 release source docs v0.5.1 release source docs v0.5.0 release source docs v0.4.5 release source docs v0.4.4 release source docs v0.4.3 release source docs v0.4.2 release source docs v0.4.1 release source docs v0.4.0 release source docs v0.3.0 release source docs v0.2.3 release source docs v0.2.2 release source docs v0.2.1 release source docs v0.2.0 release source docs v0.1.0 release source docs v0.0.1 release source docs">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="Chantico">
+    <meta itemprop="name" content="Releases :: Chantico">
+    <meta itemprop="description" content="Latest Chantico documentation
+Version Release Source Documentation v0.5.20 release source docs v0.5.19 release source docs v0.5.18 release source docs v0.5.17 release source docs v0.5.16 release source docs v0.5.15 release source docs v0.5.14 release source docs v0.5.13 release source docs v0.5.12 release source docs v0.5.11 release source docs v0.5.10 release source docs v0.5.9 release source docs v0.5.8 release source docs v0.5.7 release source docs v0.5.6 release source docs v0.5.5 release source docs v0.5.4 release source docs v0.5.3 release source docs v0.5.2 release source docs v0.5.1 release source docs v0.5.0 release source docs v0.4.5 release source docs v0.4.4 release source docs v0.4.3 release source docs v0.4.2 release source docs v0.4.1 release source docs v0.4.0 release source docs v0.3.0 release source docs v0.2.3 release source docs v0.2.2 release source docs v0.2.1 release source docs v0.2.0 release source docs v0.1.0 release source docs v0.0.1 release source docs">
+    <meta itemprop="wordCount" content="143">
+    <title>Releases :: Chantico</title>
+    <link href="../images/favicon.png?1797239778" rel="icon" type="image/png">
+    <link href="../css/auto-complete/auto-complete.min.css?1797239778" rel="stylesheet">
+    <script src="../js/auto-complete/auto-complete.min.js?1797239778" defer></script>
+    <script src="../js/search-lunr.min.js?1797239778" defer></script>
+    <script src="../js/search.min.js?1797239778" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="../searchindex.en.js?1797239778";
+    </script>
+    <script src="../js/lunr/lunr.min.js?1797239778" defer></script>
+    <script src="../js/lunr/lunr.stemmer.support.min.js?1797239778" defer></script>
+    <script src="../js/lunr/lunr.multi.min.js?1797239778" defer></script>
+    <script src="../js/lunr/lunr.en.min.js?1797239778" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="../fonts/fontawesome/css/all.min.css?1797239778" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../fonts/fontawesome/css/all.min.css?1797239778" rel="stylesheet"></noscript>
+    <link href="../css/perfect-scrollbar/perfect-scrollbar.min.css?1797239778" rel="stylesheet">
+    <link href="../css/theme.min.css?1797239778" rel="stylesheet">
+    <link href="../css/format-html.min.css?1797239778" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = `.min`;
+      window.relearn.path='\/releases\/index.html';
+      window.relearn.relBasePath='..';
+      window.relearn.relBaseUri='..';
+      window.relearn.absBaseUri='';
+      window.relearn.disableInlineCopyToClipboard=true;
+      window.relearn.enableBlockCodeWrap=true;
+      // translations
+      window.T_Copy_to_clipboard = ``;
+      window.T_Copied_to_clipboard = ``;
+      window.T_Link_copied_to_clipboard = ``;
+      window.T_Reset_view = ``;
+      window.T_View_reset = ``;
+      window.T_No_results_found = ``;
+      window.T_N_results_found = ``;
+      window.T_Browser_unsupported_feature = ``;
+      // variant stuff
+      window.relearn.themevariants = [ 'relearn-dark', 'relearn-light' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="../css/custom.css?1797239778" rel="stylesheet">
+  </head>
+  <body class="mobile-support html" data-origin="/releases/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="(CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="(CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper"> 
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../index.html"><span itemprop="name">Chantico</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">Releases</span><meta itemprop="position" content="2"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../" title="Chantico (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../how-tos/" title="How to(s) (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable page" tabindex="-1">
+        <div class="flex-block-wrapper">
+<article class="default">
+  <header class="headline">
+  </header>
+
+<h1 id="releases">Releases</h1>
+
+<p><a href="./../../latest/">Latest Chantico documentation</a></p>
+<table>
+	<thead>
+			<tr>
+					<th>Version</th>
+					<th>Release</th>
+					<th>Source</th>
+					<th>Documentation</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>v0.5.20</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.20">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.20">source</a></td>
+					<td><a href="./../../v0.5.20/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.19</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.19">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.19">source</a></td>
+					<td><a href="./../../v0.5.19/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.18</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.18">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.18">source</a></td>
+					<td><a href="./../../v0.5.18/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.17</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.17">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.17">source</a></td>
+					<td><a href="./../../v0.5.17/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.16</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.16">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.16">source</a></td>
+					<td><a href="./../../v0.5.16/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.15</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.15">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.15">source</a></td>
+					<td><a href="./../../v0.5.15/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.14</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.14">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.14">source</a></td>
+					<td><a href="./../../v0.5.14/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.13</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.13">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.13">source</a></td>
+					<td><a href="./../../v0.5.13/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.12</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.12">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.12">source</a></td>
+					<td><a href="./../../v0.5.12/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.11</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.11">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.11">source</a></td>
+					<td><a href="./../../v0.5.11/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.10</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.10">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.10">source</a></td>
+					<td><a href="./../../v0.5.10/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.9</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.9">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.9">source</a></td>
+					<td><a href="./../../v0.5.9/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.8</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.8">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.8">source</a></td>
+					<td><a href="./../../v0.5.8/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.7</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.7">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.7">source</a></td>
+					<td><a href="./../../v0.5.7/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.6</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.6">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.6">source</a></td>
+					<td><a href="./../../v0.5.6/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.5</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.5">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.5">source</a></td>
+					<td><a href="./../../v0.5.5/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.4</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.4">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.4">source</a></td>
+					<td><a href="./../../v0.5.4/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.3</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.3">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.3">source</a></td>
+					<td><a href="./../../v0.5.3/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.2</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.2">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.2">source</a></td>
+					<td><a href="./../../v0.5.2/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.1</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.1">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.1">source</a></td>
+					<td><a href="./../../v0.5.1/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.5.0</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.5.0">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.5.0">source</a></td>
+					<td><a href="./../../v0.5.0/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.4.5</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.4.5">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.4.5">source</a></td>
+					<td><a href="./../../v0.4.5/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.4.4</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.4.4">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.4.4">source</a></td>
+					<td><a href="./../../v0.4.4/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.4.3</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.4.3">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.4.3">source</a></td>
+					<td><a href="./../../v0.4.3/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.4.2</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.4.2">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.4.2">source</a></td>
+					<td><a href="./../../v0.4.2/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.4.1</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.4.1">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.4.1">source</a></td>
+					<td><a href="./../../v0.4.1/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.4.0</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.4.0">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.4.0">source</a></td>
+					<td><a href="./../../v0.4.0/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.3.0</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.3.0">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.3.0">source</a></td>
+					<td><a href="./../../v0.3.0/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.2.3</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.2.3">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.2.3">source</a></td>
+					<td><a href="./../../v0.2.3/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.2.2</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.2.2">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.2.2">source</a></td>
+					<td><a href="./../../v0.2.2/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.2.1</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.2.1">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.2.1">source</a></td>
+					<td><a href="./../../v0.2.1/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.2.0</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.2.0">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.2.0">source</a></td>
+					<td><a href="./../../v0.2.0/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.1.0</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.1.0">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.1.0">source</a></td>
+					<td><a href="./../../v0.1.0/">docs</a></td>
+			</tr>
+			<tr>
+					<td>v0.0.1</td>
+					<td><a href="https://github.com/chantico-project/chantico/releases/tag/v0.0.1">release</a></td>
+					<td><a href="https://github.com/chantico-project/chantico/tree/v0.0.1">source</a></td>
+					<td><a href="./../../v0.0.1/">docs</a></td>
+			</tr>
+	</tbody>
+</table>
+
+  <footer class="footline">
+  </footer>
+</article>
+        </div>
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <a id="R-logo" class="R-default direction-column" href="../index.html">
+          <span class="logo-image default-animation" data-r-logo-variant="relearn-dark relearn-light">
+<img class="lazy figure-image" loading="lazy" src="../assets/logo/chantico.png" style="height: auto;width: auto;">
+          </span>
+          <span class="logo-title default-animation">Chantico</span>
+        </a>
+        <search>
+          <div class="searchbox default-animation">
+            <i class="fas fa-fw fa-search" title=" (CTRL+ALT+f)"></i>
+            <label class="a11y-only" for="R-search-by"></label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="">
+            <button class="search-clear" type="button" data-search-clear="" title=""><i class="fas fa-fw fa-times" title=""></i></button>
+          </div>
+        </search>
+      </div>
+      <div id="R-homelinks" class="default-animation homelinks">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="active " data-nav-id="/releases/index.html"><a class="padding" href="../releases/">Releases</a></li>
+            <li class="" data-nav-id="/how-tos/index.html"><a class="padding default-animation" href="../how-tos/">How to(s)</a><ul id="R-subsections-4b5edafe66bdd2f06bdf218336298eaa" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/roadmap/index.html"><a class="padding default-animation" href="../roadmap/">Roadmap</a><ul id="R-subsections-f939c3a1d667647bd0f79ce76e2fcdc8" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/technical/index.html"><a class="padding default-animation" href="../technical/">Technical documentation</a><ul id="R-subsections-89088df538d3ce442b836678a791ca12" class="collapsible-menu"></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-variantswitcher">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-paint-brush"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <label class="a11y-only" for="R-select-variant"></label>
+                  <select id="R-select-variant">
+                    <option id="R-select-variant-relearn-dark" value="relearn-dark" selected>Relearn Dark</option>
+                    <option id="R-select-variant-relearn-light" value="relearn-light">Relearn Light</option>
+                  </select>
+                </div>
+                <div class="clear"></div>
+              </div>
+              <script>window.relearn.markVariant();</script>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><p>Built with <a href="https://gohugo.io/" rel="external">Hugo</a> and <a href="https://mcshelby.github.io/hugo-theme-relearn/index.html" rel="external">Relearn</a>.</p>
+<p>Copyright 2025-2026 <a href="https://www.tno.nl/en/">TNO</a>. <a href="https://github.com/chantico-project/chantico">Chantico</a> is licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="license">Apache License, Version 2.0</a>. Published documentation is available under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license">CC-BY 4.0</a>.</p>
+</div>
+      </div>
+    </aside>
+    <script src="../js/perfect-scrollbar/perfect-scrollbar.min.js?1797239778" defer></script>
+    <script src="../js/theme.min.js?1797239778" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

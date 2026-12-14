@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head>
+	<meta name="generator" content="Hugo 0.164.0"><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Chantico</title>
+
+<meta name="description" content="">
+<meta name="author" content="">
+<link rel="canonical" href="./">
+<link crossorigin="anonymous" href="./assets/css/stylesheet.01de0cf7a606abfce8ed6089ab89e1538996376aac8ff05d3c7d2340f377b07c.css" integrity="sha256-Ad4M96YGq/zo7WCJq4nhU4mWN2qsj/BdPH0jQPN3sHw=" rel="preload stylesheet" as="style">
+<link rel="icon" href="./favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="mask-icon" href="./safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="./index.xml" title="rss">
+<link rel="alternate" hreflang="en" href="./">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            .list::-webkit-scrollbar-thumb {
+                border-color: var(--code-bg);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><meta property="og:url" content="/">
+  <meta property="og:site_name" content="Chantico">
+  <meta property="og:title" content="Chantico">
+  <meta property="og:description" content="Chantico Streamlining Energy Management for Cloud Operators.
+Naming In Aztec religion, Chantico (&#34;she who dwells in the house&#34;) is the deity reigning over the fires As the aforecited extract of the Wikipedia page of Chantico, Chantico is reigning. It therefore felt natural to call the energy domain controller developped within the MISD project according to that deity.
+Installation Please refer to the following document
+Technical proposal The idea behind chantico is to use the kubernetes control plane as a basis to have a fully declarative approach to the energy domain control. To make this happen Chantico is built as a kubernetes controller operating over a set custom resources.">
+  <meta property="og:locale" content="en-us">
+  <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chantico">
+<meta name="twitter:description" content="">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Chantico",
+  "url": "/",
+  "description": "",
+  "logo": "/favicon.ico",
+  "sameAs": [
+      
+  ]
+}
+</script>
+</head>
+<body class="list" id="top">
+    <header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="./" accesskey="h" title="Chantico (Alt + H)">Chantico</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="./" title="Chantico">
+                    <span class="active">Chantico</span>
+                </a>
+            </li>
+            <li>
+                <a href="./releases/" title="Releases">
+                    <span>Releases</span>
+                </a>
+            </li>
+            <li>
+                <a href="./use-cases/" title="Use-cases">
+                    <span>Use-cases</span>
+                </a>
+            </li>
+            <li>
+                <a href="./#how-tos" title="How to(s)">
+                    <span>How to(s)</span>
+                </a>
+            </li>
+            <li>
+                <a href="./" title="API Reference">
+                    <span class="active">API Reference</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+<div class="post-content"><h1 id="chantico">Chantico<a hidden class="anchor" aria-hidden="true" href="#chantico">#</a></h1>
+<p>Streamlining Energy Management for Cloud Operators.</p>
+<figure>
+    <img loading="lazy" src="assets/logo/chantico.png" width="150" height="150"/> 
+</figure>
+
+<h2 id="naming">Naming<a hidden class="anchor" aria-hidden="true" href="#naming">#</a></h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>In Aztec religion, Chantico (&#34;she who dwells in the house&#34;) is the deity reigning over the fires
+</span></span></code></pre></div><p>As the aforecited extract of the Wikipedia page of <a href="https://en.wikipedia.org/wiki/Chantico">Chantico</a>, Chantico is reigning.
+It therefore felt natural to call the energy domain controller developped within the MISD project according to that deity.</p>
+<h2 id="installation">Installation<a hidden class="anchor" aria-hidden="true" href="#installation">#</a></h2>
+<p><a href="./how-to-install-chantico/">Please refer to the following document</a></p>
+<h2 id="technical-proposal">Technical proposal<a hidden class="anchor" aria-hidden="true" href="#technical-proposal">#</a></h2>
+<p>The idea behind chantico is to use the kubernetes control plane as a basis to have a fully declarative approach to the energy domain control.
+To make this happen Chantico is built as a <a href="https://kubernetes.io/docs/concepts/architecture/controller/">kubernetes controller</a> operating over a set <a href="https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/">custom resources</a>.</p>
+<h3 id="components">Components<a hidden class="anchor" aria-hidden="true" href="#components">#</a></h3>
+<h4 id="chantico-filebrowser">chantico-filebrowser<a hidden class="anchor" aria-hidden="true" href="#chantico-filebrowser">#</a></h4>
+<p>The <code>chantico-filebrowser</code> is a kubernetes deployment living in the <code>chantico</code> namespace.
+It allows to add configuration files via drag and drop (e.g. uploading MIB files for the registration of a PDU).</p>
+<h4 id="chantico-postgres">chantico-postgres<a hidden class="anchor" aria-hidden="true" href="#chantico-postgres">#</a></h4>
+<p>The <code>chantico-postgres</code> is a kubernetes service living in the <code>chantico</code> namespace.
+It acts as long term storage database for chantico.</p>
+<h4 id="chantico-snmp">chantico-snmp<a hidden class="anchor" aria-hidden="true" href="#chantico-snmp">#</a></h4>
+<p>The <code>chantico-snmp</code> is a kubernetes deployment living in the <code>chantico</code> namespace.
+It hosts an <code>snmp_exporter</code> instance that query devices using the SNMP format and exposes a prometheus compatible format.</p>
+<h4 id="chantico-prometheus">chantico-prometheus<a hidden class="anchor" aria-hidden="true" href="#chantico-prometheus">#</a></h4>
+<p>The <code>chantico-snmp</code> is a kubernetes service living in the <code>chantico</code> namespace.
+It hosts an <code>prometheus</code> that scrapes devices via <code>chantico-snmp</code>.</p>
+<h2 id="technical-choices">Technical choices<a hidden class="anchor" aria-hidden="true" href="#technical-choices">#</a></h2>
+<p>The backbone of chantico was implemented using <a href="https://sdk.operatorframework.io/">operator-sdk</a>.</p>
+<h3 id="documentation">Documentation<a hidden class="anchor" aria-hidden="true" href="#documentation">#</a></h3>
+<p>This repository aims to be stand-alone.
+This is why we use <a href="https://plantuml.com/">plantuml</a> to write diagrams, as its text-based approach allows to store directly in this repository and iterate over design with gitlab project management tooling (issues, merge requests&hellip;)</p>
+<h3 id="programming-language">Programming language<a hidden class="anchor" aria-hidden="true" href="#programming-language">#</a></h3>
+<p>To seamlessly interoperate with kubernetes the <a href="https://go.dev/">go</a> programming language was chosen.</p>
+<h3 id="interface-with-postgres">Interface with postgres<a hidden class="anchor" aria-hidden="true" href="#interface-with-postgres">#</a></h3>
+<h4 id="migrations">Migrations<a hidden class="anchor" aria-hidden="true" href="#migrations">#</a></h4>
+<p>The SQL migrations are handled by <a href="https://pressly.github.io/goose/">goose</a>.</p>
+<h4 id="go-code">Go code<a hidden class="anchor" aria-hidden="true" href="#go-code">#</a></h4>
+<p>To avoid the <a href="https://en.wikipedia.org/wiki/Object%E2%80%93relational_impedance_mismatch">short-comings</a> of ORMs an approach based on generating idiomatic go code directly from annotated SQL queries have been prefered.
+To do this we use the <a href="https://sqlc.dev/">sqlc</a> library.</p>
+<h3 id="that-does-not-work-on-my-machine">That does not work on my machine<a hidden class="anchor" aria-hidden="true" href="#that-does-not-work-on-my-machine">#</a></h3>
+<p>To avoid the &ldquo;it does not work&rdquo; on my machine we provide a <a href="https://wiki.nixos.org/wiki/Flakes">nix-flake</a> to set-up your development environment.
+Although this is not strictly required this is encouraged to work on the project.</p>
+<h3 id="testing">Testing<a hidden class="anchor" aria-hidden="true" href="#testing">#</a></h3>
+<h4 id="philosophy">Philosophy<a hidden class="anchor" aria-hidden="true" href="#philosophy">#</a></h4>
+<p><strong>Chantico</strong> is designed to serve as the glue between many components that run on and depend on Kubernetes.
+Because of this, integration and end-to-end testing can be costly and significantly slow down the development cycle—due to long-running CI jobs and the complexity of setting up a proper development environment.</p>
+<p>To address bugs that go beyond the scope of unit testing, we aim to invest in robust automatic logging that will be explained in its own section.</p>
+<p>To keep testing lightweight and efficient, we follow these rules regarding what is allowed and disallowed in tests:</p>
+<p><strong>Allowed in tests:</strong></p>
+<ul>
+<li>Creation of temporary directories and files</li>
+<li>Mocking the Kubernetes client</li>
+<li>Modifying OS environment variables</li>
+</ul>
+<p><strong>Disallowed in tests:</strong></p>
+<ul>
+<li>Spinning up a Kubernetes instance</li>
+<li>Spinning up service instances (e.g., PostgreSQL, etc.)</li>
+</ul>
+<h4 id="table-driven-testing">Table-Driven Testing<a hidden class="anchor" aria-hidden="true" href="#table-driven-testing">#</a></h4>
+<p>In line with Go’s philosophy of simplicity, we use the standard <code>testing</code> package from the Go library.
+When appropriate, we design tests using <strong>table-driven testing</strong>, following this format:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-go" data-lang="go"><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">TestInitializeFinalizer</span>(<span style="color:#a6e22e">t</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">testing</span>.<span style="color:#a6e22e">T</span>) {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">testCases</span> <span style="color:#f92672">:=</span> <span style="color:#66d9ef">map</span>[<span style="color:#66d9ef">string</span>]<span style="color:#66d9ef">struct</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">Case</span>     <span style="color:#f92672">*</span><span style="color:#a6e22e">chantico</span>.<span style="color:#a6e22e">MeasurementDevice</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">Expected</span> []<span style="color:#66d9ef">string</span>
+</span></span><span style="display:flex;"><span>    }{
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;empty finalizer&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">Case</span>: <span style="color:#f92672">&amp;</span><span style="color:#a6e22e">chantico</span>.<span style="color:#a6e22e">MeasurementDevice</span>{
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">ObjectMeta</span>: <span style="color:#a6e22e">metav1</span>.<span style="color:#a6e22e">ObjectMeta</span>{
+</span></span><span style="display:flex;"><span>                    <span style="color:#a6e22e">Finalizers</span>: []<span style="color:#66d9ef">string</span>{},
+</span></span><span style="display:flex;"><span>                }},
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">Expected</span>: []<span style="color:#66d9ef">string</span>{<span style="color:#a6e22e">chantico</span>.<span style="color:#a6e22e">SNMPUpdateFinalizer</span>},
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;already initialized&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">Case</span>: <span style="color:#f92672">&amp;</span><span style="color:#a6e22e">chantico</span>.<span style="color:#a6e22e">MeasurementDevice</span>{
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">ObjectMeta</span>: <span style="color:#a6e22e">metav1</span>.<span style="color:#a6e22e">ObjectMeta</span>{
+</span></span><span style="display:flex;"><span>                    <span style="color:#a6e22e">Finalizers</span>: []<span style="color:#66d9ef">string</span>{<span style="color:#e6db74">&#34;test&#34;</span>},
+</span></span><span style="display:flex;"><span>                }},
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">Expected</span>: []<span style="color:#66d9ef">string</span>{<span style="color:#e6db74">&#34;test&#34;</span>, <span style="color:#a6e22e">chantico</span>.<span style="color:#a6e22e">SNMPUpdateFinalizer</span>},
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> <span style="color:#a6e22e">name</span>, <span style="color:#a6e22e">tc</span> <span style="color:#f92672">:=</span> <span style="color:#66d9ef">range</span> <span style="color:#a6e22e">testCases</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#a6e22e">t</span>.<span style="color:#a6e22e">Run</span>(<span style="color:#a6e22e">name</span>, <span style="color:#66d9ef">func</span>(<span style="color:#a6e22e">t</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">testing</span>.<span style="color:#a6e22e">T</span>) {
+</span></span><span style="display:flex;"><span>            <span style="color:#a6e22e">InitializeFinalizer</span>(<span style="color:#a6e22e">tc</span>.<span style="color:#a6e22e">Case</span>, <span style="color:#66d9ef">nil</span>)
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> !<span style="color:#a6e22e">equalStringSlices</span>(<span style="color:#a6e22e">tc</span>.<span style="color:#a6e22e">Expected</span>, <span style="color:#a6e22e">tc</span>.<span style="color:#a6e22e">Case</span>.<span style="color:#a6e22e">ObjectMeta</span>.<span style="color:#a6e22e">Finalizers</span>) {
+</span></span><span style="display:flex;"><span>                <span style="color:#a6e22e">t</span>.<span style="color:#a6e22e">Errorf</span>(<span style="color:#e6db74">&#34;InitializeFinalizer(%#v) = %#v, want %#v\n&#34;</span>, <span style="color:#a6e22e">tc</span>, <span style="color:#a6e22e">tc</span>.<span style="color:#a6e22e">Case</span>.<span style="color:#a6e22e">ObjectMeta</span>.<span style="color:#a6e22e">Finalizers</span>, <span style="color:#a6e22e">tc</span>.<span style="color:#a6e22e">Expected</span>)
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>        })
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h4 id="running-the-tests">Running the tests<a hidden class="anchor" aria-hidden="true" href="#running-the-tests">#</a></h4>
+<p>To run the tests just launch the following command:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span> go test -v ./internal/...
+</span></span></code></pre></div><h3 id="logging">Logging<a hidden class="anchor" aria-hidden="true" href="#logging">#</a></h3>
+<p>Coming soon.</p>
+<h3 id="cicd">CI/CD<a hidden class="anchor" aria-hidden="true" href="#cicd">#</a></h3>
+<p>We use GitLab CI to build Docker images for Chantico components, including the manager, Goose for Postgres migrations and SNMP mock.
+Additionally, formatting, tests and coverage are run. Pages are also deployed from GitLab CI.</p>
+<h2 id="development-style">Development style<a hidden class="anchor" aria-hidden="true" href="#development-style">#</a></h2>
+<p><a href="./use-cases/">Use cases</a> are defined by the development team in collaboration with the workflow orchestrator team.
+Relevant features are then developed to support the use case.</p>
+<h2 id="how-tos">How to(s)<a hidden class="anchor" aria-hidden="true" href="#how-tos">#</a></h2>
+<p>The file contained in this directory starting with <code>how-to-...</code> are there to
+help the developers / users using chantico.</p>
+<p>Here is an overview:</p>
+<ul>
+<li>
+<p><a href="./how-to-install-chantico/">How to install Chantico</a></p>
+</li>
+<li>
+<p><a href="./how-to-register-a-physical-snmp-device/">How to register a physical snmp device</a></p>
+</li>
+<li>
+<p><a href="./how-to-register-an-snmp-device-type/">How to register an SNMP device type</a></p>
+</li>
+<li>
+<p><a href="./how-to-register-data-center-resources/">How to register data center resources</a></p>
+</li>
+<li>
+<p><a href="./how-to-run-the-mock-snmp-device/">How to run the mock snmp device</a></p>
+</li>
+<li>
+<p><a href="./how-to-run-webapp/">How to run the webapp</a></p>
+</li>
+<li>
+<p><a href="./how-to-setup-the-local-development-environment/">How to set-up the local development environment</a></p>
+</li>
+</ul>
+<h2 id="api-documentation">API documentation<a hidden class="anchor" aria-hidden="true" href="#api-documentation">#</a></h2>
+<p>If this is deployed in GitLab pages then you can find <a href="api/index.html">API documentation here</a></p>
+
+
+</div>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="./">Chantico</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

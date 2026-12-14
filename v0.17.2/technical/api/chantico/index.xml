@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>chantico :: Chantico</title>
+    <link>/technical/api/chantico/index.html</link>
+    <description>Directories api/v1alpha1 Package v1alpha1 contains API Schema definitions for the chantico v1alpha1 API group +kubebuilder:object:generate=true +groupName=chantico-project.github.io cmd/operator cmd/webapp dev/mocks/cmd/snmp dev/mocks/cmd/vm-attribution dev/mocks/internal/simulation Package simulation provides bounded random-walk value generation shared by the development mocks, so that simulated readings drift gradually instead of jumping randomly between requests. internal/configuration internal/controller internal/datacenterresource internal/filestore internal/images internal/k8s internal/measurementdevice internal/patch internal/physicalmeasurement internal/postmortem internal/snmp internal/steps internal/volumes internal/webapp</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>Copyright 2025-2026 TNO. Chantico is licensed under the &lt;a href=&#34;https://www.apache.org/licenses/LICENSE-2.0&#34;&gt;Apache License, Version 2.0&lt;/a&gt;. Published documentation is available under &lt;a href=&#34;https://creativecommons.org/licenses/by/4.0/deed.en&#34;&gt;CC-BY 4.0&lt;/a&gt;.</copyright>
+    <atom:link href="/technical/api/chantico/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>api</title>
+      <link>/technical/api/chantico/api/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/technical/api/chantico/api/index.html</guid>
+      <description>Directories v1alpha1 Package v1alpha1 contains API Schema definitions for the chantico v1alpha1 API group +kubebuilder:object:generate=true +groupName=chantico-project.github.io</description>
+    </item>
+    <item>
+      <title>cmd</title>
+      <link>/technical/api/chantico/cmd/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/technical/api/chantico/cmd/index.html</guid>
+      <description>Directories operator webapp</description>
+    </item>
+    <item>
+      <title>dev</title>
+      <link>/technical/api/chantico/dev/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/technical/api/chantico/dev/index.html</guid>
+      <description>Directories mocks/cmd/snmp mocks/cmd/vm-attribution mocks/internal/simulation Package simulation provides bounded random-walk value generation shared by the development mocks, so that simulated readings drift gradually instead of jumping randomly between requests.</description>
+    </item>
+    <item>
+      <title>internal</title>
+      <link>/technical/api/chantico/internal/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/technical/api/chantico/internal/index.html</guid>
+      <description>Directories configuration controller datacenterresource filestore images k8s measurementdevice patch physicalmeasurement postmortem snmp steps volumes webapp</description>
+    </item>
+  </channel>
+</rss>

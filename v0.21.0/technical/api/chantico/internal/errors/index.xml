@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>errors :: Chantico</title>
+    <link>/technical/api/chantico/internal/errors/index.html</link>
+    <description>package errors import &#34;chantico/internal/errors&#34; Index Constants type GetError func (e *GetError) Error() string func (e *GetError) Unwrap() error type MissingKeyError func (e *MissingKeyError) Error() string type MissingOptionError func (e *MissingOptionError) Error() string type NotImplementedError func (e *NotImplementedError) Error() string Constants const ( KindConfigMap = &#34;configmap&#34; KindSecret = &#34;secret&#34; ) Types type GetError type GetError struct { Kind string // e.g. &#34;configmap&#34; or &#34;secret&#34; Name string Err error } func (*GetError) Error func (e *GetError) Error() string func (*GetError) Unwrap func (e *GetError) Unwrap() error type MissingKeyError type MissingKeyError struct { Kind string // e.g. &#34;configmap&#34; or &#34;secret&#34; Name string Key string } func (*MissingKeyError) Error func (e *MissingKeyError) Error() string type MissingOptionError type MissingOptionError struct { Parent string Options []string } func (*MissingOptionError) Error func (e *MissingOptionError) Error() string type NotImplementedError type NotImplementedError struct{} func (*NotImplementedError) Error func (e *NotImplementedError) Error() string</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>Copyright 2025-2026 TNO. Chantico is licensed under the &lt;a href=&#34;https://www.apache.org/licenses/LICENSE-2.0&#34;&gt;Apache License, Version 2.0&lt;/a&gt;. Published documentation is available under &lt;a href=&#34;https://creativecommons.org/licenses/by/4.0/deed.en&#34;&gt;CC-BY 4.0&lt;/a&gt;.</copyright>
+    <atom:link href="/technical/api/chantico/internal/errors/index.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>

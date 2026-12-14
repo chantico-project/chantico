@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Roadmap :: Chantico</title>
+    <link>/roadmap/index.html</link>
+    <description>This section consists out of two parts:&#xA;Vision - here we will document our overall vision for the project. We will update this document according to our findings from milestones. Milestones - here we will define our current focus/work. We will make the implementation, and report back our findings for the vision. We also have a section of upcoming milestones.</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>Copyright 2025-2026 TNO. Chantico is licensed under the &lt;a href=&#34;https://www.apache.org/licenses/LICENSE-2.0&#34;&gt;Apache License, Version 2.0&lt;/a&gt;. Published documentation is available under &lt;a href=&#34;https://creativecommons.org/licenses/by/4.0/deed.en&#34;&gt;CC-BY 4.0&lt;/a&gt;.</copyright>
+    <atom:link href="/roadmap/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Vision</title>
+      <link>/roadmap/vision/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/roadmap/vision/index.html</guid>
+      <description>Vision In this document, we will write more about the vision.&#xA;We will update this document according to our findings from development cycles, including milestone goals.</description>
+    </item>
+    <item>
+      <title>Milestone 1 (completed)</title>
+      <link>/roadmap/milestone-1/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/roadmap/milestone-1/index.html</guid>
+      <description>Milestone 1 Introduction In our scope and vision for the development roadmap of chantico, we aim to be able to monitor the power consumption of the bare metal servers in a lab-like data center environment, where we are able to monitor PDUs and servers via SNMP and IPMI interfaces. We combine measurements from multiple PDUs in case the bare metal server is plugged into multiple outlets.</description>
+    </item>
+    <item>
+      <title>Milestone 2 (current)</title>
+      <link>/roadmap/milestone-2/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/roadmap/milestone-2/index.html</guid>
+      <description>Milestone 2 Introduction After our first milestone, which focused on monitoring the power consumption of power distribution units (PDUs) and bare metal servers, we want to extend the functionality to include monitoring of virtual machines (VMs) running on these servers, while also keeping in mind to keep code clean and reusable. This includes making it easier to use and configure chantico. We extend upon the recording rules to aggregate metrics from one layer of the data center resource graph to the next. We make this process work regardless of what type of resources are involved and where the metrics come from. As such, we also want to track any differences between measured energy values, including overhead of server components not provided to the service on a bare metal, and similarly for overhead of the hypervisor.</description>
+    </item>
+    <item>
+      <title>Upcoming milestones</title>
+      <link>/roadmap/upcoming-milestones/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/roadmap/upcoming-milestones/index.html</guid>
+      <description>Upcoming milestones We document some of our ideas for upcoming milestones. This content is still up for debate.&#xA;Milestone 3 Context of goals We want to further configure chantico in the HESI lab and Staging lab, our first testing and demo locations. Features under consideration We want to include Kubernetes cluster and pod monitoring.</description>
+    </item>
+  </channel>
+</rss>

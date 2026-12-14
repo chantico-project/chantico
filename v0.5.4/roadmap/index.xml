@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Roadmap :: Chantico</title>
+    <link>/roadmap/index.html</link>
+    <description>This section consists out of two parts:&#xA;Vision - here we will document our overall vision for the project. We will update this document according to our findings from milestones. Milestones - here we will define our current focus/work. We will make the implementation, and report back our findings for the vision. We also have a section of upcoming milestones.</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>Copyright 2025-2026 TNO. Chantico is licensed under the &lt;a href=&#34;https://www.apache.org/licenses/LICENSE-2.0&#34;&gt;Apache License, Version 2.0&lt;/a&gt;. Published documentation is available under &lt;a href=&#34;https://creativecommons.org/licenses/by-sa/4.0/deed.en&#34;&gt;CC-BY-SA 4.0&lt;/a&gt;.</copyright>
+    <atom:link href="/roadmap/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Vision</title>
+      <link>/roadmap/vision/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/roadmap/vision/index.html</guid>
+      <description>Vision In this document, we will write more about the vision.&#xA;We will update this document according to our findings from development cycles, including milestone goals.</description>
+    </item>
+    <item>
+      <title>Milestone 1 (current)</title>
+      <link>/roadmap/milestone-1/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/roadmap/milestone-1/index.html</guid>
+      <description>Milestone 1 Introduction In our scope and vision for the development roadmap of chantico, we aim to be able to monitor the power consumption of the bare metal servers in a lab-like data center environment, where we are able to monitor PDUs and servers via SNMP and IPMI interfaces. We combine measurements from multiple PDUs in case the bare metal server is plugged into multiple outlets.</description>
+    </item>
+    <item>
+      <title>Upcoming milestones</title>
+      <link>/roadmap/upcoming-milestones/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/roadmap/upcoming-milestones/index.html</guid>
+      <description>Upcoming milestones We document some of our ideas for upcoming milestones. This content is still up for debate.&#xA;Milestone 2 We want to deploy to Staging lab. We want to move everything to Github (pipeline, issues, container registry, etc.)</description>
+    </item>
+  </channel>
+</rss>

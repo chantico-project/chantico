@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.164.0">
+    <meta name="generator" content="Relearn 9.0.3+36307e4ed23582638ab689240ac7b427217803ee">
+    <meta name="description" content="Package k8s contains Kubernetes helper types shared by the API and controllers.">
+    <meta name="author" content="TNO">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="k8s :: Chantico">
+    <meta name="twitter:description" content="Package k8s contains Kubernetes helper types shared by the API and controllers.">
+    <meta property="og:url" content="/technical/api/chantico/internal/k8s/index.html">
+    <meta property="og:site_name" content="Chantico">
+    <meta property="og:title" content="k8s :: Chantico">
+    <meta property="og:description" content="Package k8s contains Kubernetes helper types shared by the API and controllers.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="website">
+    <meta itemprop="name" content="k8s :: Chantico">
+    <meta itemprop="description" content="Package k8s contains Kubernetes helper types shared by the API and controllers.">
+    <meta itemprop="wordCount" content="768">
+    <title>k8s :: Chantico</title>
+    <link href="../../../../../technical/api/chantico/internal/k8s/index.xml" rel="alternate" type="application/rss+xml" title="k8s :: Chantico">
+    <link href="../../../../../images/favicon.png?1797239886" rel="icon" type="image/png">
+    <link href="../../../../../css/auto-complete/auto-complete.min.css?1797239886" rel="stylesheet">
+    <script src="../../../../../js/auto-complete/auto-complete.min.js?1797239886" defer></script>
+    <script src="../../../../../js/search-lunr.min.js?1797239886" defer></script>
+    <script src="../../../../../js/search.min.js?1797239886" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="../../../../../searchindex.en.js?1797239886";
+    </script>
+    <script src="../../../../../js/lunr/lunr.min.js?1797239886" defer></script>
+    <script src="../../../../../js/lunr/lunr.stemmer.support.min.js?1797239886" defer></script>
+    <script src="../../../../../js/lunr/lunr.multi.min.js?1797239886" defer></script>
+    <script src="../../../../../js/lunr/lunr.en.min.js?1797239886" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="../../../../../fonts/fontawesome/css/all.min.css?1797239886" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../../../../fonts/fontawesome/css/all.min.css?1797239886" rel="stylesheet"></noscript>
+    <link href="../../../../../css/perfect-scrollbar/perfect-scrollbar.min.css?1797239886" rel="stylesheet">
+    <link href="../../../../../css/theme.min.css?1797239886" rel="stylesheet">
+    <link href="../../../../../css/format-html.min.css?1797239886" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = `.min`;
+      window.relearn.path='\/technical\/api\/chantico\/internal\/k8s\/index.html';
+      window.relearn.relBasePath='..\/..\/..\/..\/..';
+      window.relearn.relBaseUri='..\/..\/..\/..\/..';
+      window.relearn.absBaseUri='';
+      window.relearn.disableInlineCopyToClipboard=true;
+      window.relearn.enableBlockCodeWrap=true;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'relearn-dark', 'relearn-light' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="../../../../../css/custom.css?1797239886" rel="stylesheet">
+  </head>
+  <body class="mobile-support html" data-origin="/technical/api/chantico/internal/k8s/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper"> 
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../../../index.html"><span itemprop="name"> </span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../../../technical/index.html"><span itemprop="name">Technical documentation</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../../../technical/api/index.html"><span itemprop="name">Reference</span></a><meta itemprop="position" content="3">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../../../technical/api/chantico/index.html"><span itemprop="name">chantico</span></a><meta itemprop="position" content="4">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../../../technical/api/chantico/internal/index.html"><span itemprop="name">internal</span></a><meta itemprop="position" content="5">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">k8s</span><meta itemprop="position" content="6"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../../../../technical/api/chantico/internal/images/" title="images (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../../../../technical/api/chantico/internal/postmortem/" title="log (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable docs" tabindex="-1">
+        <div class="flex-block-wrapper">
+<article class="default">
+  <header class="headline">
+  </header>
+
+<h1 id="k8s">k8s</h1>
+
+
+<h2 id="pkg-overview">package k8s</h2>
+<pre class="chroma"><span class="kn">import</span><span class="w"> </span><span class="s">&#34;chantico/internal/k8s&#34;</span></pre>
+<p>Package k8s contains Kubernetes helper types shared by the API and controllers.
+Mainly needed for the kubebuilder annotation processor to generate CRD validation schemas for the API types.
++kubebuilder:object:generate=true
+<h3 id="pkg-index">Index</h3>
+<ul>
+  <li><a href="#pkg-constants">Constants</a></li><li><a href="#pkg-variables">Variables</a></li><li><a href="#ApplyWithOwner">func ApplyWithOwner(ctx context.Context, c client.Client, scheme *runtime.Scheme, ...) error</a></li>
+  <li><a href="#CheckDeploymentAvailability">func CheckDeploymentAvailability(deployment appsv1.Deployment) bool</a></li>
+  <li>
+      <a href="#SecretConfigMapSelector">type SecretConfigMapSelector</a>
+      <ul>
+          <li><a href="#SecretConfigMapSelector.DeepCopy">func (in *SecretConfigMapSelector) DeepCopy() *SecretConfigMapSelector</a></li>
+          <li><a href="#SecretConfigMapSelector.DeepCopyInto">func (in *SecretConfigMapSelector) DeepCopyInto(out *SecretConfigMapSelector)</a></li>
+          <li><a href="#SecretConfigMapSelector.Resolve">func (s SecretConfigMapSelector) Resolve(ctx context.Context, r client.Client, namespace string) (string, error)</a></li>
+          </ul>
+      </li>
+  <li>
+      <a href="#TemplateFrom">type TemplateFrom</a>
+      <ul>
+          <li><a href="#TemplateFrom.DeepCopy">func (in *TemplateFrom) DeepCopy() *TemplateFrom</a></li>
+          <li><a href="#TemplateFrom.DeepCopyInto">func (in *TemplateFrom) DeepCopyInto(out *TemplateFrom)</a></li>
+          <li><a href="#TemplateFrom.Render">func (tf *TemplateFrom) Render(ctx context.Context, client client.Client, namespace string) (string, error)</a></li>
+          <li><a href="#TemplateFrom.ResolveTemplate">func (p *TemplateFrom) ResolveTemplate(ctx context.Context, r client.Client, namespace string) (string, error)</a></li>
+          <li><a href="#TemplateFrom.ResolveTemplateParameters">func (p *TemplateFrom) ResolveTemplateParameters(ctx context.Context, r client.Client, namespace string) (map[string]string, error)</a></li>
+          </ul>
+      </li>
+  <li>
+      <a href="#TemplateParameter">type TemplateParameter</a>
+      <ul>
+          <li><a href="#TemplateParameter.DeepCopy">func (in *TemplateParameter) DeepCopy() *TemplateParameter</a></li>
+          <li><a href="#TemplateParameter.DeepCopyInto">func (in *TemplateParameter) DeepCopyInto(out *TemplateParameter)</a></li>
+          <li><a href="#TemplateParameter.Resolve">func (p *TemplateParameter) Resolve(ctx context.Context, r client.Client, namespace string) (string, error)</a></li>
+          </ul>
+      </li>
+  <li>
+      <a href="#ValueSource">type ValueSource</a>
+      <ul>
+          <li><a href="#ValueSource.DeepCopy">func (in *ValueSource) DeepCopy() *ValueSource</a></li>
+          <li><a href="#ValueSource.DeepCopyInto">func (in *ValueSource) DeepCopyInto(out *ValueSource)</a></li>
+          <li><a href="#ValueSource.Resolve">func (s ValueSource) Resolve(ctx context.Context, r client.Client, namespace string) (string, error)</a></li>
+          </ul>
+      </li>
+  </ul><h3 id="pkg-constants">Constants</h3>
+  <pre class="chroma"><span class="kd">const</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">	</span><span id="K8sGracePeriod"><span class="nx">K8sGracePeriod</span></span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><a href="https://pkg.go.dev/time"><span class="nx">time</span></a><span class="p">.</span><a href="https://pkg.go.dev/time#Second"><span class="nx">Second</span></a><span class="w">
+</span><span class="w"></span><span class="p">)</span></pre>
+  <h3 id="pkg-variables">Variables</h3>
+  <pre class="chroma"><span class="kd">var</span><span class="w"> </span><span id="ManagedResourceLabels"><span class="nx">ManagedResourceLabels</span></span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kd">map</span><span class="p">[</span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">]</span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">{</span><span class="w">
+</span><span class="w">	</span><span class="s">&#34;app.kubernetes.io/managed-by&#34;</span><span class="p">:</span><span class="w"> </span><span class="s">&#34;chantico&#34;</span><span class="p">,</span><span class="w">
+</span><span class="w"></span><span class="p">}</span></pre>
+  <h3 id="pkg-functions">Functions</h3>
+  <h3 id="ApplyWithOwner">func ApplyWithOwner</h3>
+    <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="nx">ApplyWithOwner</span><span class="p">[</span><span class="nx">T</span><span class="w"> </span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/client"><span class="nx">client</span></a><span class="p">.</span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/client#Object"><span class="nx">Object</span></a><span class="p">](</span><span class="w">
+</span><span class="w">	</span><span class="nx">ctx</span><span class="w"> </span><a href="https://pkg.go.dev/context"><span class="nx">context</span></a><span class="p">.</span><a href="https://pkg.go.dev/context#Context"><span class="nx">Context</span></a><span class="p">,</span><span class="w">
+</span><span class="w">	</span><span class="nx">c</span><span class="w"> </span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/client"><span class="nx">client</span></a><span class="p">.</span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/client#Client"><span class="nx">Client</span></a><span class="p">,</span><span class="w">
+</span><span class="w">	</span><span class="nx">scheme</span><span class="w"> </span><span class="o">*</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/runtime"><span class="nx">runtime</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/apimachinery/pkg/runtime#Scheme"><span class="nx">Scheme</span></a><span class="p">,</span><span class="w">
+</span><span class="w">	</span><span class="nx">owner</span><span class="w"> </span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/client"><span class="nx">client</span></a><span class="p">.</span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/client#Object"><span class="nx">Object</span></a><span class="p">,</span><span class="w">
+</span><span class="w">	</span><span class="nx">desired</span><span class="w"> </span><span class="nx">T</span><span class="p">,</span><span class="w">
+</span><span class="w">	</span><span class="nx">copySpec</span><span class="w"> </span><span class="kd">func</span><span class="p">(</span><span class="nx">existing</span><span class="p">,</span><span class="w"> </span><span class="nx">desired</span><span class="w"> </span><span class="nx">T</span><span class="p">),</span><span class="w">
+</span><span class="w"></span><span class="p">)</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#error"><span class="kt">error</span></a></pre>
+    <p>ApplyWithOwner makes the object in the cluster match desired: it creates the
+object if it does not exist, otherwise it updates the existing one. The
+caller&apos;s copySpec decides how the desired spec is written onto the existing
+object.
+<p>While doing so it merges desired&apos;s labels into the existing ones and marks
+owner as the controller. These are applied inside the mutate callback
+because CreateOrUpdate overwrites the whole object with the server copy
+before mutating it, so anything set beforehand would be lost.
+<h3 id="CheckDeploymentAvailability">func CheckDeploymentAvailability</h3>
+    <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="nf">CheckDeploymentAvailability</span><span class="p">(</span><span class="nx">deployment</span><span class="w"> </span><a href="https://pkg.go.dev/k8s.io/api/apps/v1"><span class="nx">appsv1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/api/apps/v1#Deployment"><span class="nx">Deployment</span></a><span class="p">)</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#bool"><span class="kt">bool</span></a></pre>
+    <h3 id="pkg-types">Types</h3>
+  <h3 id="SecretConfigMapSelector">type SecretConfigMapSelector</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">SecretConfigMapSelector</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">	</span><span class="c1">// Value is a literal value for the selector.</span><span class="w">
+</span><span class="w">	</span><span class="c1">// Mutually exclusive with ValueFrom.</span><span class="w">
+</span><span class="w">	</span><span class="c1">// +optional</span><span class="w">
+</span><span class="w">	</span><span id="SecretConfigMapSelector.Value"><span class="nx">Value</span></span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="w"> </span><span class="s">`json:&#34;value,omitempty&#34;`</span><span class="w">
+</span><span class="w">
+</span><span class="w">	</span><span class="c1">// ValueFrom selects a source for the selector&#39;s value. Supported sources are</span><span class="w">
+</span><span class="w">	</span><span class="c1">// limited to ConfigMapKeyRef and SecretKeyRef.</span><span class="w">
+</span><span class="w">	</span><span class="c1">// +optional</span><span class="w">
+</span><span class="w">	</span><span id="SecretConfigMapSelector.ValueFrom"><span class="nx">ValueFrom</span></span><span class="w"> </span><span class="o">*</span><a href="#ValueSource"><span class="nx">ValueSource</span></a><span class="w"> </span><span class="s">`json:&#34;valueFrom,omitempty&#34;`</span><span class="w">
+</span><span class="w"></span><span class="p">}</span></pre>
+    <p>SecretConfigMapSelector is a generic selector that resolves to a string value
+coming from one of: a literal Value, a key in a ConfigMap, or a key in a Secret.
++kubebuilder:validation:XValidation:rule=&quot;!(has(self.value) &amp;&amp; has(self.valueFrom))&quot;,message=&quot;Value and ValueFrom cannot be set at the same time&quot;
++kubebuilder:validation:XValidation:rule=&quot;has(self.value)||has(self.valueFrom)&quot;,message=&quot;Value or ValueFrom must be set&quot;
+<h4 id="SecretConfigMapSelector.DeepCopy">func (*SecretConfigMapSelector) DeepCopy</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#SecretConfigMapSelector"><span class="nx">SecretConfigMapSelector</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopy</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><a href="#SecretConfigMapSelector"><span class="nx">SecretConfigMapSelector</span></a></pre>
+  <p>DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new SecretConfigMapSelector.
+<h4 id="SecretConfigMapSelector.DeepCopyInto">func (*SecretConfigMapSelector) DeepCopyInto</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#SecretConfigMapSelector"><span class="nx">SecretConfigMapSelector</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyInto</span><span class="p">(</span><span class="nx">out</span><span class="w"> </span><span class="o">*</span><a href="#SecretConfigMapSelector"><span class="nx">SecretConfigMapSelector</span></a><span class="p">)</span></pre>
+  <p>DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+<h4 id="SecretConfigMapSelector.Resolve">func (SecretConfigMapSelector) Resolve</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">s</span><span class="w"> </span><a href="#SecretConfigMapSelector"><span class="nx">SecretConfigMapSelector</span></a><span class="p">)</span><span class="w"> </span><span class="nf">Resolve</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><a href="https://pkg.go.dev/context"><span class="nx">context</span></a><span class="p">.</span><a href="https://pkg.go.dev/context#Context"><span class="nx">Context</span></a><span class="p">,</span><span class="w"> </span><span class="nx">r</span><span class="w"> </span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/client"><span class="nx">client</span></a><span class="p">.</span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/client#Client"><span class="nx">Client</span></a><span class="p">,</span><span class="w"> </span><span class="nx">namespace</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">)</span><span class="w"> </span><span class="p">(</span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">,</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#error"><span class="kt">error</span></a><span class="p">)</span></pre>
+  <h3 id="TemplateFrom">type TemplateFrom</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">TemplateFrom</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">	</span><a href="#SecretConfigMapSelector"><span class="nx">SecretConfigMapSelector</span></a><span class="w"> </span><span class="s">`json:&#34;,inline,omitempty&#34;`</span><span class="w">
+</span><span class="w">	</span><span class="c1">// +optional</span><span class="w">
+</span><span class="w">	</span><span id="TemplateFrom.TemplateParameters"><span class="nx">TemplateParameters</span></span><span class="w"> </span><span class="p">[]</span><a href="#TemplateParameter"><span class="nx">TemplateParameter</span></a><span class="w"> </span><span class="s">`json:&#34;templateParameters,omitempty&#34;`</span><span class="w">
+</span><span class="w"></span><span class="p">}</span></pre>
+    <h4 id="TemplateFrom.DeepCopy">func (*TemplateFrom) DeepCopy</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#TemplateFrom"><span class="nx">TemplateFrom</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopy</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><a href="#TemplateFrom"><span class="nx">TemplateFrom</span></a></pre>
+  <p>DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new TemplateFrom.
+<h4 id="TemplateFrom.DeepCopyInto">func (*TemplateFrom) DeepCopyInto</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#TemplateFrom"><span class="nx">TemplateFrom</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyInto</span><span class="p">(</span><span class="nx">out</span><span class="w"> </span><span class="o">*</span><a href="#TemplateFrom"><span class="nx">TemplateFrom</span></a><span class="p">)</span></pre>
+  <p>DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+<h4 id="TemplateFrom.Render">func (*TemplateFrom) Render</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">tf</span><span class="w"> </span><span class="o">*</span><a href="#TemplateFrom"><span class="nx">TemplateFrom</span></a><span class="p">)</span><span class="w"> </span><span class="nf">Render</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><a href="https://pkg.go.dev/context"><span class="nx">context</span></a><span class="p">.</span><a href="https://pkg.go.dev/context#Context"><span class="nx">Context</span></a><span class="p">,</span><span class="w"> </span><span class="nx">client</span><span class="w"> </span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/client"><span class="nx">client</span></a><span class="p">.</span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/client#Client"><span class="nx">Client</span></a><span class="p">,</span><span class="w"> </span><span class="nx">namespace</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">)</span><span class="w"> </span><span class="p">(</span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">,</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#error"><span class="kt">error</span></a><span class="p">)</span></pre>
+  <h4 id="TemplateFrom.ResolveTemplate">func (*TemplateFrom) ResolveTemplate</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">p</span><span class="w"> </span><span class="o">*</span><a href="#TemplateFrom"><span class="nx">TemplateFrom</span></a><span class="p">)</span><span class="w"> </span><span class="nf">ResolveTemplate</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><a href="https://pkg.go.dev/context"><span class="nx">context</span></a><span class="p">.</span><a href="https://pkg.go.dev/context#Context"><span class="nx">Context</span></a><span class="p">,</span><span class="w"> </span><span class="nx">r</span><span class="w"> </span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/client"><span class="nx">client</span></a><span class="p">.</span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/client#Client"><span class="nx">Client</span></a><span class="p">,</span><span class="w"> </span><span class="nx">namespace</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">)</span><span class="w"> </span><span class="p">(</span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">,</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#error"><span class="kt">error</span></a><span class="p">)</span></pre>
+  <p>Gets the template string from either the Value or the ValueFrom field of the TemplateFrom struct.
+<h4 id="TemplateFrom.ResolveTemplateParameters">func (*TemplateFrom) ResolveTemplateParameters</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">p</span><span class="w"> </span><span class="o">*</span><a href="#TemplateFrom"><span class="nx">TemplateFrom</span></a><span class="p">)</span><span class="w"> </span><span class="nf">ResolveTemplateParameters</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><a href="https://pkg.go.dev/context"><span class="nx">context</span></a><span class="p">.</span><a href="https://pkg.go.dev/context#Context"><span class="nx">Context</span></a><span class="p">,</span><span class="w"> </span><span class="nx">r</span><span class="w"> </span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/client"><span class="nx">client</span></a><span class="p">.</span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/client#Client"><span class="nx">Client</span></a><span class="p">,</span><span class="w"> </span><span class="nx">namespace</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="kd">map</span><span class="p">[</span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">]</span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">,</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#error"><span class="kt">error</span></a><span class="p">)</span></pre>
+  <p>Resolves all template parameters into values the renderer can substitute into the template.
+<h3 id="TemplateParameter">type TemplateParameter</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">TemplateParameter</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">	</span><span id="TemplateParameter.Name"><span class="nx">Name</span></span><span class="w">                    </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="w"> </span><span class="s">`json:&#34;name&#34;`</span><span class="w">
+</span><span class="w">	</span><a href="#SecretConfigMapSelector"><span class="nx">SecretConfigMapSelector</span></a><span class="w"> </span><span class="s">`json:&#34;,inline,omitempty&#34;`</span><span class="w">
+</span><span class="w"></span><span class="p">}</span></pre>
+    <h4 id="TemplateParameter.DeepCopy">func (*TemplateParameter) DeepCopy</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#TemplateParameter"><span class="nx">TemplateParameter</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopy</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><a href="#TemplateParameter"><span class="nx">TemplateParameter</span></a></pre>
+  <p>DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new TemplateParameter.
+<h4 id="TemplateParameter.DeepCopyInto">func (*TemplateParameter) DeepCopyInto</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#TemplateParameter"><span class="nx">TemplateParameter</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyInto</span><span class="p">(</span><span class="nx">out</span><span class="w"> </span><span class="o">*</span><a href="#TemplateParameter"><span class="nx">TemplateParameter</span></a><span class="p">)</span></pre>
+  <p>DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+<h4 id="TemplateParameter.Resolve">func (*TemplateParameter) Resolve</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">p</span><span class="w"> </span><span class="o">*</span><a href="#TemplateParameter"><span class="nx">TemplateParameter</span></a><span class="p">)</span><span class="w"> </span><span class="nf">Resolve</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><a href="https://pkg.go.dev/context"><span class="nx">context</span></a><span class="p">.</span><a href="https://pkg.go.dev/context#Context"><span class="nx">Context</span></a><span class="p">,</span><span class="w"> </span><span class="nx">r</span><span class="w"> </span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/client"><span class="nx">client</span></a><span class="p">.</span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/client#Client"><span class="nx">Client</span></a><span class="p">,</span><span class="w"> </span><span class="nx">namespace</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">)</span><span class="w"> </span><span class="p">(</span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">,</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#error"><span class="kt">error</span></a><span class="p">)</span></pre>
+  <h3 id="ValueSource">type ValueSource</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">ValueSource</span><span class="w"> </span><span class="kd">struct</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">	</span><span class="c1">// Selects a key of a ConfigMap to populate the value.</span><span class="w">
+</span><span class="w">	</span><span class="c1">// +optional</span><span class="w">
+</span><span class="w">	</span><span id="ValueSource.ConfigMapKeyRef"><span class="nx">ConfigMapKeyRef</span></span><span class="w"> </span><span class="o">*</span><a href="https://pkg.go.dev/k8s.io/api/core/v1"><span class="nx">corev1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/api/core/v1#ConfigMapKeySelector"><span class="nx">ConfigMapKeySelector</span></a><span class="w"> </span><span class="s">`json:&#34;configMapKeyRef,omitempty&#34;`</span><span class="w">
+</span><span class="w">
+</span><span class="w">	</span><span class="c1">// Selects a key of a Secret to populate the value.</span><span class="w">
+</span><span class="w">	</span><span class="c1">// +optional</span><span class="w">
+</span><span class="w">	</span><span id="ValueSource.SecretKeyRef"><span class="nx">SecretKeyRef</span></span><span class="w"> </span><span class="o">*</span><a href="https://pkg.go.dev/k8s.io/api/core/v1"><span class="nx">corev1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/api/core/v1#SecretKeySelector"><span class="nx">SecretKeySelector</span></a><span class="w"> </span><span class="s">`json:&#34;secretKeyRef,omitempty&#34;`</span><span class="w">
+</span><span class="w"></span><span class="p">}</span></pre>
+    <p>+kubebuilder:validation:XValidation:rule=&quot;!(has(self.configMapKeyRef) &amp;&amp; has(self.secretKeyRef))&quot;,message=&quot;ConfigMapKeyRef and SecretKeyRef cannot be set simultaneously&quot;
+ValueSource is a limited representation containing only the fields used by
+this controller (ConfigMapKeyRef and SecretKeyRef).
+<h4 id="ValueSource.DeepCopy">func (*ValueSource) DeepCopy</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#ValueSource"><span class="nx">ValueSource</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopy</span><span class="p">()</span><span class="w"> </span><span class="o">*</span><a href="#ValueSource"><span class="nx">ValueSource</span></a></pre>
+  <p>DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new ValueSource.
+<h4 id="ValueSource.DeepCopyInto">func (*ValueSource) DeepCopyInto</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">in</span><span class="w"> </span><span class="o">*</span><a href="#ValueSource"><span class="nx">ValueSource</span></a><span class="p">)</span><span class="w"> </span><span class="nf">DeepCopyInto</span><span class="p">(</span><span class="nx">out</span><span class="w"> </span><span class="o">*</span><a href="#ValueSource"><span class="nx">ValueSource</span></a><span class="p">)</span></pre>
+  <p>DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+<h4 id="ValueSource.Resolve">func (ValueSource) Resolve</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><span class="nx">s</span><span class="w"> </span><a href="#ValueSource"><span class="nx">ValueSource</span></a><span class="p">)</span><span class="w"> </span><span class="nf">Resolve</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><a href="https://pkg.go.dev/context"><span class="nx">context</span></a><span class="p">.</span><a href="https://pkg.go.dev/context#Context"><span class="nx">Context</span></a><span class="p">,</span><span class="w"> </span><span class="nx">r</span><span class="w"> </span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/client"><span class="nx">client</span></a><span class="p">.</span><a href="https://pkg.go.dev/sigs.k8s.io/controller-runtime/pkg/client#Client"><span class="nx">Client</span></a><span class="p">,</span><span class="w"> </span><span class="nx">namespace</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">)</span><span class="w"> </span><span class="p">(</span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">,</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#error"><span class="kt">error</span></a><span class="p">)</span></pre>
+  
+  <footer class="footline">
+  </footer>
+</article>
+        </div>
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <a id="R-logo" class="R-default direction-column" href="../../../../../index.html">
+          <span class="logo-image default-animation" data-r-logo-variant="relearn-dark relearn-light">
+<img class="lazy figure-image" loading="lazy" src="../../../../../logo/chantico-dark.png" style="height: auto;width: auto;">
+          </span>
+        </a>
+        <search><form action="../../../../../search/index.html" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-fw fa-search"></i></button>
+            <label class="a11y-only" for="R-search-by">Search</label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-fw fa-times" title="Clear search"></i></button>
+          </div>
+        </form></search>
+      </div>
+      <div id="R-homelinks" class="default-animation homelinks">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="/index.html"><a class="padding" href="../../../../../"><i class="fa-fw fas fa-home"></i> Home</a></li>
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="" data-nav-id="/releases/index.html"><a class="padding" href="../../../../../releases/">Releases</a></li>
+            <li class="" data-nav-id="/how-tos/index.html"><a class="padding default-animation" href="../../../../../how-tos/">How to(s)</a><ul id="R-subsections-4b5edafe66bdd2f06bdf218336298eaa" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/roadmap/index.html"><a class="padding default-animation" href="../../../../../roadmap/">Roadmap</a><ul id="R-subsections-f939c3a1d667647bd0f79ce76e2fcdc8" class="collapsible-menu"></ul></li>
+            <li class="parent " data-nav-id="/technical/index.html"><a class="padding default-animation" href="../../../../../technical/">Technical documentation</a><ul id="R-subsections-89088df538d3ce442b836678a791ca12" class="collapsible-menu">
+            <li class="" data-nav-id="/technical/proposal/index.html"><a class="padding" href="../../../../../technical/proposal/">Technical proposal</a></li>
+            <li class="" data-nav-id="/technical/prometheus-operator/index.html"><a class="padding" href="../../../../../technical/prometheus-operator/">Prometheus Operator integration</a></li>
+            <li class="" data-nav-id="/technical/controller-architecture/index.html"><a class="padding" href="../../../../../technical/controller-architecture/">System architecture</a></li>
+            <li class="" data-nav-id="/technical/structure/index.html"><a class="padding" href="../../../../../technical/structure/">Repository structure</a></li>
+            <li class="alwaysopen " data-nav-id="/technical/custom-resources/index.html"><a class="padding default-animation" href="../../../../../technical/custom-resources/">Custom resources</a><ul id="R-subsections-93e54e41bdd6a24bbfeea3b4e9a64e5d" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/technical/coding-style-guidelines/index.html"><a class="padding" href="../../../../../technical/coding-style-guidelines/">Development &amp; Coding style guidelines</a></li>
+            <li class="" data-nav-id="/technical/dco-sign-off/index.html"><a class="padding" href="../../../../../technical/dco-sign-off/">Contributing with DCO sign-off</a></li>
+            <li class="parent alwaysopen " data-nav-id="/technical/api/index.html"><a class="padding default-animation" href="../../../../../technical/api/">Reference</a><ul id="R-subsections-078f3b7e24097a61cbbc3aca050ca491" class="collapsible-menu">
+            <li class="parent alwaysopen " data-nav-id="/technical/api/chantico/index.html"><a class="padding default-animation" href="../../../../../technical/api/chantico/">chantico</a><ul id="R-subsections-040aed06fbbf71f1e104acc3bd219617" class="collapsible-menu">
+            <li class="alwaysopen " data-nav-id="/technical/api/chantico/api/index.html"><a class="padding default-animation" href="../../../../../technical/api/chantico/api/">api</a><ul id="R-subsections-1865c78c2a2631b375a104336b360b06" class="collapsible-menu"></ul></li>
+            <li class="alwaysopen " data-nav-id="/technical/api/chantico/cmd/index.html"><a class="padding default-animation" href="../../../../../technical/api/chantico/cmd/">cmd</a><ul id="R-subsections-580668d0af623a88a7565a67f3e9f8a4" class="collapsible-menu"></ul></li>
+            <li class="alwaysopen " data-nav-id="/technical/api/chantico/dev/index.html"><a class="padding default-animation" href="../../../../../technical/api/chantico/dev/">dev</a><ul id="R-subsections-c2a1008e9ae6d0db9a42ffa36d75b2be" class="collapsible-menu"></ul></li>
+            <li class="parent alwaysopen " data-nav-id="/technical/api/chantico/internal/index.html"><a class="padding default-animation" href="../../../../../technical/api/chantico/internal/">internal</a><ul id="R-subsections-0738715c09100dbd284c41d711c19be3" class="collapsible-menu">
+            <li class="" data-nav-id="/technical/api/chantico/internal/configuration/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/configuration/">configuration</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/controller/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/controller/">controller</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/datacenterresource/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/datacenterresource/">datacenterresource</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/errors/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/errors/">errors</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/filestore/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/filestore/">filestore</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/images/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/images/">images</a></li>
+            <li class="active " data-nav-id="/technical/api/chantico/internal/k8s/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/k8s/">k8s</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/postmortem/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/postmortem/">log</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/measurementdevice/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/measurementdevice/">measurementdevice</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/physicalmeasurement/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/physicalmeasurement/">physicalmeasurement</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/snmp/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/snmp/">snmp</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/steps/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/steps/">steps</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/testutil/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/testutil/">testutil</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/volumes/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/volumes/">volumes</a></li>
+            <li class="alwaysopen " data-nav-id="/technical/api/chantico/internal/webapp/index.html"><a class="padding default-animation" href="../../../../../technical/api/chantico/internal/webapp/">webapp</a><ul id="R-subsections-93ea394143fe320b80275e9b875834c9" class="collapsible-menu"></ul></li></ul></li></ul></li></ul></li>
+            <li class="" data-nav-id="/technical/changelog/index.html"><a class="padding" href="../../../../../technical/changelog/">Changelog</a></li></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-variantswitcher">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-paint-brush"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <label class="a11y-only" for="R-select-variant">Theme</label>
+                  <select id="R-select-variant">
+                    <option id="R-select-variant-relearn-dark" value="relearn-dark" selected>Relearn Dark</option>
+                    <option id="R-select-variant-relearn-light" value="relearn-light">Relearn Light</option>
+                  </select>
+                </div>
+                <div class="clear"></div>
+              </div>
+              <script>window.relearn.markVariant();</script>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><p>Built with <a href="https://gohugo.io/" rel="external">Hugo</a> and <a href="https://mcshelby.github.io/hugo-theme-relearn/index.html" rel="external">Relearn</a>.</p>
+<p>Copyright 2025-2026 <a href="https://www.tno.nl/en/">TNO</a>. <a href="https://github.com/chantico-project/chantico">Chantico</a> is licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="license">Apache License, Version 2.0</a>. Published documentation is available under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license">CC-BY 4.0</a>.</p>
+</div>
+      </div>
+    </aside>
+    <script src="../../../../../js/perfect-scrollbar/perfect-scrollbar.min.js?1797239886" defer></script>
+    <script src="../../../../../js/theme.min.js?1797239886" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>How to(s) :: Chantico</title>
+    <link>/how-tos/index.html</link>
+    <description>How to(s) The files contained in this documentation starting with how-to-... are there to help the developers / users using chantico.&#xA;Here is an overview:&#xA;How to set-up the local development environment&#xA;How to install Chantico&#xA;How to run the mock snmp device&#xA;How to run the VM Attribution mock&#xA;How to register an SNMP device type</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>Copyright 2025-2026 TNO. Chantico is licensed under the &lt;a href=&#34;https://www.apache.org/licenses/LICENSE-2.0&#34;&gt;Apache License, Version 2.0&lt;/a&gt;. Published documentation is available under &lt;a href=&#34;https://creativecommons.org/licenses/by/4.0/deed.en&#34;&gt;CC-BY 4.0&lt;/a&gt;.</copyright>
+    <atom:link href="/how-tos/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How to set-up the local development environment</title>
+      <link>/how-tos/how-to-setup-the-local-development-environment/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/how-tos/how-to-setup-the-local-development-environment/index.html</guid>
+      <description>Prerequisites The development currently supports WSL2, MacOS and UNIX based environment.&#xA;It requires the following packages:&#xA;go version v1.24.13+ make version 4.3+ docker version v17.03+ kubectl version v1.11.3+ helm version 3.19+ Other useful binaries, such as kind, are versioned in the Makefile. These will be installed automatically when needed by the Makefile and are installed into the local &lt;root-project&gt;/bin folder.</description>
+    </item>
+    <item>
+      <title>How to install Chantico</title>
+      <link>/how-tos/how-to-install-chantico/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/how-tos/how-to-install-chantico/index.html</guid>
+      <description>Installation of Chantico from OCI Registry The easiest option to install Chantico into your k8s cluster is by using the helm package from the OCI Registry.&#xA;helm install chantico oci://ghcr.io/chantico-project/charts/chantico -n chantico --create-namespace # Latest version The command above installs the latest version of Chantico. See available chart versions. Also check out the releases or the changelog on the documentation website for the list of changes throughout the version history.</description>
+    </item>
+    <item>
+      <title>How to run the mock snmp device</title>
+      <link>/how-tos/how-to-run-the-mock-snmp-device/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/how-tos/how-to-run-the-mock-snmp-device/index.html</guid>
+      <description>The SNMP mock The SNMP mock is an UDP server mocking a device using SNMP with a mock MIB file (./dev/mibs/TNO-PDU-MIB.txt). It provides simulated energy values for the following metrics: tnoPduEnergyValue and tnoPduPowerValue. This file details how to set up the mock device, and how to subsequently run a demo with it including both the PhysicalMeasurement and MeasurementDevice custom resources. The development setup deploys two SNMP mock devices.</description>
+    </item>
+    <item>
+      <title>How to run the VM Attribution mock</title>
+      <link>/how-tos/how-to-run-the-mock-prometheus-exporter/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/how-tos/how-to-run-the-mock-prometheus-exporter/index.html</guid>
+      <description>The VM Attribution mock The VM Attribution mock simulates a hypervisor Prometheus exporter that reports which which fraction of a baremetal host’s usage is attributed to each of the virtual machines running on it. It serves a single metric on the /metrics endpoint:&#xA;vm_attribution_coefficient{name=&#34;prometheus-mock-bm-1&#34;,resource_consumer_id=&#34;/qemu.slice/120.scope&#34;} 0.1 The coefficients always sum to less than one, leaving part of the host usage unattributed to any VM (ie. system overhead).</description>
+    </item>
+    <item>
+      <title>How to register an SNMP device type</title>
+      <link>/how-tos/how-to-register-an-snmp-device-type/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/how-tos/how-to-register-an-snmp-device-type/index.html</guid>
+      <description>In the current setting, a type of device using SNMP is configured by uploading MIBs and defining a MeasurementDevice custom resource. The operator generates SNMP module config (snmp.yml) and triggers a reload of chantico-snmp. In our First use-case (see goal.md) this corresponds to the registerPDU phase.&#xA;Upload the MIBS: If you have created the cluster using the local development setup howto, you can use make cluster-mibs to copy all the MIB files in the dev/mibs folder into the persistent volume claim. Otherwise, browse to the filebrowser. Either use the port-forward from the kind-config (if you have a KinD cluster) or use the port-forward command: kubectl port-forward -n chantico deployment/chantico-filebrowser 18888:80 Login with (user: admin, password: admin) Upload your MIBS files in snmp/mibs Create the MeasurementDevice matching the required type of MeasurementDevice Create a measurement_device.yaml file. The SNMP authentication is provided through spec.authFrom, which reads it from a Secret (see Providing SNMP authentication section for other options):</description>
+    </item>
+    <item>
+      <title>How to register a physical snmp device</title>
+      <link>/how-tos/how-to-register-a-physical-snmp-device/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/how-tos/how-to-register-a-physical-snmp-device/index.html</guid>
+      <description>PhysicalMeasurement does not parse MIBs. It links a concrete device IP to an existing MeasurementDevice (SNMP module/auth definition) and creates a Prometheus Operator ScrapeConfig for it. Prometheus Operator applies the scrape config to Prometheus. In our First use-case (see goal.md) this corresponds to the createPDU1 and createPDU2 phases.&#xA;Ensure a matching MeasurementDevice exists (see how-to-register-an-snmp-device-type.md). Create the PhysicalMeasurement matching the required type of PhysicalMeasurement Create a physical_measurement.yaml file apiVersion: chantico-project.github.io/v1alpha1 kind: PhysicalMeasurement metadata: labels: app.kubernetes.io/name: chantico app.kubernetes.io/managed-by: kustomize name: physicalmeasurement-pdu1-out namespace: chantico spec: ip: 10.5.1.1 measurementDevice: schleifenbauer-out # This has to be a currently valid MeasurementDevice name Apply the yaml file kubectl apply -f physical_measurement.yaml Verify the new device setting Check that a ScrapeConfig was created with the same name as the PhysicalMeasurement kubectl get scrapeconfig -n chantico physicalmeasurement-pdu1-out Port-forward Prometheus kubectl port-forward -n chantico svc/chantico-prometheus 9090:9090 Check the targets at http://localhost:9090/targets. It can take a few seconds for Prometheus Operator to apply the new scrape config. If you are using the local development setup with kind, Prometheus is forwarded to localhost:19090 instead. Deleting the PhysicalMeasurement also deletes its ScrapeConfig.</description>
+    </item>
+    <item>
+      <title>How to register data center resources</title>
+      <link>/how-tos/how-to-register-data-center-resources/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/how-tos/how-to-register-data-center-resources/index.html</guid>
+      <description>In Chantico, one of the custom resources that can be provided is the data center resource. This resource defines which equipment and customer-facing services live in your cloud, such as PDUs, bare metals and VMs. The resource defines metrics that are usable to monitor the resource, and coefficients that can be used to calculate the resource’s share in energy consumption measured by other metrics.&#xA;The data center resource also defines relationships with parent devices. A bare metal server can be connected to one or more PDUs, for example, and PDUs may have multiple dependent bare metals. Together, this forms a resource graph.</description>
+    </item>
+    <item>
+      <title>How to attribute energy to a virtual machine</title>
+      <link>/how-tos/how-to-attribute-energy-to-a-virtual-machine/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/how-tos/how-to-attribute-energy-to-a-virtual-machine/index.html</guid>
+      <description>This guide describes one way to attribute a bare-metal server’s measured energy to the virtual machines (VMs) running on it. Alumet collects host and cgroup-related measurements and exposes them in Prometheus format. Chantico scrapes those metrics and uses a coefficient on each VM’s relationship to its host to calculate the VM’s share.&#xA;This setup assumes that Chantico and Prometheus are already running, and that the bare-metal server and its upstream energy measurement (for example, a PDU) are represented in Chantico. For information about defining resources and relationships, see the how to register data center resources.</description>
+    </item>
+    <item>
+      <title>How to run the webapp</title>
+      <link>/how-tos/how-to-run-webapp/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/how-tos/how-to-run-webapp/index.html</guid>
+      <description>Webapp Chantico provides a webapp that visualizes the parent-child relationships of DataCenterResource objects. It requires access to a Kubernetes cluster that contains the CRD DataCenterResource.&#xA;Run the webapp from the Helm chart The Helm chart does not deploy the webapp by default. Enable it when installing Chantico:</description>
+    </item>
+    <item>
+      <title>How to run a stress test</title>
+      <link>/how-tos/how-to-run-a-stress-test/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/how-tos/how-to-run-a-stress-test/index.html</guid>
+      <description>Stress test overview Generated custom resources The stress test generates three types of custom resources in a hierarchical structure:&#xA;MeasurementDevices MeasurementDevices are generated by parsing a SNMP MIB file to extract available object identifiers (walks). Each MeasurementDevice is assigned a random subset of these walks and configured with SNMP v2 community-based authentication. The number of devices created is controlled by the --measurement-devices flag (default: 2).</description>
+    </item>
+    <item>
+      <title>How to create new custom resource definitions</title>
+      <link>/how-tos/how-to-create-new-custom-resource-definitions/index.html</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>/how-tos/how-to-create-new-custom-resource-definitions/index.html</guid>
+      <description>Note This guide is intended for developers who want to extend Chantico itself. Users who only install or configure Chantico can skip it.&#xA;This guide describes how to add a new Kubernetes custom resource definition (CRD) to Chantico using Kubebuilder.&#xA;Relevant resources (this documentation may be outdated, so check the links for the latest information):&#xA;Kubebuilder: Adding a new API Go Operator SDK Tutorial: Crate a new API and Controller Prerequisites Install kubebuilder:</description>
+    </item>
+  </channel>
+</rss>

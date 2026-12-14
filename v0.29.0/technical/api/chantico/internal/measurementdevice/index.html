@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.164.0">
+    <meta name="generator" content="Relearn 9.0.3+36307e4ed23582638ab689240ac7b427217803ee">
+    <meta name="description" content="package measurementdevice import &#34;chantico/internal/measurementdevice&#34; Index Constantsfunc BuildGeneratorJob(measurementDevice *chantico.MeasurementDevice) (*batchv1.Job, error) func GeneratorConfigMapName(deviceName string) string func GeneratorOutputDir(device *chantico.MeasurementDevice) string func GeneratorOutputPath(device *chantico.MeasurementDevice) string func SnmpFragmentConfigMapName(deviceName string) string type GeneratorJobBuilder type SNMPGeneratorJobBuilder func (SNMPGeneratorJobBuilder) BuildJob(device *chantico.MeasurementDevice) (*batchv1.Job, error) Constants const ( GenerationAnnotation = &#34;chantico-project.github.io/generation&#34; GeneratorOutputAnnotation = &#34;chantico-project.github.io/generator-output&#34; ConfigHashAnnotation = &#34;chantico-project.github.io/config-hash&#34; SnmpFragmentLabel = &#34;chantico-project.github.io/snmp-fragment&#34; ) const ( GeneratorSubDir = &#34;snmp/generators/&#34; GeneratorOutputSubDir = &#34;snmp/output/&#34; MibsSubDir = &#34;snmp/mibs/&#34; ) Subdirectories under the chantico data volume. const ( GeneratorTemplate = &#34;%s-generator&#34; SnmpTemplate = &#34;%s-snmp&#34; MergedConfigMapName = &#34;chantico-snmp-config&#34; GeneratorConfigKey = &#34;generator.yml&#34; SnmpConfigKey = &#34;snmp.yml&#34; ) ConfigMap names and keys. The merged ConfigMap lives in the namespace of the controller. Functions func BuildGeneratorJob func BuildGeneratorJob(measurementDevice *chantico.MeasurementDevice) (*batchv1.Job, error) BuildGeneratorJob builds a Job that writes SNMP configuration to the shared volume. func GeneratorConfigMapName func GeneratorConfigMapName(deviceName string) string func GeneratorOutputDir func GeneratorOutputDir(device *chantico.MeasurementDevice) string GeneratorOutputDir isolates a device&#39;s generated files on the shared volume. func GeneratorOutputPath func GeneratorOutputPath(device *chantico.MeasurementDevice) string GeneratorOutputPath identifies the output for one device generation. func SnmpFragmentConfigMapName func SnmpFragmentConfigMapName(deviceName string) string Types type GeneratorJobBuilder type GeneratorJobBuilder interface { BuildJob(device *chantico.MeasurementDevice) (*batchv1.Job, error) } GeneratorJobBuilder constructs the desired SNMP generator Job without applying it. type SNMPGeneratorJobBuilder type SNMPGeneratorJobBuilder struct{} SNMPGeneratorJobBuilder builds generator Jobs that use the shared volume. func (SNMPGeneratorJobBuilder) BuildJob func (SNMPGeneratorJobBuilder) BuildJob(device *chantico.MeasurementDevice) (*batchv1.Job, error) BuildJob returns the desired Job for a measurement device.">
+    <meta name="author" content="TNO">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="measurementdevice :: Chantico">
+    <meta name="twitter:description" content="package measurementdevice import &#34;chantico/internal/measurementdevice&#34; Index Constantsfunc BuildGeneratorJob(measurementDevice *chantico.MeasurementDevice) (*batchv1.Job, error) func GeneratorConfigMapName(deviceName string) string func GeneratorOutputDir(device *chantico.MeasurementDevice) string func GeneratorOutputPath(device *chantico.MeasurementDevice) string func SnmpFragmentConfigMapName(deviceName string) string type GeneratorJobBuilder type SNMPGeneratorJobBuilder func (SNMPGeneratorJobBuilder) BuildJob(device *chantico.MeasurementDevice) (*batchv1.Job, error) Constants const ( GenerationAnnotation = &#34;chantico-project.github.io/generation&#34; GeneratorOutputAnnotation = &#34;chantico-project.github.io/generator-output&#34; ConfigHashAnnotation = &#34;chantico-project.github.io/config-hash&#34; SnmpFragmentLabel = &#34;chantico-project.github.io/snmp-fragment&#34; ) const ( GeneratorSubDir = &#34;snmp/generators/&#34; GeneratorOutputSubDir = &#34;snmp/output/&#34; MibsSubDir = &#34;snmp/mibs/&#34; ) Subdirectories under the chantico data volume. const ( GeneratorTemplate = &#34;%s-generator&#34; SnmpTemplate = &#34;%s-snmp&#34; MergedConfigMapName = &#34;chantico-snmp-config&#34; GeneratorConfigKey = &#34;generator.yml&#34; SnmpConfigKey = &#34;snmp.yml&#34; ) ConfigMap names and keys. The merged ConfigMap lives in the namespace of the controller. Functions func BuildGeneratorJob func BuildGeneratorJob(measurementDevice *chantico.MeasurementDevice) (*batchv1.Job, error) BuildGeneratorJob builds a Job that writes SNMP configuration to the shared volume. func GeneratorConfigMapName func GeneratorConfigMapName(deviceName string) string func GeneratorOutputDir func GeneratorOutputDir(device *chantico.MeasurementDevice) string GeneratorOutputDir isolates a device&#39;s generated files on the shared volume. func GeneratorOutputPath func GeneratorOutputPath(device *chantico.MeasurementDevice) string GeneratorOutputPath identifies the output for one device generation. func SnmpFragmentConfigMapName func SnmpFragmentConfigMapName(deviceName string) string Types type GeneratorJobBuilder type GeneratorJobBuilder interface { BuildJob(device *chantico.MeasurementDevice) (*batchv1.Job, error) } GeneratorJobBuilder constructs the desired SNMP generator Job without applying it. type SNMPGeneratorJobBuilder type SNMPGeneratorJobBuilder struct{} SNMPGeneratorJobBuilder builds generator Jobs that use the shared volume. func (SNMPGeneratorJobBuilder) BuildJob func (SNMPGeneratorJobBuilder) BuildJob(device *chantico.MeasurementDevice) (*batchv1.Job, error) BuildJob returns the desired Job for a measurement device.">
+    <meta property="og:url" content="/technical/api/chantico/internal/measurementdevice/index.html">
+    <meta property="og:site_name" content="Chantico">
+    <meta property="og:title" content="measurementdevice :: Chantico">
+    <meta property="og:description" content="package measurementdevice import &#34;chantico/internal/measurementdevice&#34; Index Constantsfunc BuildGeneratorJob(measurementDevice *chantico.MeasurementDevice) (*batchv1.Job, error) func GeneratorConfigMapName(deviceName string) string func GeneratorOutputDir(device *chantico.MeasurementDevice) string func GeneratorOutputPath(device *chantico.MeasurementDevice) string func SnmpFragmentConfigMapName(deviceName string) string type GeneratorJobBuilder type SNMPGeneratorJobBuilder func (SNMPGeneratorJobBuilder) BuildJob(device *chantico.MeasurementDevice) (*batchv1.Job, error) Constants const ( GenerationAnnotation = &#34;chantico-project.github.io/generation&#34; GeneratorOutputAnnotation = &#34;chantico-project.github.io/generator-output&#34; ConfigHashAnnotation = &#34;chantico-project.github.io/config-hash&#34; SnmpFragmentLabel = &#34;chantico-project.github.io/snmp-fragment&#34; ) const ( GeneratorSubDir = &#34;snmp/generators/&#34; GeneratorOutputSubDir = &#34;snmp/output/&#34; MibsSubDir = &#34;snmp/mibs/&#34; ) Subdirectories under the chantico data volume. const ( GeneratorTemplate = &#34;%s-generator&#34; SnmpTemplate = &#34;%s-snmp&#34; MergedConfigMapName = &#34;chantico-snmp-config&#34; GeneratorConfigKey = &#34;generator.yml&#34; SnmpConfigKey = &#34;snmp.yml&#34; ) ConfigMap names and keys. The merged ConfigMap lives in the namespace of the controller. Functions func BuildGeneratorJob func BuildGeneratorJob(measurementDevice *chantico.MeasurementDevice) (*batchv1.Job, error) BuildGeneratorJob builds a Job that writes SNMP configuration to the shared volume. func GeneratorConfigMapName func GeneratorConfigMapName(deviceName string) string func GeneratorOutputDir func GeneratorOutputDir(device *chantico.MeasurementDevice) string GeneratorOutputDir isolates a device&#39;s generated files on the shared volume. func GeneratorOutputPath func GeneratorOutputPath(device *chantico.MeasurementDevice) string GeneratorOutputPath identifies the output for one device generation. func SnmpFragmentConfigMapName func SnmpFragmentConfigMapName(deviceName string) string Types type GeneratorJobBuilder type GeneratorJobBuilder interface { BuildJob(device *chantico.MeasurementDevice) (*batchv1.Job, error) } GeneratorJobBuilder constructs the desired SNMP generator Job without applying it. type SNMPGeneratorJobBuilder type SNMPGeneratorJobBuilder struct{} SNMPGeneratorJobBuilder builds generator Jobs that use the shared volume. func (SNMPGeneratorJobBuilder) BuildJob func (SNMPGeneratorJobBuilder) BuildJob(device *chantico.MeasurementDevice) (*batchv1.Job, error) BuildJob returns the desired Job for a measurement device.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="website">
+    <meta itemprop="name" content="measurementdevice :: Chantico">
+    <meta itemprop="description" content="package measurementdevice import &#34;chantico/internal/measurementdevice&#34; Index Constantsfunc BuildGeneratorJob(measurementDevice *chantico.MeasurementDevice) (*batchv1.Job, error) func GeneratorConfigMapName(deviceName string) string func GeneratorOutputDir(device *chantico.MeasurementDevice) string func GeneratorOutputPath(device *chantico.MeasurementDevice) string func SnmpFragmentConfigMapName(deviceName string) string type GeneratorJobBuilder type SNMPGeneratorJobBuilder func (SNMPGeneratorJobBuilder) BuildJob(device *chantico.MeasurementDevice) (*batchv1.Job, error) Constants const ( GenerationAnnotation = &#34;chantico-project.github.io/generation&#34; GeneratorOutputAnnotation = &#34;chantico-project.github.io/generator-output&#34; ConfigHashAnnotation = &#34;chantico-project.github.io/config-hash&#34; SnmpFragmentLabel = &#34;chantico-project.github.io/snmp-fragment&#34; ) const ( GeneratorSubDir = &#34;snmp/generators/&#34; GeneratorOutputSubDir = &#34;snmp/output/&#34; MibsSubDir = &#34;snmp/mibs/&#34; ) Subdirectories under the chantico data volume. const ( GeneratorTemplate = &#34;%s-generator&#34; SnmpTemplate = &#34;%s-snmp&#34; MergedConfigMapName = &#34;chantico-snmp-config&#34; GeneratorConfigKey = &#34;generator.yml&#34; SnmpConfigKey = &#34;snmp.yml&#34; ) ConfigMap names and keys. The merged ConfigMap lives in the namespace of the controller. Functions func BuildGeneratorJob func BuildGeneratorJob(measurementDevice *chantico.MeasurementDevice) (*batchv1.Job, error) BuildGeneratorJob builds a Job that writes SNMP configuration to the shared volume. func GeneratorConfigMapName func GeneratorConfigMapName(deviceName string) string func GeneratorOutputDir func GeneratorOutputDir(device *chantico.MeasurementDevice) string GeneratorOutputDir isolates a device&#39;s generated files on the shared volume. func GeneratorOutputPath func GeneratorOutputPath(device *chantico.MeasurementDevice) string GeneratorOutputPath identifies the output for one device generation. func SnmpFragmentConfigMapName func SnmpFragmentConfigMapName(deviceName string) string Types type GeneratorJobBuilder type GeneratorJobBuilder interface { BuildJob(device *chantico.MeasurementDevice) (*batchv1.Job, error) } GeneratorJobBuilder constructs the desired SNMP generator Job without applying it. type SNMPGeneratorJobBuilder type SNMPGeneratorJobBuilder struct{} SNMPGeneratorJobBuilder builds generator Jobs that use the shared volume. func (SNMPGeneratorJobBuilder) BuildJob func (SNMPGeneratorJobBuilder) BuildJob(device *chantico.MeasurementDevice) (*batchv1.Job, error) BuildJob returns the desired Job for a measurement device.">
+    <meta itemprop="wordCount" content="218">
+    <title>measurementdevice :: Chantico</title>
+    <link href="../../../../../technical/api/chantico/internal/measurementdevice/index.xml" rel="alternate" type="application/rss+xml" title="measurementdevice :: Chantico">
+    <link href="../../../../../images/favicon.png?1797239895" rel="icon" type="image/png">
+    <link href="../../../../../css/auto-complete/auto-complete.min.css?1797239895" rel="stylesheet">
+    <script src="../../../../../js/auto-complete/auto-complete.min.js?1797239895" defer></script>
+    <script src="../../../../../js/search-lunr.min.js?1797239895" defer></script>
+    <script src="../../../../../js/search.min.js?1797239895" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="../../../../../searchindex.en.js?1797239895";
+    </script>
+    <script src="../../../../../js/lunr/lunr.min.js?1797239895" defer></script>
+    <script src="../../../../../js/lunr/lunr.stemmer.support.min.js?1797239895" defer></script>
+    <script src="../../../../../js/lunr/lunr.multi.min.js?1797239895" defer></script>
+    <script src="../../../../../js/lunr/lunr.en.min.js?1797239895" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="../../../../../fonts/fontawesome/css/all.min.css?1797239895" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../../../../fonts/fontawesome/css/all.min.css?1797239895" rel="stylesheet"></noscript>
+    <link href="../../../../../css/perfect-scrollbar/perfect-scrollbar.min.css?1797239895" rel="stylesheet">
+    <link href="../../../../../css/theme.min.css?1797239895" rel="stylesheet">
+    <link href="../../../../../css/format-html.min.css?1797239895" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = `.min`;
+      window.relearn.path='\/technical\/api\/chantico\/internal\/measurementdevice\/index.html';
+      window.relearn.relBasePath='..\/..\/..\/..\/..';
+      window.relearn.relBaseUri='..\/..\/..\/..\/..';
+      window.relearn.absBaseUri='';
+      window.relearn.disableInlineCopyToClipboard=true;
+      window.relearn.enableBlockCodeWrap=true;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'relearn-dark', 'relearn-light' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="../../../../../css/custom.css?1797239895" rel="stylesheet">
+  </head>
+  <body class="mobile-support html" data-origin="/technical/api/chantico/internal/measurementdevice/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper"> 
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../../../index.html"><span itemprop="name"> </span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../../../technical/index.html"><span itemprop="name">Technical documentation</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../../../technical/api/index.html"><span itemprop="name">Reference</span></a><meta itemprop="position" content="3">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../../../technical/api/chantico/index.html"><span itemprop="name">chantico</span></a><meta itemprop="position" content="4">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../../../../technical/api/chantico/internal/index.html"><span itemprop="name">internal</span></a><meta itemprop="position" content="5">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">measurementdevice</span><meta itemprop="position" content="6"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../../../../technical/api/chantico/internal/postmortem/" title="log (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../../../../technical/api/chantico/internal/physicalmeasurement/" title="physicalmeasurement (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable docs" tabindex="-1">
+        <div class="flex-block-wrapper">
+<article class="default">
+  <header class="headline">
+  </header>
+
+<h1 id="measurementdevice">measurementdevice</h1>
+
+
+<h2 id="pkg-overview">package measurementdevice</h2>
+<pre class="chroma"><span class="kn">import</span><span class="w"> </span><span class="s">&#34;chantico/internal/measurementdevice&#34;</span></pre>
+<h3 id="pkg-index">Index</h3>
+<ul>
+  <li><a href="#pkg-constants">Constants</a></li><li><a href="#BuildGeneratorJob">func BuildGeneratorJob(measurementDevice *chantico.MeasurementDevice) (*batchv1.Job, error)</a></li>
+  <li><a href="#GeneratorConfigMapName">func GeneratorConfigMapName(deviceName string) string</a></li>
+  <li><a href="#GeneratorOutputDir">func GeneratorOutputDir(device *chantico.MeasurementDevice) string</a></li>
+  <li><a href="#GeneratorOutputPath">func GeneratorOutputPath(device *chantico.MeasurementDevice) string</a></li>
+  <li><a href="#SnmpFragmentConfigMapName">func SnmpFragmentConfigMapName(deviceName string) string</a></li>
+  <li>
+      <a href="#GeneratorJobBuilder">type GeneratorJobBuilder</a>
+      </li>
+  <li>
+      <a href="#SNMPGeneratorJobBuilder">type SNMPGeneratorJobBuilder</a>
+      <ul>
+          <li><a href="#SNMPGeneratorJobBuilder.BuildJob">func (SNMPGeneratorJobBuilder) BuildJob(device *chantico.MeasurementDevice) (*batchv1.Job, error)</a></li>
+          </ul>
+      </li>
+  </ul><h3 id="pkg-constants">Constants</h3>
+  <pre class="chroma"><span class="kd">const</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">	</span><span id="GenerationAnnotation"><span class="nx">GenerationAnnotation</span></span><span class="w">      </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;chantico-project.github.io/generation&#34;</span><span class="w">
+</span><span class="w">	</span><span id="GeneratorOutputAnnotation"><span class="nx">GeneratorOutputAnnotation</span></span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;chantico-project.github.io/generator-output&#34;</span><span class="w">
+</span><span class="w">	</span><span id="ConfigHashAnnotation"><span class="nx">ConfigHashAnnotation</span></span><span class="w">      </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;chantico-project.github.io/config-hash&#34;</span><span class="w">
+</span><span class="w">	</span><span id="SnmpFragmentLabel"><span class="nx">SnmpFragmentLabel</span></span><span class="w">         </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;chantico-project.github.io/snmp-fragment&#34;</span><span class="w">
+</span><span class="w"></span><span class="p">)</span></pre>
+  <pre class="chroma"><span class="kd">const</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">	</span><span id="GeneratorSubDir"><span class="nx">GeneratorSubDir</span></span><span class="w">       </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;snmp/generators/&#34;</span><span class="w">
+</span><span class="w">	</span><span id="GeneratorOutputSubDir"><span class="nx">GeneratorOutputSubDir</span></span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;snmp/output/&#34;</span><span class="w">
+</span><span class="w">	</span><span id="MibsSubDir"><span class="nx">MibsSubDir</span></span><span class="w">            </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;snmp/mibs/&#34;</span><span class="w">
+</span><span class="w"></span><span class="p">)</span></pre>
+  <p>Subdirectories under the chantico data volume.
+<pre class="chroma"><span class="kd">const</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span><span class="w">	</span><span id="GeneratorTemplate"><span class="nx">GeneratorTemplate</span></span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;%s-generator&#34;</span><span class="w">
+</span><span class="w">	</span><span id="SnmpTemplate"><span class="nx">SnmpTemplate</span></span><span class="w">      </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;%s-snmp&#34;</span><span class="w">
+</span><span class="w">
+</span><span class="w">	</span><span id="MergedConfigMapName"><span class="nx">MergedConfigMapName</span></span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;chantico-snmp-config&#34;</span><span class="w">
+</span><span class="w">
+</span><span class="w">	</span><span id="GeneratorConfigKey"><span class="nx">GeneratorConfigKey</span></span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;generator.yml&#34;</span><span class="w">
+</span><span class="w">	</span><span id="SnmpConfigKey"><span class="nx">SnmpConfigKey</span></span><span class="w">      </span><span class="p">=</span><span class="w"> </span><span class="s">&#34;snmp.yml&#34;</span><span class="w">
+</span><span class="w"></span><span class="p">)</span></pre>
+  <p>ConfigMap names and keys. The merged ConfigMap lives in the namespace of the controller.
+<h3 id="pkg-functions">Functions</h3>
+  <h3 id="BuildGeneratorJob">func BuildGeneratorJob</h3>
+    <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="nf">BuildGeneratorJob</span><span class="p">(</span><span class="nx">measurementDevice</span><span class="w"> </span><span class="o">*</span><a href="../../api/v1alpha1/"><span class="nx">chantico</span></a><span class="p">.</span><a href="../../api/v1alpha1/#MeasurementDevice"><span class="nx">MeasurementDevice</span></a><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><a href="https://pkg.go.dev/k8s.io/api/batch/v1"><span class="nx">batchv1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/api/batch/v1#Job"><span class="nx">Job</span></a><span class="p">,</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#error"><span class="kt">error</span></a><span class="p">)</span></pre>
+    <p>BuildGeneratorJob builds a Job that writes SNMP configuration to the shared volume.
+<h3 id="GeneratorConfigMapName">func GeneratorConfigMapName</h3>
+    <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="nf">GeneratorConfigMapName</span><span class="p">(</span><span class="nx">deviceName</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">)</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a></pre>
+    <h3 id="GeneratorOutputDir">func GeneratorOutputDir</h3>
+    <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="nf">GeneratorOutputDir</span><span class="p">(</span><span class="nx">device</span><span class="w"> </span><span class="o">*</span><a href="../../api/v1alpha1/"><span class="nx">chantico</span></a><span class="p">.</span><a href="../../api/v1alpha1/#MeasurementDevice"><span class="nx">MeasurementDevice</span></a><span class="p">)</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a></pre>
+    <p>GeneratorOutputDir isolates a device&apos;s generated files on the shared volume.
+<h3 id="GeneratorOutputPath">func GeneratorOutputPath</h3>
+    <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="nf">GeneratorOutputPath</span><span class="p">(</span><span class="nx">device</span><span class="w"> </span><span class="o">*</span><a href="../../api/v1alpha1/"><span class="nx">chantico</span></a><span class="p">.</span><a href="../../api/v1alpha1/#MeasurementDevice"><span class="nx">MeasurementDevice</span></a><span class="p">)</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a></pre>
+    <p>GeneratorOutputPath identifies the output for one device generation.
+<h3 id="SnmpFragmentConfigMapName">func SnmpFragmentConfigMapName</h3>
+    <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="nf">SnmpFragmentConfigMapName</span><span class="p">(</span><span class="nx">deviceName</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a><span class="p">)</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#string"><span class="kt">string</span></a></pre>
+    <h3 id="pkg-types">Types</h3>
+  <h3 id="GeneratorJobBuilder">type GeneratorJobBuilder</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">GeneratorJobBuilder</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span><span class="w">	</span><span id="GeneratorJobBuilder.BuildJob"><span class="nf">BuildJob</span></span><span class="p">(</span><span class="nx">device</span><span class="w"> </span><span class="o">*</span><a href="../../api/v1alpha1/"><span class="nx">chantico</span></a><span class="p">.</span><a href="../../api/v1alpha1/#MeasurementDevice"><span class="nx">MeasurementDevice</span></a><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><a href="https://pkg.go.dev/k8s.io/api/batch/v1"><span class="nx">batchv1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/api/batch/v1#Job"><span class="nx">Job</span></a><span class="p">,</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#error"><span class="kt">error</span></a><span class="p">)</span><span class="w">
+</span><span class="w"></span><span class="p">}</span></pre>
+    <p>GeneratorJobBuilder constructs the desired SNMP generator Job without applying it.
+<h3 id="SNMPGeneratorJobBuilder">type SNMPGeneratorJobBuilder</h3>
+    <pre class="chroma"><span class="kd">type</span><span class="w"> </span><span class="nx">SNMPGeneratorJobBuilder</span><span class="w"> </span><span class="kd">struct</span><span class="p">{}</span></pre>
+    <p>SNMPGeneratorJobBuilder builds generator Jobs that use the shared volume.
+<h4 id="SNMPGeneratorJobBuilder.BuildJob">func (SNMPGeneratorJobBuilder) BuildJob</h4>
+  <pre class="chroma"><span class="kd">func</span><span class="w"> </span><span class="p">(</span><a href="#SNMPGeneratorJobBuilder"><span class="nx">SNMPGeneratorJobBuilder</span></a><span class="p">)</span><span class="w"> </span><span class="nf">BuildJob</span><span class="p">(</span><span class="nx">device</span><span class="w"> </span><span class="o">*</span><a href="../../api/v1alpha1/"><span class="nx">chantico</span></a><span class="p">.</span><a href="../../api/v1alpha1/#MeasurementDevice"><span class="nx">MeasurementDevice</span></a><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><a href="https://pkg.go.dev/k8s.io/api/batch/v1"><span class="nx">batchv1</span></a><span class="p">.</span><a href="https://pkg.go.dev/k8s.io/api/batch/v1#Job"><span class="nx">Job</span></a><span class="p">,</span><span class="w"> </span><a href="https://pkg.go.dev/builtin#error"><span class="kt">error</span></a><span class="p">)</span></pre>
+  <p>BuildJob returns the desired Job for a measurement device.
+
+  <footer class="footline">
+  </footer>
+</article>
+        </div>
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <a id="R-logo" class="R-default direction-column" href="../../../../../index.html">
+          <span class="logo-image default-animation" data-r-logo-variant="relearn-dark relearn-light">
+<img class="lazy figure-image" loading="lazy" src="../../../../../logo/chantico-dark.png" style="height: auto;width: auto;">
+          </span>
+        </a>
+        <search><form action="../../../../../search/index.html" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-fw fa-search"></i></button>
+            <label class="a11y-only" for="R-search-by">Search</label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-fw fa-times" title="Clear search"></i></button>
+          </div>
+        </form></search>
+      </div>
+      <div id="R-homelinks" class="default-animation homelinks">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="/index.html"><a class="padding" href="../../../../../"><i class="fa-fw fas fa-home"></i> Home</a></li>
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="" data-nav-id="/releases/index.html"><a class="padding" href="../../../../../releases/">Releases</a></li>
+            <li class="" data-nav-id="/how-tos/index.html"><a class="padding default-animation" href="../../../../../how-tos/">How to(s)</a><ul id="R-subsections-4b5edafe66bdd2f06bdf218336298eaa" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/roadmap/index.html"><a class="padding default-animation" href="../../../../../roadmap/">Roadmap</a><ul id="R-subsections-f939c3a1d667647bd0f79ce76e2fcdc8" class="collapsible-menu"></ul></li>
+            <li class="parent " data-nav-id="/technical/index.html"><a class="padding default-animation" href="../../../../../technical/">Technical documentation</a><ul id="R-subsections-89088df538d3ce442b836678a791ca12" class="collapsible-menu">
+            <li class="" data-nav-id="/technical/proposal/index.html"><a class="padding" href="../../../../../technical/proposal/">Technical proposal</a></li>
+            <li class="" data-nav-id="/technical/prometheus-operator/index.html"><a class="padding" href="../../../../../technical/prometheus-operator/">Prometheus Operator integration</a></li>
+            <li class="" data-nav-id="/technical/controller-architecture/index.html"><a class="padding" href="../../../../../technical/controller-architecture/">System architecture</a></li>
+            <li class="" data-nav-id="/technical/structure/index.html"><a class="padding" href="../../../../../technical/structure/">Repository structure</a></li>
+            <li class="alwaysopen " data-nav-id="/technical/custom-resources/index.html"><a class="padding default-animation" href="../../../../../technical/custom-resources/">Custom resources</a><ul id="R-subsections-93e54e41bdd6a24bbfeea3b4e9a64e5d" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/technical/coding-style-guidelines/index.html"><a class="padding" href="../../../../../technical/coding-style-guidelines/">Development &amp; Coding style guidelines</a></li>
+            <li class="" data-nav-id="/technical/dco-sign-off/index.html"><a class="padding" href="../../../../../technical/dco-sign-off/">Contributing with DCO sign-off</a></li>
+            <li class="parent alwaysopen " data-nav-id="/technical/api/index.html"><a class="padding default-animation" href="../../../../../technical/api/">Reference</a><ul id="R-subsections-078f3b7e24097a61cbbc3aca050ca491" class="collapsible-menu">
+            <li class="parent alwaysopen " data-nav-id="/technical/api/chantico/index.html"><a class="padding default-animation" href="../../../../../technical/api/chantico/">chantico</a><ul id="R-subsections-040aed06fbbf71f1e104acc3bd219617" class="collapsible-menu">
+            <li class="alwaysopen " data-nav-id="/technical/api/chantico/api/index.html"><a class="padding default-animation" href="../../../../../technical/api/chantico/api/">api</a><ul id="R-subsections-1865c78c2a2631b375a104336b360b06" class="collapsible-menu"></ul></li>
+            <li class="alwaysopen " data-nav-id="/technical/api/chantico/cmd/index.html"><a class="padding default-animation" href="../../../../../technical/api/chantico/cmd/">cmd</a><ul id="R-subsections-580668d0af623a88a7565a67f3e9f8a4" class="collapsible-menu"></ul></li>
+            <li class="alwaysopen " data-nav-id="/technical/api/chantico/dev/index.html"><a class="padding default-animation" href="../../../../../technical/api/chantico/dev/">dev</a><ul id="R-subsections-c2a1008e9ae6d0db9a42ffa36d75b2be" class="collapsible-menu"></ul></li>
+            <li class="parent alwaysopen " data-nav-id="/technical/api/chantico/internal/index.html"><a class="padding default-animation" href="../../../../../technical/api/chantico/internal/">internal</a><ul id="R-subsections-0738715c09100dbd284c41d711c19be3" class="collapsible-menu">
+            <li class="" data-nav-id="/technical/api/chantico/internal/configuration/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/configuration/">configuration</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/controller/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/controller/">controller</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/datacenterresource/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/datacenterresource/">datacenterresource</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/errors/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/errors/">errors</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/filestore/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/filestore/">filestore</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/images/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/images/">images</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/k8s/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/k8s/">k8s</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/postmortem/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/postmortem/">log</a></li>
+            <li class="active " data-nav-id="/technical/api/chantico/internal/measurementdevice/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/measurementdevice/">measurementdevice</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/physicalmeasurement/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/physicalmeasurement/">physicalmeasurement</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/snmp/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/snmp/">snmp</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/steps/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/steps/">steps</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/testutil/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/testutil/">testutil</a></li>
+            <li class="" data-nav-id="/technical/api/chantico/internal/volumes/index.html"><a class="padding" href="../../../../../technical/api/chantico/internal/volumes/">volumes</a></li>
+            <li class="alwaysopen " data-nav-id="/technical/api/chantico/internal/webapp/index.html"><a class="padding default-animation" href="../../../../../technical/api/chantico/internal/webapp/">webapp</a><ul id="R-subsections-93ea394143fe320b80275e9b875834c9" class="collapsible-menu"></ul></li></ul></li></ul></li></ul></li>
+            <li class="" data-nav-id="/technical/changelog/index.html"><a class="padding" href="../../../../../technical/changelog/">Changelog</a></li></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-variantswitcher">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-paint-brush"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <label class="a11y-only" for="R-select-variant">Theme</label>
+                  <select id="R-select-variant">
+                    <option id="R-select-variant-relearn-dark" value="relearn-dark" selected>Relearn Dark</option>
+                    <option id="R-select-variant-relearn-light" value="relearn-light">Relearn Light</option>
+                  </select>
+                </div>
+                <div class="clear"></div>
+              </div>
+              <script>window.relearn.markVariant();</script>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><p>Built with <a href="https://gohugo.io/" rel="external">Hugo</a> and <a href="https://mcshelby.github.io/hugo-theme-relearn/index.html" rel="external">Relearn</a>.</p>
+<p>Copyright 2025-2026 <a href="https://www.tno.nl/en/">TNO</a>. <a href="https://github.com/chantico-project/chantico">Chantico</a> is licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="license">Apache License, Version 2.0</a>. Published documentation is available under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license">CC-BY 4.0</a>.</p>
+</div>
+      </div>
+    </aside>
+    <script src="../../../../../js/perfect-scrollbar/perfect-scrollbar.min.js?1797239895" defer></script>
+    <script src="../../../../../js/theme.min.js?1797239895" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

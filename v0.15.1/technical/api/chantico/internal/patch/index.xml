@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>controller :: Chantico</title>
+    <link>/technical/api/chantico/internal/patch/index.html</link>
+    <description>package controller import controller &#34;chantico/internal/patch&#34; Index Constants type PatchHelper func Initialize(ctx context.Context, c client.Client, obj client.Object) *PatchHelper func (p *PatchHelper) Patch(patchType PatchType) error func (p *PatchHelper) PatchNone() error func (p *PatchHelper) PatchSpec() error func (p *PatchHelper) PatchStatus() error type PatchType type ResultToPatch Constants const ( PatchResource = iota PatchResourceStatus PatchResourceNone ) Types type PatchHelper type PatchHelper struct { // contains filtered or unexported fields } func Initialize func Initialize(ctx context.Context, c client.Client, obj client.Object) *PatchHelper func (*PatchHelper) Patch func (p *PatchHelper) Patch(patchType PatchType) error func (*PatchHelper) PatchNone func (p *PatchHelper) PatchNone() error func (*PatchHelper) PatchSpec func (p *PatchHelper) PatchSpec() error func (*PatchHelper) PatchStatus func (p *PatchHelper) PatchStatus() error type PatchType type PatchType int type ResultToPatch type ResultToPatch struct { Result *ctrl.Result PatchType PatchType }</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>Copyright 2025-2026 TNO. Chantico is licensed under the &lt;a href=&#34;https://www.apache.org/licenses/LICENSE-2.0&#34;&gt;Apache License, Version 2.0&lt;/a&gt;. Published documentation is available under &lt;a href=&#34;https://creativecommons.org/licenses/by/4.0/deed.en&#34;&gt;CC-BY 4.0&lt;/a&gt;.</copyright>
+    <atom:link href="/technical/api/chantico/internal/patch/index.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>

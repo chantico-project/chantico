@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>html :: Chantico</title>
+    <link>/technical/api/chantico/internal/webapp/internal/html/index.html</link>
+    <description>package html import &#34;chantico/internal/webapp/internal/html&#34; Index type ErrorPageData type HomePageData type TemplateRenderer func New() (*TemplateRenderer, error) func (r *TemplateRenderer) RenderErrorPage(w io.Writer, d ErrorPageData) func (r *TemplateRenderer) RenderHomePage(w io.Writer, d HomePageData) Types type ErrorPageData type ErrorPageData struct { Error string Host string CurrentContext string } type HomePageData type HomePageData struct { Diagram string Host string CurrentContext string } type TemplateRenderer type TemplateRenderer struct { // contains filtered or unexported fields } func New func New() (*TemplateRenderer, error) func (*TemplateRenderer) RenderErrorPage func (r *TemplateRenderer) RenderErrorPage(w io.Writer, d ErrorPageData) func (*TemplateRenderer) RenderHomePage func (r *TemplateRenderer) RenderHomePage(w io.Writer, d HomePageData)</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>Copyright 2025-2026 TNO. Chantico is licensed under the &lt;a href=&#34;https://www.apache.org/licenses/LICENSE-2.0&#34;&gt;Apache License, Version 2.0&lt;/a&gt;. Published documentation is available under &lt;a href=&#34;https://creativecommons.org/licenses/by/4.0/deed.en&#34;&gt;CC-BY 4.0&lt;/a&gt;.</copyright>
+    <atom:link href="/technical/api/chantico/internal/webapp/internal/html/index.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>

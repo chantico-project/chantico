@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.164.0">
+    <meta name="generator" content="Relearn 9.0.3+36307e4ed23582638ab689240ac7b427217803ee">
+    <meta name="description" content="The SNMP mock The SNMP mock is an UDP server mocking a device using SNMP with a mock MIB file (./dev/mibs/TNO-PDU-MIB.txt). It provides random energy values for the following metrics: tnoPduEnergyValue and tnoPduPowerValue. This file details how to set up the mock device, and how to subsequently run a demo with it including both the PhysicalMeasurement and MeasurementDevice custom resources.">
+    <meta name="author" content="TNO">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="How to run the mock snmp device :: Chantico">
+    <meta name="twitter:description" content="The SNMP mock The SNMP mock is an UDP server mocking a device using SNMP with a mock MIB file (./dev/mibs/TNO-PDU-MIB.txt). It provides random energy values for the following metrics: tnoPduEnergyValue and tnoPduPowerValue. This file details how to set up the mock device, and how to subsequently run a demo with it including both the PhysicalMeasurement and MeasurementDevice custom resources.">
+    <meta property="og:url" content="/how-tos/how-to-run-the-mock-snmp-device/index.html">
+    <meta property="og:site_name" content="Chantico">
+    <meta property="og:title" content="How to run the mock snmp device :: Chantico">
+    <meta property="og:description" content="The SNMP mock The SNMP mock is an UDP server mocking a device using SNMP with a mock MIB file (./dev/mibs/TNO-PDU-MIB.txt). It provides random energy values for the following metrics: tnoPduEnergyValue and tnoPduPowerValue. This file details how to set up the mock device, and how to subsequently run a demo with it including both the PhysicalMeasurement and MeasurementDevice custom resources.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="How to(s)">
+    <meta itemprop="name" content="How to run the mock snmp device :: Chantico">
+    <meta itemprop="description" content="The SNMP mock The SNMP mock is an UDP server mocking a device using SNMP with a mock MIB file (./dev/mibs/TNO-PDU-MIB.txt). It provides random energy values for the following metrics: tnoPduEnergyValue and tnoPduPowerValue. This file details how to set up the mock device, and how to subsequently run a demo with it including both the PhysicalMeasurement and MeasurementDevice custom resources.">
+    <meta itemprop="wordCount" content="896">
+    <title>How to run the mock snmp device :: Chantico</title>
+    <link href="../../images/favicon.png?1797239792" rel="icon" type="image/png">
+    <link href="../../css/auto-complete/auto-complete.min.css?1797239792" rel="stylesheet">
+    <script src="../../js/auto-complete/auto-complete.min.js?1797239792" defer></script>
+    <script src="../../js/search-lunr.min.js?1797239792" defer></script>
+    <script src="../../js/search.min.js?1797239792" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="../../searchindex.en.js?1797239792";
+    </script>
+    <script src="../../js/lunr/lunr.min.js?1797239792" defer></script>
+    <script src="../../js/lunr/lunr.stemmer.support.min.js?1797239792" defer></script>
+    <script src="../../js/lunr/lunr.multi.min.js?1797239792" defer></script>
+    <script src="../../js/lunr/lunr.en.min.js?1797239792" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="../../fonts/fontawesome/css/all.min.css?1797239792" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../fonts/fontawesome/css/all.min.css?1797239792" rel="stylesheet"></noscript>
+    <link href="../../css/perfect-scrollbar/perfect-scrollbar.min.css?1797239792" rel="stylesheet">
+    <link href="../../css/theme.min.css?1797239792" rel="stylesheet">
+    <link href="../../css/format-html.min.css?1797239792" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = `.min`;
+      window.relearn.path='\/how-tos\/how-to-run-the-mock-snmp-device\/index.html';
+      window.relearn.relBasePath='..\/..';
+      window.relearn.relBaseUri='..\/..';
+      window.relearn.absBaseUri='';
+      window.relearn.disableInlineCopyToClipboard=true;
+      window.relearn.enableBlockCodeWrap=true;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'relearn-dark', 'relearn-light' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="../../css/custom.css?1797239792" rel="stylesheet">
+  </head>
+  <body class="mobile-support html" data-origin="/how-tos/how-to-run-the-mock-snmp-device/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#the-snmp-mock">The SNMP mock</a>
+      <ul>
+        <li><a href="#requirements">Requirements</a></li>
+      </ul>
+    </li>
+    <li><a href="#manual-installation">Manual installation</a>
+      <ul>
+        <li><a href="#load-the-snmp-mock-image-into-the-kind-environment">Load the snmp-mock image into the kind environment</a></li>
+        <li><a href="#apply-the-mock-to-kubernetes">Apply the mock to Kubernetes</a></li>
+      </ul>
+    </li>
+    <li><a href="#running-the-demo-with-the-mock-snmp-device">Running the demo with the mock SNMP device</a>
+      <ul>
+        <li><a href="#querying-the-chantico-snmp-mock-running-in-the-development-setup">Querying the chantico-snmp-mock running in the development setup</a></li>
+        <li><a href="#chantico-workflow-with-the-snmp-mock-as-snmp-device-full-demo">Chantico workflow with the snmp-mock as snmp device (full demo)</a></li>
+        <li><a href="#adding-another-mock-snmp-device">Adding another mock snmp device</a></li>
+        <li><a href="#adding-baremetal-resources-and-linking-them-to-the-mock-snmp-device">Adding baremetal resources and linking them to the mock SNMP device</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../index.html"><span itemprop="name">Chantico</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../how-tos/index.html"><span itemprop="name">How to(s)</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">How to run the mock snmp device</span><meta itemprop="position" content="3"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../how-tos/how-to-register-data-center-resources/" title="How to register data center resources (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../how-tos/how-to-run-webapp/" title="How to run the webapp (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable how-tos" tabindex="-1">
+        <div class="flex-block-wrapper">
+<article class="default">
+  <header class="headline">
+  </header>
+
+<h1 id="how-to-run-the-mock-snmp-device">How to run the mock snmp device</h1>
+
+<h2 id="the-snmp-mock">The SNMP mock<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The SNMP mock is an UDP server mocking a device using SNMP with a mock MIB file
+(<code>./dev/mibs/TNO-PDU-MIB.txt</code>). It provides random energy values for the
+following metrics: <code>tnoPduEnergyValue</code> and <code>tnoPduPowerValue</code>. This file details
+how to set up the mock device, and how to subsequently run a demo with it
+including both the <code>PhysicalMeasurement</code> and <code>MeasurementDevice</code> custom
+resources.</p>
+<h3 id="requirements">Requirements<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Ensure you have followed the <a href="../../how-tos/how-to-install-chantico/">installation</a>
+guidance or the instructions in <a href="../../how-tos/how-to-setup-the-local-development-environment/">How to set up the local development
+environment</a> to set up
+a production-like or local development environment. After this:</p>
+<ul>
+<li>The cluster is running.</li>
+<li>The controller is running (locally via <code>make run</code> or in-cluster).</li>
+</ul>
+<h2 id="manual-installation">Manual installation<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Note that the SNMP mock is part of the local development environment, so you do
+not need to follow the manual installation steps here if you are fine with the
+default latest version of the mock image. Only in cases where you need to update
+the mock image during development, or when deploying the mock into a separate
+cluster, follow the manual installation steps below. Otherwise, skip to the
+section on running the demo with the mock SNMP device.</p>
+<h3 id="load-the-snmp-mock-image-into-the-kind-environment">Load the snmp-mock image into the kind environment<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>To obtain the latest SNMP mock image, pull it from the GitHub Container Registry
+and load it into the kind cluster:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nb">export</span> <span class="nv">CI_REGISTRY</span><span class="o">=</span><span class="s2">&#34;ghcr.io/chantico-project/images&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">export</span> <span class="nv">SNMP_MOCK_TAG</span><span class="o">=</span><span class="s2">&#34;</span><span class="si">${</span><span class="nv">SNMP_MOCK_TAG</span><span class="k">:-</span><span class="nv">latest</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">export</span> <span class="nv">SNMP_MOCK_IMAGE</span><span class="o">=</span><span class="s2">&#34;</span><span class="nv">$CI_REGISTRY</span><span class="s2">/chantico-snmp-mock:</span><span class="nv">$SNMP_MOCK_TAG</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">docker pull <span class="s2">&#34;</span><span class="nv">$SNMP_MOCK_IMAGE</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">docker tag <span class="s2">&#34;</span><span class="nv">$SNMP_MOCK_IMAGE</span><span class="s2">&#34;</span> chantico-snmp-mock:latest
+</span></span><span class="line"><span class="cl">kind load docker-image chantico-snmp-mock:latest --name kind</span></span></code></pre></div>
+<p>Alternatively, you can build the image locally and load it into the kind cluster:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">docker build -t chantico-snmp-mock:latest -f Dockerfile.snmp-mock .
+</span></span><span class="line"><span class="cl">kind load docker-image chantico-snmp-mock:latest --name kind</span></span></code></pre></div>
+<h3 id="apply-the-mock-to-kubernetes">Apply the mock to Kubernetes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl config set-context --current --namespace<span class="o">=</span>chantico
+</span></span><span class="line"><span class="cl">kubectl apply -n chantico -f dev/k8s/snmp-mock-deployment.yaml
+</span></span><span class="line"><span class="cl">kubectl apply -n chantico -f dev/k8s/snmp-mock-service.yaml
+</span></span><span class="line"><span class="cl">kubectl apply -n chantico -f config/samples/chantico_v1alpha1_physicalmeasurement_mock.yaml</span></span></code></pre></div>
+<h2 id="running-the-demo-with-the-mock-snmp-device">Running the demo with the mock SNMP device<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h3 id="querying-the-chantico-snmp-mock-running-in-the-development-setup">Querying the chantico-snmp-mock running in the development setup<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>If the development kind cluster is running the <code>chantico-snmp-mock</code> service, there is a Node Port that is visible on port <code>31161</code>.</p>
+<p>It can be queried as follow:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">snmpget -v2c -c public -M +./dev -m +TNO-PDU-MIB localhost:31161 tnoPduEnergyValue</span></span></code></pre></div>
+<h3 id="chantico-workflow-with-the-snmp-mock-as-snmp-device-full-demo">Chantico workflow with the snmp-mock as snmp device (full demo)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>For an overview of the workflow that is run in the background in this demo please see the below image.</p>
+<p>
+  <img src="../../puml/PhysicalMeasurement-and-MeasurementDevice-sequence.png"
+       loading="lazy"
+       alt=""
+       title=""></p>
+<p>This section demonstrates a full flow: MIB upload → <code>MeasurementDevice</code> → <code>PhysicalMeasurement</code> → Prometheus targets.</p>
+<ol>
+<li>Upload the MIB file <code>./dev/mibs/TNO-PDU-MIB.txt</code> to the cluster:
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">make cluster-mib</span></span></code></pre></div>
+</li>
+<li>Create a <code>MeasurementDevice</code> for the mock MIB:
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl config set-context --current --namespace<span class="o">=</span>chantico
+</span></span><span class="line"><span class="cl">kubectl apply -n chantico -f ./config/samples/chantico_v1alpha1_measurementdevice_mock.yaml</span></span></code></pre></div>
+</li>
+<li>Wait for the SNMP generator job:
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl get <span class="nb">jobs</span> -n chantico -o wide <span class="p">|</span> grep snmp-generator</span></span></code></pre></div>
+</li>
+<li>Create a <code>PhysicalMeasurement</code> pointing at the mock target:
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl apply -n chantico -f ./config/samples/chantico_v1alpha1_physicalmeasurement_mock.yaml</span></span></code></pre></div>
+</li>
+<li>Port-forward Prometheus (if not already done by the local development
+environment) and verify targets:
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl port-forward -n chantico deployment/chantico-prometheus 19090:9090</span></span></code></pre></div>
+Open http://localhost:19090/targets and verify the target is <code>UP</code>.</li>
+</ol>
+<h3 id="adding-another-mock-snmp-device">Adding another mock snmp device<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>The same mock SNMP image can be deployed multiple times to simulate additional devices. Each additional device needs its own Deployment, Service, <code>MeasurementDevice</code>, and <code>PhysicalMeasurement</code>. Example manifests for a second mock device are provided in the repository.</p>
+<ol>
+<li>
+<p>Deploy the second mock SNMP agent:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl apply -n chantico -f dev/k8s/snmp-mock-2-deployment.yaml
+</span></span><span class="line"><span class="cl">kubectl apply -n chantico -f dev/k8s/snmp-mock-2-service.yaml</span></span></code></pre></div>
+</li>
+<li>
+<p>Create a second <code>MeasurementDevice</code> (can reuse the same MIB/walks, or use
+different ones):</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl apply -n chantico -f ./config/samples/chantico_v1alpha1_measurementdevice_mock2.yaml</span></span></code></pre></div>
+</li>
+<li>
+<p>Wait for the SNMP generator job for the new device:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl get <span class="nb">jobs</span> -n chantico <span class="p">|</span> grep update-snmp</span></span></code></pre></div>
+</li>
+<li>
+<p>Create a second <code>PhysicalMeasurement</code> pointing at the new mock target:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl apply -n chantico -f ./config/samples/chantico_v1alpha1_physicalmeasurement_mock2.yaml</span></span></code></pre></div>
+</li>
+<li>
+<p>Verify both targets appear in Prometheus, port-forwarding if not already done
+by the local development environment:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl port-forward -n chantico deployment/chantico-prometheus 19090:9090</span></span></code></pre></div>
+<p>Open http://localhost:19090/targets — both the original and the new target
+should show as <code>UP</code>.</p>
+</li>
+</ol>
+<p>The second mock is exposed on NodePort <code>31162</code>, so you can also query it directly:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">snmpget -v2c -c public -M +./dev -m +TNO-PDU-MIB localhost:31162 tnoPduEnergyValue</span></span></code></pre></div>
+<blockquote>
+<p><strong>Tip:</strong> To add more devices beyond the second, copy the mock-2 manifests, update the names (e.g. <code>chantico-snmp-mock-3</code>), pick a free NodePort, and create corresponding <code>MeasurementDevice</code> / <code>PhysicalMeasurement</code> resources. Prometheus will automatically pick up new targets via <code>file_sd_configs</code> — no restart required.</p>
+</blockquote>
+<h3 id="adding-baremetal-resources-and-linking-them-to-the-mock-snmp-device">Adding baremetal resources and linking them to the mock SNMP device<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>To demonstrate the full workflow, you can also create a <code>DataCenterResource</code> representing a baremetal resource and link it to the mock SNMP device. This makes it possible to aggregate metrics from the SNMP devices together into the data center resource, store the metrics in VictoriaMetrics and visualize them in Grafana.</p>
+<p>To do so, you can apply the following manifest:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl apply -n chantico -f ./config/samples/chantico_v1alpha1_datacenterresource.yaml</span></span></code></pre></div>
+<p>If all the resources are created correctly, you should see the following when querying the resources in the <code>chantico</code> namespace on your cluster:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">$ kubectl get datacenterresource,measurementdevice,physicalmeasurement -n chantico
+</span></span><span class="line"><span class="cl">NAME                                                                           STATUS   REASON       TYPE      AGE
+</span></span><span class="line"><span class="cl">datacenterresource.chantico-project.github.io/datacenterresource-misd-gbm-01   True     Reconciled   Applied   
+</span></span><span class="line"><span class="cl">datacenterresource.chantico-project.github.io/datacenterresource-pdu1          True     Reconciled   Applied   
+</span></span><span class="line"><span class="cl">datacenterresource.chantico-project.github.io/datacenterresource-pdu2          True     Reconciled   Applied   
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">NAME                                                 STATUS   REASON      TYPE             AGE
+</span></span><span class="line"><span class="cl">measurementdevice.chantico-project.github.io/tno     True     Succeeded   ExporterReload
+</span></span><span class="line"><span class="cl">measurementdevice.chantico-project.github.io/tno-2   True     Succeeded   ExporterReload
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">NAME                                                                          AGE
+</span></span><span class="line"><span class="cl">physicalmeasurement.chantico-project.github.io/physicalmeasurement-pdu1-out
+</span></span><span class="line"><span class="cl">physicalmeasurement.chantico-project.github.io/physicalmeasurement-pdu2-out</span></span></code></pre></div>
+<p>Additionally, you can verify in <a href="http://localhost:19090" rel="external">Prometheus</a> that the metrics are being scraped from the mock SNMP devices and aggregated into the <code>DataCenterResource</code> metrics. These will show up in the &ldquo;Rule health&rdquo; section as the following metrics:</p>
+<ul>
+<li><code>datacenter:dataceneterresource_pdu1:energy_watts</code></li>
+<li><code>datacenter:dataceneterresource_pdu2:energy_watts</code></li>
+<li><code>datacenter:dataceneterresource_misd_gbm_01:energy_watts</code></li>
+</ul>
+<p>You can query these metrics from Prometheus for the recent data of the specific time series. You can also visualize these metrics in <a href="http://localhost:13000" rel="external">Grafana</a> by visiting the pre-configured &ldquo;Chantico&rdquo; dashboard.</p>
+
+  <footer class="footline">
+  </footer>
+</article>
+        </div>
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <a id="R-logo" class="R-default direction-column" href="../../index.html">
+          <span class="logo-image default-animation" data-r-logo-variant="relearn-dark relearn-light">
+<img class="lazy figure-image" loading="lazy" src="../../logo/chantico.png" style="height: auto;width: auto;">
+          </span>
+          <span class="logo-title default-animation">Chantico</span>
+        </a>
+        <search><form action="../../search/index.html" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-fw fa-search"></i></button>
+            <label class="a11y-only" for="R-search-by">Search</label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-fw fa-times" title="Clear search"></i></button>
+          </div>
+        </form></search>
+      </div>
+      <div id="R-homelinks" class="default-animation homelinks">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="/index.html"><a class="padding" href="../../"><i class="fa-fw fas fa-home"></i> Home</a></li>
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="" data-nav-id="/releases/index.html"><a class="padding" href="../../releases/">Releases</a></li>
+            <li class="parent " data-nav-id="/how-tos/index.html"><a class="padding default-animation" href="../../how-tos/">How to(s)</a><ul id="R-subsections-4b5edafe66bdd2f06bdf218336298eaa" class="collapsible-menu">
+            <li class="" data-nav-id="/how-tos/how-to-create-new-resources/index.html"><a class="padding" href="../../how-tos/how-to-create-new-resources/">How to create new resources</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-install-chantico/index.html"><a class="padding" href="../../how-tos/how-to-install-chantico/">How to install Chantico</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-register-a-physical-snmp-device/index.html"><a class="padding" href="../../how-tos/how-to-register-a-physical-snmp-device/">How to register a physical snmp device</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-register-an-snmp-device-type/index.html"><a class="padding" href="../../how-tos/how-to-register-an-snmp-device-type/">How to register an SNMP device type</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-register-data-center-resources/index.html"><a class="padding" href="../../how-tos/how-to-register-data-center-resources/">How to register data center resources</a></li>
+            <li class="active " data-nav-id="/how-tos/how-to-run-the-mock-snmp-device/index.html"><a class="padding" href="../../how-tos/how-to-run-the-mock-snmp-device/">How to run the mock snmp device</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-run-webapp/index.html"><a class="padding" href="../../how-tos/how-to-run-webapp/">How to run the webapp</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-setup-the-local-development-environment/index.html"><a class="padding" href="../../how-tos/how-to-setup-the-local-development-environment/">How to set-up the local development environment</a></li></ul></li>
+            <li class="" data-nav-id="/roadmap/index.html"><a class="padding default-animation" href="../../roadmap/">Roadmap</a><ul id="R-subsections-f939c3a1d667647bd0f79ce76e2fcdc8" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/technical/index.html"><a class="padding default-animation" href="../../technical/">Technical documentation</a><ul id="R-subsections-89088df538d3ce442b836678a791ca12" class="collapsible-menu"></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-variantswitcher">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-paint-brush"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <label class="a11y-only" for="R-select-variant">Theme</label>
+                  <select id="R-select-variant">
+                    <option id="R-select-variant-relearn-dark" value="relearn-dark" selected>Relearn Dark</option>
+                    <option id="R-select-variant-relearn-light" value="relearn-light">Relearn Light</option>
+                  </select>
+                </div>
+                <div class="clear"></div>
+              </div>
+              <script>window.relearn.markVariant();</script>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><p>Built with <a href="https://gohugo.io/" rel="external">Hugo</a> and <a href="https://mcshelby.github.io/hugo-theme-relearn/index.html" rel="external">Relearn</a>.</p>
+<p>Copyright 2025-2026 <a href="https://www.tno.nl/en/">TNO</a>. <a href="https://github.com/chantico-project/chantico">Chantico</a> is licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="license">Apache License, Version 2.0</a>. Published documentation is available under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license">CC-BY 4.0</a>.</p>
+</div>
+      </div>
+    </aside>
+    <script src="../../js/perfect-scrollbar/perfect-scrollbar.min.js?1797239792" defer></script>
+    <script src="../../js/theme.min.js?1797239792" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

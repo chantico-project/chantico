@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>steps :: Chantico</title>
+    <link>/technical/api/chantico/internal/steps/index.html</link>
+    <description>package steps import &#34;chantico/internal/steps&#34; Index func Run(ctx context.Context, obj T, steps ...Func[T]) (ctrl.Result, error) type Action type Func type StepResult func Continue() StepResult func Error(err error) StepResult func Requeue(duration time.Duration) StepResult func Stop() StepResult Functions func Run func Run[T client.Object](ctx context.Context, obj T, steps ...Func[T]) (ctrl.Result, error) Types type Action type Action int Define a custom type for the Action const ( ActionContinue Action = iota // zero value: proceed ActionStop // halt, no requeue (a Watch will wake us) ActionRequeue // halt, requeue after duration ActionError // halt, surface error to controller-runtime ) Declare the possible Action values using iota type Func type Func[T client.Object] func(ctx context.Context, obj T) StepResult type StepResult type StepResult struct { Action Action RequeueAfter time.Duration Err error } func Continue func Continue() StepResult func Error func Error(err error) StepResult func Requeue func Requeue(duration time.Duration) StepResult func Stop func Stop() StepResult</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>Copyright 2025-2026 TNO. Chantico is licensed under the &lt;a href=&#34;https://www.apache.org/licenses/LICENSE-2.0&#34;&gt;Apache License, Version 2.0&lt;/a&gt;. Published documentation is available under &lt;a href=&#34;https://creativecommons.org/licenses/by/4.0/deed.en&#34;&gt;CC-BY 4.0&lt;/a&gt;.</copyright>
+    <atom:link href="/technical/api/chantico/internal/steps/index.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>measurementdevice :: Chantico</title>
+    <link>/technical/api/chantico/internal/measurementdevice/index.html</link>
+    <description>package measurementdevice import &#34;chantico/internal/measurementdevice&#34; Index Constantsfunc BuildGeneratorJob(measurementDevice *chantico.MeasurementDevice) (*batchv1.Job, error) type Paths func NewPaths(root string) Paths func (l Paths) GeneratorFile(uid types.UID) string func (l Paths) MIBsDir() string func (l Paths) MergedSNMPFile() string func (l Paths) SNMPDir() string func (l Paths) SNMPFile(uid types.UID) string Constants const ( GenerationAnnotation = &#34;chantico-project.github.io/generation&#34; ConfigHashAnnotation = &#34;chantico-project.github.io/config-hash&#34; ) Functions func BuildGeneratorJob func BuildGeneratorJob(measurementDevice *chantico.MeasurementDevice) (*batchv1.Job, error) Types type Paths type Paths struct { Root string } This helper struct defines the read/write paths used by the SNMPGenerator controller. func NewPaths func NewPaths(root string) Paths func (Paths) GeneratorFile func (l Paths) GeneratorFile(uid types.UID) string func (Paths) MIBsDir func (l Paths) MIBsDir() string func (Paths) MergedSNMPFile func (l Paths) MergedSNMPFile() string func (Paths) SNMPDir func (l Paths) SNMPDir() string func (Paths) SNMPFile func (l Paths) SNMPFile(uid types.UID) string</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>Copyright 2025-2026 TNO. Chantico is licensed under the &lt;a href=&#34;https://www.apache.org/licenses/LICENSE-2.0&#34;&gt;Apache License, Version 2.0&lt;/a&gt;. Published documentation is available under &lt;a href=&#34;https://creativecommons.org/licenses/by/4.0/deed.en&#34;&gt;CC-BY 4.0&lt;/a&gt;.</copyright>
+    <atom:link href="/technical/api/chantico/internal/measurementdevice/index.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.164.0">
+    <meta name="generator" content="Relearn 9.0.3+36307e4ed23582638ab689240ac7b427217803ee">
+    <meta name="description" content="Milestone 1 Introduction In our scope and vision for the development roadmap of chantico, we aim to be able to monitor the power consumption of the bare metal servers in a lab-like data center environment, where we are able to monitor PDUs and servers via SNMP and IPMI interfaces. We combine measurements from multiple PDUs in case the bare metal server is plugged into multiple outlets.">
+    <meta name="author" content="TNO">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Milestone 1 (current) :: Chantico">
+    <meta name="twitter:description" content="Milestone 1 Introduction In our scope and vision for the development roadmap of chantico, we aim to be able to monitor the power consumption of the bare metal servers in a lab-like data center environment, where we are able to monitor PDUs and servers via SNMP and IPMI interfaces. We combine measurements from multiple PDUs in case the bare metal server is plugged into multiple outlets.">
+    <meta property="og:url" content="/roadmap/milestone-1/index.html">
+    <meta property="og:site_name" content="Chantico">
+    <meta property="og:title" content="Milestone 1 (current) :: Chantico">
+    <meta property="og:description" content="Milestone 1 Introduction In our scope and vision for the development roadmap of chantico, we aim to be able to monitor the power consumption of the bare metal servers in a lab-like data center environment, where we are able to monitor PDUs and servers via SNMP and IPMI interfaces. We combine measurements from multiple PDUs in case the bare metal server is plugged into multiple outlets.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="Roadmap">
+    <meta itemprop="name" content="Milestone 1 (current) :: Chantico">
+    <meta itemprop="description" content="Milestone 1 Introduction In our scope and vision for the development roadmap of chantico, we aim to be able to monitor the power consumption of the bare metal servers in a lab-like data center environment, where we are able to monitor PDUs and servers via SNMP and IPMI interfaces. We combine measurements from multiple PDUs in case the bare metal server is plugged into multiple outlets.">
+    <meta itemprop="wordCount" content="896">
+    <title>Milestone 1 (current) :: Chantico</title>
+    <link href="../../images/favicon.png?1797239766" rel="icon" type="image/png">
+    <link href="../../css/auto-complete/auto-complete.min.css?1797239766" rel="stylesheet">
+    <script src="../../js/auto-complete/auto-complete.min.js?1797239766" defer></script>
+    <script src="../../js/search-lunr.min.js?1797239766" defer></script>
+    <script src="../../js/search.min.js?1797239766" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="../../searchindex.en.js?1797239766";
+    </script>
+    <script src="../../js/lunr/lunr.min.js?1797239766" defer></script>
+    <script src="../../js/lunr/lunr.stemmer.support.min.js?1797239766" defer></script>
+    <script src="../../js/lunr/lunr.multi.min.js?1797239766" defer></script>
+    <script src="../../js/lunr/lunr.en.min.js?1797239766" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="../../fonts/fontawesome/css/all.min.css?1797239766" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../fonts/fontawesome/css/all.min.css?1797239766" rel="stylesheet"></noscript>
+    <link href="../../css/perfect-scrollbar/perfect-scrollbar.min.css?1797239766" rel="stylesheet">
+    <link href="../../css/theme.min.css?1797239766" rel="stylesheet">
+    <link href="../../css/format-html.min.css?1797239766" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = `.min`;
+      window.relearn.path='\/roadmap\/milestone-1\/index.html';
+      window.relearn.relBasePath='..\/..';
+      window.relearn.relBaseUri='..\/..';
+      window.relearn.absBaseUri='';
+      window.relearn.disableInlineCopyToClipboard=true;
+      window.relearn.enableBlockCodeWrap=true;
+      // translations
+      window.T_Copy_to_clipboard = ``;
+      window.T_Copied_to_clipboard = ``;
+      window.T_Link_copied_to_clipboard = ``;
+      window.T_Reset_view = ``;
+      window.T_View_reset = ``;
+      window.T_No_results_found = ``;
+      window.T_N_results_found = ``;
+      window.T_Browser_unsupported_feature = ``;
+      // variant stuff
+      window.relearn.themevariants = [ 'relearn-dark', 'relearn-light' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="../../css/custom.css?1797239766" rel="stylesheet">
+  </head>
+  <body class="mobile-support html" data-origin="/roadmap/milestone-1/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="(CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="(CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#milestone-1">Milestone 1</a>
+      <ul>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#use-case">Use case</a></li>
+        <li><a href="#description-details">Description details</a></li>
+        <li><a href="#limitations">Limitations</a></li>
+        <li><a href="#deployment">Deployment</a></li>
+        <li><a href="#diagrams">Diagrams</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../index.html"><span itemprop="name">Chantico</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../roadmap/index.html"><span itemprop="name">Roadmap</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">Milestone 1 (current)</span><meta itemprop="position" content="3"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../roadmap/vision/" title="Vision (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../roadmap/upcoming-milestones/" title="Upcoming milestones (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable roadmap" tabindex="-1">
+        <div class="flex-block-wrapper">
+<article class="default">
+  <header class="headline">
+  </header>
+
+<h1 id="milestone-1-current">Milestone 1 (current)</h1>
+
+<h2 id="milestone-1">Milestone 1<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h3 id="introduction">Introduction<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>In our scope and vision for the development roadmap of chantico, we aim to be
+able to monitor the power consumption of the bare metal servers in a lab-like
+data center environment, where we are able to monitor PDUs and servers via SNMP
+and IPMI interfaces. We combine measurements from multiple PDUs in case the bare
+metal server is plugged into multiple outlets.</p>
+<p>If the server is also able to be monitored via IPMI, we can also combine the
+measurements from the PDUs and the bare metal server to have a more accurate
+estimation of the power consumption of the server. Any difference between these
+measurements are reported as a separate metric toward the data center operator
+to indicate what the power consumption of the non-customer facing components of
+the server is. This includes for example the onboard management controller (BMC)
+which might not be monitored by the BMC itself but does consume power.</p>
+<p>We provide a simple UI, accessible via the browser, that shows the timeseries of the energy usage of the server. We currently assume that the energy usage of the outlets of the PDU is equal to the total energy consumption of the server.</p>
+<h3 id="use-case">Use case<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>In this use case of the first milestone, the User is a data center operator who wants to monitor energy consumption of bare metal servers that are provided as a service for workloads.</p>
+<ol>
+<li>User installs Chantico operator using the Helm charts.</li>
+<li>User has MIBs stored in Git. The location of these MIBs are accessible by Chantico.</li>
+<li>User purely interacts with Chantico via Kubernetes manifests (this may be through an automated process such as a workflow orchestrator, or manually). There will be no other/HTTP API support.</li>
+<li>User can create and delete Kubernetes manifests. Updates of manifests by the user are outside the scope of the use case.</li>
+<li>User can define data center resources to generate a graph that describes an aggregation of measurements. For this milestone, only links for PDU/outlet to Server can be defined. For, Server either IPMI or SNMP will be supported. These combined measurements enable monitoring of BareMetal services. For now, no higher-level services like virtual machines, etc.</li>
+<li>User can see the resulting timeseries for the BareMetal service in a simple UI. The UI application will directly talk with Prometheus. For now, there won&rsquo;t be an exposed API for other applications to integrate with.</li>
+</ol>
+<h3 id="description-details">Description details<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<ul>
+<li>Be able to use MIBs synced from a GitOps repo (not event-driven) to provide to
+chantico</li>
+<li>Dynamic PDU outlet to server timeseries name mapping</li>
+<li>Basic aggregation and distribution on PDU/baremetal levels: to support when
+a server does not have (reliable) SNMP for PDU inputs or when the measurements
+are different due to IPMI/server/overhead.</li>
+<li>Create and delete custom resources. Stretch goal: Properly handle modification
+of all our resources.</li>
+<li>Proper ownership of controller to custom resource manifests, jobs, deployments
+and other Kubernetes resources created by the controller. Stretch goal: Handle
+ownership of the Helm chart (for Prometheus, etc.) deployed along with the
+controller.</li>
+<li>Output for dashboards (Chantico Charts, embedded Grafana, or simple metrics in
+graph visualization webapp) running as a frontend service in cluster (part of
+deployment of operator).</li>
+</ul>
+<p>Keep in mind during that we extend this use case later with VM monitoring,
+timeseries aggregation/overhead distribution/mapping. Research/exploration to
+extend this is part of this milestone</p>
+<h3 id="limitations">Limitations<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<h4 id="out-of-scope">Out of scope<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>We only provide interactions via Kubernetes manifests. We will not support an API.</li>
+<li>Migrations of workloads between servers inside the same data center or between
+federated data centers. We do not track updates of server/service mappings.</li>
+</ul>
+<h4 id="exploration-topics">Exploration topics<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h4>
+<ul>
+<li>Our focus is currently on collecting energy consumption metrics from SNMP
+endpoints of PDUs and bare metals, while our vision is also on collecting
+usage metrics of VMs from hypervisors and for pods in clusters.</li>
+<li>The current resource definitions of data center resources, physical
+measurements and measurement devices have no simple means of indicating which
+outlet of a PDU is involved (leads to duplicate scrape endpoint physical
+measurement resources). We plan to support some kind of mapping from connected
+PDU to bare metal server.</li>
+<li>The aforementioned mapping should be generic enough to allow reuse in
+mappings from timeseries related to VMs, to allow translating internal unique
+IDs from hypervisors to service IDs provided by the orchestrator. Preferably,
+this mapping should be easily translated into Prometheus configuration to
+perform rule-based discovery.</li>
+<li>Our first use case focuses on providing (raw/combined) time series streams of
+energy consumption of bare metals based on measurements on PDU and bare
+metals. When we are able to monitor both connected PDUs and the involved bare
+metal, there may be differences in the energy measurements. These can be
+assigned to measurement errors, exclusion of onboard BMC (IPMI/RAC &ldquo;mini
+servers&rdquo; hosted in the same server unit) or other interfaces. A fair algorithm
+that determines how to allocate the overhead to the data center operator
+and/or server consumer is to be designed.</li>
+</ul>
+<h3 id="deployment">Deployment<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>For our development cycle, we primarily test on local development environments.
+As part of the first milestone, we will also deploy the Chantico stack to
+a cluster hosted in <a href="https://fasttrack.tno.nl/activiteiten/hesi-lab/">HESI lab</a>,
+a lab-like system integration environment. This includes monitoring of PDUs and
+bare metal servers in this lab cluster. Deployment takes place with the Helm
+charts provided in the repository and with pre-built Docker images.</p>
+<h3 id="diagrams">Diagrams<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>We are currently working on diagrams. These diagrams will be published here.</p>
+
+  <footer class="footline">
+  </footer>
+</article>
+        </div>
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <a id="R-logo" class="R-default direction-column" href="../../index.html">
+          <span class="logo-image default-animation" data-r-logo-variant="relearn-dark relearn-light">
+<img class="lazy figure-image" loading="lazy" src="../../assets/logo/chantico.png" style="height: auto;width: auto;">
+          </span>
+          <span class="logo-title default-animation">Chantico</span>
+        </a>
+        <search>
+          <div class="searchbox default-animation">
+            <i class="fas fa-fw fa-search" title=" (CTRL+ALT+f)"></i>
+            <label class="a11y-only" for="R-search-by"></label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="">
+            <button class="search-clear" type="button" data-search-clear="" title=""><i class="fas fa-fw fa-times" title=""></i></button>
+          </div>
+        </search>
+      </div>
+      <div id="R-homelinks" class="default-animation homelinks">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="" data-nav-id="/releases/index.html"><a class="padding" href="../../releases/">Releases</a></li>
+            <li class="" data-nav-id="/how-tos/index.html"><a class="padding default-animation" href="../../how-tos/">How to(s)</a><ul id="R-subsections-4b5edafe66bdd2f06bdf218336298eaa" class="collapsible-menu"></ul></li>
+            <li class="parent " data-nav-id="/roadmap/index.html"><a class="padding default-animation" href="../../roadmap/">Roadmap</a><ul id="R-subsections-f939c3a1d667647bd0f79ce76e2fcdc8" class="collapsible-menu">
+            <li class="" data-nav-id="/roadmap/vision/index.html"><a class="padding" href="../../roadmap/vision/">Vision</a></li>
+            <li class="active " data-nav-id="/roadmap/milestone-1/index.html"><a class="padding" href="../../roadmap/milestone-1/">Milestone 1 (current)</a></li>
+            <li class="" data-nav-id="/roadmap/upcoming-milestones/index.html"><a class="padding" href="../../roadmap/upcoming-milestones/">Upcoming milestones</a></li></ul></li>
+            <li class="" data-nav-id="/technical/index.html"><a class="padding default-animation" href="../../technical/">Technical documentation</a><ul id="R-subsections-89088df538d3ce442b836678a791ca12" class="collapsible-menu"></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-variantswitcher">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-paint-brush"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <label class="a11y-only" for="R-select-variant"></label>
+                  <select id="R-select-variant">
+                    <option id="R-select-variant-relearn-dark" value="relearn-dark" selected>Relearn Dark</option>
+                    <option id="R-select-variant-relearn-light" value="relearn-light">Relearn Light</option>
+                  </select>
+                </div>
+                <div class="clear"></div>
+              </div>
+              <script>window.relearn.markVariant();</script>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><p>Built with <a href="https://gohugo.io/" rel="external">Hugo</a> and <a href="https://mcshelby.github.io/hugo-theme-relearn/index.html" rel="external">Relearn</a>.</p>
+<p>Copyright 2025-2026 <a href="https://www.tno.nl/en/">TNO</a>. <a href="https://github.com/TNO-MISD/chantico">Chantico</a> is licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="license">Apache License, Version 2.0</a>. Published documentation is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en" rel="license">CC-BY-SA 4.0</a>.</p>
+</div>
+      </div>
+    </aside>
+    <script src="../../js/perfect-scrollbar/perfect-scrollbar.min.js?1797239766" defer></script>
+    <script src="../../js/theme.min.js?1797239766" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

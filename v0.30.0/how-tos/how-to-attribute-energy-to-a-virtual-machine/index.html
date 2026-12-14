@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.164.0">
+    <meta name="generator" content="Relearn 9.0.3+36307e4ed23582638ab689240ac7b427217803ee">
+    <meta name="description" content="This guide describes one way to attribute a bare-metal server’s measured energy to the virtual machines (VMs) running on it. Alumet collects host and cgroup-related measurements and exposes them in Prometheus format. Chantico scrapes those metrics and uses a coefficient on each VM’s relationship to its host to calculate the VM’s share.
+This setup assumes that Chantico and Prometheus are already running, and that the bare-metal server and its upstream energy measurement (for example, a PDU) are represented in Chantico. For information about defining resources and relationships, see the how to register data center resources.">
+    <meta name="author" content="TNO">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="How to attribute energy to a virtual machine :: Chantico">
+    <meta name="twitter:description" content="This guide describes one way to attribute a bare-metal server’s measured energy to the virtual machines (VMs) running on it. Alumet collects host and cgroup-related measurements and exposes them in Prometheus format. Chantico scrapes those metrics and uses a coefficient on each VM’s relationship to its host to calculate the VM’s share.
+This setup assumes that Chantico and Prometheus are already running, and that the bare-metal server and its upstream energy measurement (for example, a PDU) are represented in Chantico. For information about defining resources and relationships, see the how to register data center resources.">
+    <meta property="og:url" content="/how-tos/how-to-attribute-energy-to-a-virtual-machine/index.html">
+    <meta property="og:site_name" content="Chantico">
+    <meta property="og:title" content="How to attribute energy to a virtual machine :: Chantico">
+    <meta property="og:description" content="This guide describes one way to attribute a bare-metal server’s measured energy to the virtual machines (VMs) running on it. Alumet collects host and cgroup-related measurements and exposes them in Prometheus format. Chantico scrapes those metrics and uses a coefficient on each VM’s relationship to its host to calculate the VM’s share.
+This setup assumes that Chantico and Prometheus are already running, and that the bare-metal server and its upstream energy measurement (for example, a PDU) are represented in Chantico. For information about defining resources and relationships, see the how to register data center resources.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="How to(s)">
+    <meta itemprop="name" content="How to attribute energy to a virtual machine :: Chantico">
+    <meta itemprop="description" content="This guide describes one way to attribute a bare-metal server’s measured energy to the virtual machines (VMs) running on it. Alumet collects host and cgroup-related measurements and exposes them in Prometheus format. Chantico scrapes those metrics and uses a coefficient on each VM’s relationship to its host to calculate the VM’s share.
+This setup assumes that Chantico and Prometheus are already running, and that the bare-metal server and its upstream energy measurement (for example, a PDU) are represented in Chantico. For information about defining resources and relationships, see the how to register data center resources.">
+    <meta itemprop="wordCount" content="1124">
+    <title>How to attribute energy to a virtual machine :: Chantico</title>
+    <link href="../../images/favicon.png?1797239908" rel="icon" type="image/png">
+    <link href="../../css/auto-complete/auto-complete.min.css?1797239908" rel="stylesheet">
+    <script src="../../js/auto-complete/auto-complete.min.js?1797239908" defer></script>
+    <script src="../../js/search-lunr.min.js?1797239908" defer></script>
+    <script src="../../js/search.min.js?1797239908" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="../../searchindex.en.js?1797239908";
+    </script>
+    <script src="../../js/lunr/lunr.min.js?1797239908" defer></script>
+    <script src="../../js/lunr/lunr.stemmer.support.min.js?1797239908" defer></script>
+    <script src="../../js/lunr/lunr.multi.min.js?1797239908" defer></script>
+    <script src="../../js/lunr/lunr.en.min.js?1797239908" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="../../fonts/fontawesome/css/all.min.css?1797239908" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="../../fonts/fontawesome/css/all.min.css?1797239908" rel="stylesheet"></noscript>
+    <link href="../../css/perfect-scrollbar/perfect-scrollbar.min.css?1797239908" rel="stylesheet">
+    <link href="../../css/theme.min.css?1797239908" rel="stylesheet">
+    <link href="../../css/format-html.min.css?1797239908" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = `.min`;
+      window.relearn.path='\/how-tos\/how-to-attribute-energy-to-a-virtual-machine\/index.html';
+      window.relearn.relBasePath='..\/..';
+      window.relearn.relBaseUri='..\/..';
+      window.relearn.absBaseUri='';
+      window.relearn.disableInlineCopyToClipboard=true;
+      window.relearn.enableBlockCodeWrap=true;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'relearn-dark', 'relearn-light' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="../../css/custom.css?1797239908" rel="stylesheet">
+  </head>
+  <body class="mobile-support html" data-origin="/how-tos/how-to-attribute-energy-to-a-virtual-machine/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#topology-overview">Topology overview</a></li>
+    <li><a href="#1-install-alumet-to-perform-attribution">1. Install Alumet to perform attribution</a></li>
+    <li><a href="#2-configure-alumet">2. Configure Alumet</a>
+      <ul>
+        <li><a href="#configure-alumet-as-a-service-on-debian-or-ubuntu">Configure Alumet as a service on Debian or Ubuntu</a></li>
+        <li><a href="#verify-the-exporter">Verify the exporter</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-add-the-alumet-exporter-as-a-measurement-target">3. Add the Alumet exporter as a measurement target</a></li>
+    <li><a href="#4-add-vm-resources-and-attribution-coefficients">4. Add VM resources and attribution coefficients</a></li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../index.html"><span itemprop="name"> </span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="../../how-tos/index.html"><span itemprop="name">How to(s)</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">How to attribute energy to a virtual machine</span><meta itemprop="position" content="3"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../how-tos/how-to-register-data-center-resources/" title="How to register data center resources (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="../../how-tos/how-to-run-webapp/" title="How to run the webapp (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable how-tos" tabindex="-1">
+        <div class="flex-block-wrapper">
+<article class="default">
+  <header class="headline">
+  </header>
+
+<h1 id="how-to-attribute-energy-to-a-virtual-machine">How to attribute energy to a virtual machine</h1>
+
+<p>This guide describes one way to attribute a bare-metal server&rsquo;s measured energy
+to the virtual machines (VMs) running on it. Alumet collects host and
+cgroup-related measurements and exposes them in Prometheus format. Chantico
+scrapes those metrics and uses a coefficient on each VM&rsquo;s relationship to its
+host to calculate the VM&rsquo;s share.</p>
+<p>This setup assumes that Chantico and Prometheus are already running, and that
+the bare-metal server and its upstream energy measurement (for example, a PDU)
+are represented in Chantico. For information about defining resources and
+relationships, see the
+<a href="../../how-tos/how-to-register-data-center-resources/">how to register data center resources</a>.</p>
+<h2 id="topology-overview">Topology overview<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The diagram shows an example hypervisor hosting two VMs. Alumet runs directly
+on the hypervisor. The Bare Metal server receives power from two PDU sockets.</p>
+
+  
+  <embed
+    class="kroki"
+    type="image/svg+xml"
+    src="../../svg_4739337527906604182.svg" />
+
+<p>The two PDU sockets supply power to the bare-metal server. Alumet runs alongside
+the hypervisor and collects the metrics used to attribute the server&rsquo;s energy
+to its VMs.</p>
+<h2 id="1-install-alumet-to-perform-attribution">1. Install Alumet to perform attribution<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Install the Alumet agent on the bare-metal server alongside the hypervisor.
+As of writing, this guide has been <strong>tested with
+<a href="https://github.com/alumet-dev/alumet/releases/tag/snapshot-20261130" rel="external">snapshot-20261130</a></strong>.
+Use this pre-release because the latest stable release, v0.9.5, lacks
+cgroup-to-perf integration. Download the package directly since the installation
+script does not recognize snapshot filenames.</p>
+<p>If upgrading, back up your existing configuration:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">sudo cp -a /etc/alumet/alumet-config.toml /etc/alumet/alumet-config.toml.before-snapshot</span></span></code></pre></div>
+<p>On <strong>Debian 13 amd64</strong>, install the snapshot:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">curl --fail --location --remote-name <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="s1">&#39;https://github.com/alumet-dev/alumet/releases/download/snapshot-20261130/alumet-agent_0.9.5+20261130.git1803a65-1_amd64_debian_13.deb&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">sudo apt install ./alumet-agent_0.9.5+20261130.git1803a65-1_amd64_debian_13.deb</span></span></code></pre></div>
+<p>For other systems, choose the matching release asset and see the
+<a href="https://alumet-dev.github.io/user-book/start/install.html" rel="external">Alumet installation guide</a>.
+Accepting the maintainer&rsquo;s configuration replaces your custom settings.
+Apply the snapshot-compatible configuration below before starting Alumet.</p>
+<h2 id="2-configure-alumet">2. Configure Alumet<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The example enables Alumet&rsquo;s Prometheus exporter, cgroups, performance events,
+and procfs plugins for kernel, memory, network, and process metrics. <strong>Enable
+the exporter</strong> so Chantico&rsquo;s Prometheus instance can scrape its endpoint. The
+endpoint must be reachable from the cluster.</p>
+<p>Configure Alumet so it can observe the host&rsquo;s cgroups and collect the metrics
+needed for attribution. If you run Alumet in a container, ensure it has the
+required access to the host&rsquo;s cgroups and performance events; an isolated
+container will not observe the host&rsquo;s VM processes.</p>
+<p>For a package-based installation, use
+<code>/etc/alumet/alumet-config.toml</code> as the configuration file. Back up any existing
+configuration before replacing its contents with the following example:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="c"># Tested for compatibility with Alumet snapshot-20261130.</span>
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">plugins</span><span class="p">.</span><span class="nx">prometheus-exporter</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">host</span> <span class="p">=</span> <span class="s2">&#34;0.0.0.0&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">prefix</span> <span class="p">=</span> <span class="s2">&#34;&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">suffix</span> <span class="p">=</span> <span class="s2">&#34;_alumet&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">port</span> <span class="p">=</span> <span class="mi">9091</span>
+</span></span><span class="line"><span class="cl"><span class="nx">add_attributes_to_labels</span> <span class="p">=</span> <span class="kc">true</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">plugins</span><span class="p">.</span><span class="nx">cgroups</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">poll_interval</span> <span class="p">=</span> <span class="s2">&#34;5s&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">disable_sources</span> <span class="p">=</span> <span class="kc">false</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">plugins</span><span class="p">.</span><span class="nx">perf</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">poll_interval</span> <span class="p">=</span> <span class="s2">&#34;1s&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">flush_interval</span> <span class="p">=</span> <span class="s2">&#34;5s&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">events</span> <span class="p">=</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;REF_CPU_CYCLES&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl"><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">add_source_in_pause_state</span> <span class="p">=</span> <span class="kc">false</span>
+</span></span><span class="line"><span class="cl"><span class="nx">multiplexing_auto_scale</span> <span class="p">=</span> <span class="kc">true</span>
+</span></span><span class="line"><span class="cl"><span class="nx">cgroup_counting</span> <span class="p">=</span> <span class="s2">&#34;native&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">plugins</span><span class="p">.</span><span class="nx">procfs</span><span class="p">.</span><span class="nx">kernel</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">enabled</span> <span class="p">=</span> <span class="kc">true</span>
+</span></span><span class="line"><span class="cl"><span class="nx">poll_interval</span> <span class="p">=</span> <span class="s2">&#34;5s&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">plugins</span><span class="p">.</span><span class="nx">procfs</span><span class="p">.</span><span class="nx">memory</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">enabled</span> <span class="p">=</span> <span class="kc">true</span>
+</span></span><span class="line"><span class="cl"><span class="nx">poll_interval</span> <span class="p">=</span> <span class="s2">&#34;5s&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">metrics</span> <span class="p">=</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;MemTotal&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;MemFree&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;MemAvailable&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;Cached&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;SwapCached&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;Active&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;Inactive&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;Mapped&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl"><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">plugins</span><span class="p">.</span><span class="nx">procfs</span><span class="p">.</span><span class="nx">network</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">enabled</span> <span class="p">=</span> <span class="kc">true</span>
+</span></span><span class="line"><span class="cl"><span class="nx">poll_interval</span> <span class="p">=</span> <span class="s2">&#34;5s&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">plugins</span><span class="p">.</span><span class="nx">procfs</span><span class="p">.</span><span class="nx">processes</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">enabled</span> <span class="p">=</span> <span class="kc">true</span>
+</span></span><span class="line"><span class="cl"><span class="nx">refresh_interval</span> <span class="p">=</span> <span class="s2">&#34;2s&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">strategy</span> <span class="p">=</span> <span class="s2">&#34;watcher&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[[</span><span class="nx">plugins</span><span class="p">.</span><span class="nx">procfs</span><span class="p">.</span><span class="nx">processes</span><span class="p">.</span><span class="nx">groups</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">exe_regex</span> <span class="p">=</span> <span class="s2">&#34;&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">poll_interval</span> <span class="p">=</span> <span class="s2">&#34;2s&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">flush_interval</span> <span class="p">=</span> <span class="s2">&#34;4s&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">memory_mode</span> <span class="p">=</span> <span class="s2">&#34;quick&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">plugins</span><span class="p">.</span><span class="nx">procfs</span><span class="p">.</span><span class="nx">processes</span><span class="p">.</span><span class="nx">events</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="nx">poll_interval</span> <span class="p">=</span> <span class="s2">&#34;1s&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">flush_interval</span> <span class="p">=</span> <span class="s2">&#34;4s&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">memory_mode</span> <span class="p">=</span> <span class="s2">&#34;quick&#34;</span></span></span></code></pre></div>
+<p>Start or restart Alumet using the method for your installation so it loads the
+configuration. For a Debian or Ubuntu systemd service, follow the steps below.</p>
+<h3 id="configure-alumet-as-a-service-on-debian-or-ubuntu">Configure Alumet as a service on Debian or Ubuntu<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>For a system-wide package installation,
+configure the packaged systemd service to use the configuration file above.
+Use a systemd override rather than editing
+<code>/usr/lib/systemd/system/alumet.service</code> directly, since package upgrades can
+overwrite that file.</p>
+<ol>
+<li>
+<p>Open an override file:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">sudo systemctl edit alumet.service</span></span></code></pre></div>
+</li>
+<li>
+<p>Add the following settings and save the file. The empty <code>ExecStart=</code> line
+clears the packaged command before defining its replacement:</p>
+</li>
+</ol>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-ini" data-lang="ini"><span class="line"><span class="cl"><span class="k">[Service]</span>
+</span></span><span class="line"><span class="cl"><span class="na">ExecStart</span><span class="o">=</span>
+</span></span><span class="line"><span class="cl"><span class="na">ExecStart</span><span class="o">=</span><span class="s">/usr/bin/alumet-agent --config /etc/alumet/alumet-config.toml</span></span></span></code></pre></div>
+<ol start="3">
+<li>
+<p>Reload the service configuration, enable startup at boot, and restart Alumet
+to apply the configuration. <code>restart</code> also starts the service if it is stopped:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">sudo systemctl daemon-reload
+</span></span><span class="line"><span class="cl">sudo systemctl <span class="nb">enable</span> alumet.service
+</span></span><span class="line"><span class="cl">sudo systemctl restart alumet.service
+</span></span><span class="line"><span class="cl">sudo systemctl status alumet.service</span></span></code></pre></div>
+<p>If the service fails to start, inspect its logs:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">sudo journalctl -u alumet.service -n <span class="m">50</span> --no-pager</span></span></code></pre></div>
+</li>
+</ol>
+<h3 id="verify-the-exporter">Verify the exporter<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>On the hypervisor, check that the Prometheus exporter responds:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">curl --fail http://localhost:9091/metrics</span></span></code></pre></div>
+<p>Use the port you configured if it differs from <code>9091</code>. The exporter must also be
+reachable from Chantico&rsquo;s Prometheus pod. If the bare-metal server is not
+directly reachable from the cluster, arrange network access before adding the
+scrape target.</p>
+<h2 id="3-add-the-alumet-exporter-as-a-measurement-target">3. Add the Alumet exporter as a measurement target<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Create a <code>PhysicalMeasurement</code> that points to the hypervisor&rsquo;s Alumet exporter.
+Set <code>spec.ip</code> to an address and port reachable from Prometheus:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="c"># physicalmeasurement-bm-01.yaml</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l">chantico-project.github.io/v1alpha1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">PhysicalMeasurement</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">metadata</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">physicalmeasurement-bm-01</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l">chantico</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">spec</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l">prometheus-exporter</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">ip</span><span class="p">:</span><span class="w"> </span><span class="m">192.0.2.10</span><span class="p">:</span><span class="m">9091</span></span></span></code></pre></div>
+<p>Apply the manifest:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">kubectl apply -f physicalmeasurement-bm-01.yaml</span></span></code></pre></div>
+<p>Chantico adds this target to Prometheus&rsquo;s exporter scrape configuration. Check
+that it is ready and that Prometheus can scrape it:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">kubectl describe -n chantico physicalmeasurement physicalmeasurement-bm-01</span></span></code></pre></div>
+<p>In Prometheus, open <strong>Status &gt; Targets</strong> and confirm the target is <code>UP</code>. You
+can also query a metric shown by the Alumet endpoint to confirm its series and
+labels are available.</p>
+<h2 id="4-add-vm-resources-and-attribution-coefficients">4. Add VM resources and attribution coefficients<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Create a <code>DataCenterResource</code> for each VM and set the bare-metal resource as
+its parent. Use a coefficient query that selects the series for that VM and
+returns its share of the host&rsquo;s energy.</p>
+<p>The repository includes a basic Proxmox 9 Alumet template in
+<a href="https://github.com/chantico-project/chantico/blob/main/config/samples/attribution-templates/proxmox_alumet_vm_attribution_basic.yaml" rel="external">proxmox_alumet_vm_attribution_basic.yaml</a>.
+It uses <code>cpu_percent_alumet_ratio</code> and expects <code>resourceName</code> to match the
+bare-metal host&rsquo;s <code>PhysicalMeasurement</code> name and <code>vmid</code> to match the VM&rsquo;s
+ID in Proxmox. Apply it from the repository root:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">kubectl apply -n chantico -f config/samples/attribution-templates/proxmox_alumet_vm_attribution_basic.yaml</span></span></code></pre></div>
+<p>If you use a different hypervisor, metric, or label scheme, create your own
+ConfigMap template with a query that returns a coefficient between 0 and 1.
+The coefficient represents the proportion of the bare-metal server&rsquo;s energy
+attributable to the VM. Change the ConfigMap name in the VM resource to match
+your own:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="c"># datacenterresource-bm-01-vm-120.yaml</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l">chantico-project.github.io/v1alpha1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">DataCenterResource</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">metadata</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">datacenterresource-bm-01-vm-120</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l">chantico</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">spec</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l">vm</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">parents</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">datacenterresource-bm-01</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">coefficientFrom</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">valueFrom</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span><span class="nt">configMapKeyRef</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">proxmox9-alumet-energy-attribution-coefficient-template</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l">template</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">templateParameters</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">resourceName</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l">physicalmeasurement-bm-01</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">          </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">vmid</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">            </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;120&#34;</span></span></span></code></pre></div>
+<p>Replace <code>datacenterresource-bm-01</code> with the name of the existing
+bare-metal <code>DataCenterResource</code>, and set the VM identifier to match the
+ID assigned to that VM by your hypervisor. Under the hood, the Proxmox
+template uses this ID to select Alumet metrics for the VM&rsquo;s cgroup, where
+Linux accounts for the VM&rsquo;s resource usage. Repeat the VM resource with each
+VM&rsquo;s ID. The ConfigMap and resources must be in the same namespace.</p>
+<p>Apply the manifest and check the resource status:</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">kubectl apply -f datacenterresource-bm-01-vm-120.yaml
+</span></span><span class="line"><span class="cl">kubectl describe -n chantico datacenterresource datacenterresource-bm-01-vm-120</span></span></code></pre></div>
+<p>Confirm the coefficient expression returns the intended series in Prometheus.
+If it returns no series, check the metric name, VM ID and corresponding cgroup
+selector, labels, and that the Alumet exporter is being scraped. A coefficient
+is evaluated for the VM&rsquo;s edge to its parent, so ensure the parent resource is
+the host whose energy is being apportioned.</p>
+
+  <footer class="footline">
+  </footer>
+</article>
+        </div>
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <a id="R-logo" class="R-default direction-column" href="../../index.html">
+          <span class="logo-image default-animation" data-r-logo-variant="relearn-dark relearn-light">
+<img class="lazy figure-image" loading="lazy" src="../../logo/chantico-dark.png" style="height: auto;width: auto;">
+          </span>
+        </a>
+        <search><form action="../../search/index.html" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-fw fa-search"></i></button>
+            <label class="a11y-only" for="R-search-by">Search</label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-fw fa-times" title="Clear search"></i></button>
+          </div>
+        </form></search>
+      </div>
+      <div id="R-homelinks" class="default-animation homelinks">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="/index.html"><a class="padding" href="../../"><i class="fa-fw fas fa-home"></i> Home</a></li>
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="" data-nav-id="/releases/index.html"><a class="padding" href="../../releases/">Releases</a></li>
+            <li class="parent " data-nav-id="/how-tos/index.html"><a class="padding default-animation" href="../../how-tos/">How to(s)</a><ul id="R-subsections-4b5edafe66bdd2f06bdf218336298eaa" class="collapsible-menu">
+            <li class="" data-nav-id="/how-tos/how-to-setup-the-local-development-environment/index.html"><a class="padding" href="../../how-tos/how-to-setup-the-local-development-environment/">How to set-up the local development environment</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-install-chantico/index.html"><a class="padding" href="../../how-tos/how-to-install-chantico/">How to install Chantico</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-run-the-mock-snmp-device/index.html"><a class="padding" href="../../how-tos/how-to-run-the-mock-snmp-device/">How to run the mock snmp device</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-run-the-mock-prometheus-exporter/index.html"><a class="padding" href="../../how-tos/how-to-run-the-mock-prometheus-exporter/">How to run the VM Attribution mock</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-register-an-snmp-device-type/index.html"><a class="padding" href="../../how-tos/how-to-register-an-snmp-device-type/">How to register an SNMP device type</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-register-a-physical-snmp-device/index.html"><a class="padding" href="../../how-tos/how-to-register-a-physical-snmp-device/">How to register a physical snmp device</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-register-data-center-resources/index.html"><a class="padding" href="../../how-tos/how-to-register-data-center-resources/">How to register data center resources</a></li>
+            <li class="active " data-nav-id="/how-tos/how-to-attribute-energy-to-a-virtual-machine/index.html"><a class="padding" href="../../how-tos/how-to-attribute-energy-to-a-virtual-machine/">How to attribute energy to a virtual machine</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-run-webapp/index.html"><a class="padding" href="../../how-tos/how-to-run-webapp/">How to run the webapp</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-run-a-stress-test/index.html"><a class="padding" href="../../how-tos/how-to-run-a-stress-test/">How to run a stress test</a></li>
+            <li class="" data-nav-id="/how-tos/how-to-create-new-custom-resource-definitions/index.html"><a class="padding" href="../../how-tos/how-to-create-new-custom-resource-definitions/">How to create new custom resource definitions</a></li></ul></li>
+            <li class="" data-nav-id="/roadmap/index.html"><a class="padding default-animation" href="../../roadmap/">Roadmap</a><ul id="R-subsections-f939c3a1d667647bd0f79ce76e2fcdc8" class="collapsible-menu"></ul></li>
+            <li class="" data-nav-id="/technical/index.html"><a class="padding default-animation" href="../../technical/">Technical documentation</a><ul id="R-subsections-89088df538d3ce442b836678a791ca12" class="collapsible-menu"></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-variantswitcher">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-paint-brush"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <label class="a11y-only" for="R-select-variant">Theme</label>
+                  <select id="R-select-variant">
+                    <option id="R-select-variant-relearn-dark" value="relearn-dark" selected>Relearn Dark</option>
+                    <option id="R-select-variant-relearn-light" value="relearn-light">Relearn Light</option>
+                  </select>
+                </div>
+                <div class="clear"></div>
+              </div>
+              <script>window.relearn.markVariant();</script>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><p>Built with <a href="https://gohugo.io/" rel="external">Hugo</a> and <a href="https://mcshelby.github.io/hugo-theme-relearn/index.html" rel="external">Relearn</a>.</p>
+<p>Copyright 2025-2026 <a href="https://www.tno.nl/en/">TNO</a>. <a href="https://github.com/chantico-project/chantico">Chantico</a> is licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="license">Apache License, Version 2.0</a>. Published documentation is available under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license">CC-BY 4.0</a>.</p>
+</div>
+      </div>
+    </aside>
+    <script src="../../js/perfect-scrollbar/perfect-scrollbar.min.js?1797239908" defer></script>
+    <script src="../../js/theme.min.js?1797239908" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>
