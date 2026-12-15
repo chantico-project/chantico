@@ -16,13 +16,13 @@
 # Add a DCO sign-off to the commit message of commits you author yourself.
 # Runs as a pre-commit prepare-commit-msg hook, see .pre-commit-config.yaml.
 #
-# Usage: dev/signoff.sh COMMIT_MSG_FILE
+# Usage: dev/pre-commit/signoff.sh COMMIT_MSG_FILE
 
 set -euo pipefail
 
 usage() {
     cat <<'EOF'
-Usage: dev/signoff.sh COMMIT_MSG_FILE
+Usage: dev/pre-commit/signoff.sh COMMIT_MSG_FILE
 
 Add a "Signed-off-by" trailer with your git identity to the commit message,
 unless one is already present. Only commits that you author through

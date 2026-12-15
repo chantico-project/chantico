@@ -25,6 +25,6 @@ repos:
     hooks:
       - id: signoff
         name: DCO sign-off
-        entry: dev/signoff.sh
+        entry: dev/pre-commit/signoff.sh
         language: script
         stages: [prepare-commit-msg]
