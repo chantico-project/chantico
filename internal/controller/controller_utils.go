@@ -39,15 +39,17 @@ func controllerLogConstructor(mgr ctrl.Manager, name string) func(*reconcile.Req
 	}
 }
 
-// newStatusPatcher creates a deferred status patcher that updates the observed generation.
-func newStatusPatcher(ctx context.Context, c client.Client, obj client.Object) (func(*error), error) {
+// newStatusPatcher creates a deferred status patcher that updates the observed generation,
+// applying any additional patch options such as owned conditions.
+func newStatusPatcher(ctx context.Context, c client.Client, obj client.Object, opts ...patch.Option) (func(*error), error) {
 	patcher, err := patch.NewHelper(obj, c)
 	if err != nil {
 		return nil, err
 	}
 
+	opts = append([]patch.Option{patch.WithStatusObservedGeneration{}}, opts...)
 	return func(reterr *error) {
-		if patchErr := patcher.Patch(ctx, obj, patch.WithStatusObservedGeneration{}); patchErr != nil {
+		if patchErr := patcher.Patch(ctx, obj, opts...); patchErr != nil {
 			if *reterr == nil {
 				*reterr = patchErr
 			} else {

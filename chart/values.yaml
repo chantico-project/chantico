@@ -6,7 +6,7 @@ global:
   defaultStorageClass: ""
   persistentVolumeClaimName: chantico-persistent-volume-claim
   prometheusRetention: 5h
-  
+
 # These are overrides of the default kube prometheus stack values
 # Required to disable the default kube prometheus stack components that are not needed for Chantico
 # When updating the dependency, be sure to check the default values of the kube prometheus stack and adjust overrides accordingly
@@ -85,6 +85,9 @@ controller:
     pullPolicy: IfNotPresent
     pullSecrets: []
   watchNamespace: "" # defaults to the namespace of the release, "*" to watch resources in all namespaces
+  # IP address of a controller outside the cluster (e.g. on the development machine) that receives health
+  # alerts on port 9443. When empty, alerts are sent to the included controller, if any.
+  hostAddress: ""
 # Settings of the chantico-grafana Service, its type is set by kube-prometheus-stack.grafana.service.type
 grafana:
   service:
@@ -147,6 +150,16 @@ prometheus:
       http: 9090
     nodePorts:
       http: "" # only used when type is NodePort, empty lets Kubernetes pick a free port
+alertmanager:
+  # Routing of the health alerts to the controller
+  route:
+    # Time to wait for more alerts of a new group before the first notification
+    groupWait: 10s
+    # Time to wait before notifying about changes to a group, such as a resolved alert
+    groupInterval: 30s
+    # Time before notifying again about a firing alert. Keep it a multiple of groupInterval and below
+    # 6 minutes, so that the controller counts up the same Kubernetes event instead of creating a new one.
+    repeatInterval: 5m
 victoriaMetrics:
   enabled: true
   image:
