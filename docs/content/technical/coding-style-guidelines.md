@@ -51,14 +51,25 @@ make run          # runs the application for manual testing
 #### Optional pre-commit hooks
 
 Alternatively, you can install a pre-commit hook to run these checks 
-automatically before each commit. Note: This framework requires Python and pip 
-to be installed, the example below assumes a globally installed pip.
+automatically before each commit. Note: This framework requires Python to be 
+installed. The example below assumes a globally installed pip; with 
+[uv](https://docs.astral.sh/uv/), use `uv tool install pre-commit` instead of 
+the first command.
 
 ```bash
 pip install --user --break-system-packages pre-commit # Install pre-commit
 pre-commit install                                    # Install pre-commit hooks
 git commit                                            # Run checks upon commit
 ```
+
+As an alternative without Python, [prek](https://prek.j178.dev/) is a drop-in 
+replacement for pre-commit that uses the same configuration: install it and run 
+`prek install` instead.
+
+The hooks also add your [DCO sign-off]({{% relref 
+"technical/dco-sign-off.md" %}}) to commits you author. The `golangci-lint` hook 
+is advisory: it reports issues in changed code but does not block the commit or 
+fix files. Skip a hook for one commit with `SKIP=<hook-id> git commit`.
 
 #### Integration
 
