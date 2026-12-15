@@ -262,17 +262,6 @@ var ruleBuilders = []func(*RuleBuilder) []RecordingRule{
 	(*RuleBuilder).buildEnergyRule,
 }
 
-// buildRecordingRules generates the set of Prometheus recording rules for a
-// DataCenterResource node, following the energy accounting design:
-//
-//  1. For root nodes (spec.energyMetric is set), an alias rule mapping the raw
-//     energy metric to a labeled series under the `chantico_power_watts` name.
-//  2. One coefficient recording rule per parent that has a coefficient set
-//     (from the ParentRef entries in spec.parents).
-//  3. One energy recording rule for non-root nodes (sum of coefficient * parent
-//     energy for each parent). Uses the same `chantico_power_watts` name.
-//
-// Returns nil if no rules need to be written.
 // BuildRuleFile wraps the recording rules into a complete Prometheus rule file
 // structure with a single group named after the resource.
 func (b *RuleBuilder) BuildRuleFile() *RuleFile {
