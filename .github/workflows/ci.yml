@@ -76,7 +76,7 @@ jobs:
           label: code-coverage/gotest
 
   invoke-docker:
-    if: github.repository == 'chantico-project/chantico' && github.actor != 'dependabot[bot]' && (github.ref == 'refs/heads/main' || github.event_name == 'pull_request')
+    if: github.repository == 'chantico-project/chantico' && (github.ref == 'refs/heads/main' || github.event_name == 'pull_request')
     needs: test
     permissions:
       contents: read
@@ -100,6 +100,12 @@ jobs:
       sha: ${{ github.event.pull_request.head.sha }}
 
   invoke-docs:
+    # Dependabot PRs only build the docs when they may touch docs dependencies
+    if: >-
+      github.actor != 'dependabot[bot]' ||
+      startsWith(github.head_ref, 'dependabot/go_modules/docs/') ||
+      startsWith(github.head_ref, 'dependabot/go_modules/tools/') ||
+      startsWith(github.head_ref, 'dependabot/github_actions/')
     permissions:
       contents: read
       pages: write
