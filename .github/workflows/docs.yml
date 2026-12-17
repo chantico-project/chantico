@@ -85,7 +85,8 @@ jobs:
 
   # Deployment of documentation to GitHub Pages
   pages:
-    if: inputs.ref == 'refs/heads/main' || startsWith(inputs.ref, 'refs/tags/v')
+    # Skip merged Dependabot commits to avoid too many Pages deployments
+    if: (inputs.ref == 'refs/heads/main' && github.event.head_commit.author.name != 'dependabot[bot]') || startsWith(inputs.ref, 'refs/tags/v')
     needs: docs
     runs-on: ubuntu-latest
     permissions:
