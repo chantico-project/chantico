@@ -101,3 +101,5 @@ make docs-build   # generates and builds the files
 make docs-serve   # calls docs-build, and then serves the documentation on localhost
 make docs-test    # requires docs-serve to be running, runs link validation against localhost 
 ```
+
+The Hugo theme and modules are Git submodules in `docs/hugo/modules`. `make docs-serve-only` fetches them, but `make docs-build`, `make docs-serve` and `make docs-test` do not, so on a fresh clone run `git submodule update --init` before these (shallow clones by default).
