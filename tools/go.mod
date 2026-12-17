@@ -22,7 +22,7 @@ require (
 	github.com/golangci/golangci-lint/v2 v2.14.0
 	github.com/t-yuki/gocover-cobertura v0.0.0-20180217150009-aaee18c8195c
 	github.com/wjdp/htmltest v0.17.0
-	go.abhg.dev/doc2go v0.11.0
+	go.abhg.dev/doc2go v0.12.2
 	gotest.tools/gotestsum v1.13.0
 	sigs.k8s.io/controller-runtime/tools/setup-envtest v0.25.0
 	sigs.k8s.io/controller-tools v0.23.0
