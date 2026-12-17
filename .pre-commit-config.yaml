@@ -15,7 +15,7 @@ repos:
         exclude: ^tools/
       - id: go-fmt
   - repo: https://github.com/golangci/golangci-lint
-    rev: v2.15.0
+    rev: v2.16.0
     hooks:
       - id: golangci-lint
         # Advisory: report issues without fixing files or blocking the commit
