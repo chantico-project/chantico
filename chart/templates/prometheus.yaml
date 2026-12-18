@@ -5,7 +5,7 @@ metadata:
   name: chantico-prometheus
   namespace: {{ .Release.Namespace }}
   labels:
-    {{- toYaml (merge (dict "app" "chantico-prometheus") .Values.prometheus.service.labels) | nindent 4 }}
+    {{- toYaml (merge (dict "app" "chantico-prometheus") (.Values.prometheus.service.labels | default dict)) | nindent 4 }}
   {{- with .Values.prometheus.service.annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}

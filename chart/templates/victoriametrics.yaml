@@ -130,7 +130,7 @@ metadata:
   name: chantico-victoriametrics
   namespace: {{ .Release.Namespace }}
   labels:
-    {{- toYaml (merge (dict "app" "chantico-victoriametrics") .Values.victoriaMetrics.service.labels) | nindent 4 }}
+    {{- toYaml (merge (dict "app" "chantico-victoriametrics") (.Values.victoriaMetrics.service.labels | default dict)) | nindent 4 }}
   {{- with .Values.victoriaMetrics.service.annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}

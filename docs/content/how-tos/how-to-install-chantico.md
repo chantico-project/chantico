@@ -170,69 +170,6 @@ The load balancer Services are configured the same way for both, under `promethe
 
 `loadBalancerIP`, `loadBalancerClass` and `loadBalancerSourceRanges` are only applied when the Service type is `LoadBalancer`. `loadBalancerIP` is deprecated since Kubernetes 1.24, so prefer the annotation of your load balancer implementation to request a specific IP.
 
-#### MetalLB and Cilium
-
-In clusters without a cloud provider, [MetalLB](https://metallb.io/usage/) and [Cilium LB IPAM](https://docs.cilium.io/en/stable/network/lb-ipam/) assign addresses from IP pools to `LoadBalancer` Services. Both are configured with the values above:
-
-| Purpose | MetalLB | Cilium |
-|---------|---------|--------|
-| Request specific IPs | `annotations`: `metallb.io/loadBalancerIPs: <ip>` | `annotations`: `lbipam.cilium.io/ips: <ip>` |
-| Select an IP pool | `annotations`: `metallb.io/address-pool: <pool>` | `labels` matching the `serviceSelector` of a `CiliumLoadBalancerIPPool` |
-| Share one IP between Prometheus and VictoriaMetrics | `annotations`: `metallb.io/allow-shared-ip: <key>`, same key on both | `annotations`: `lbipam.cilium.io/sharing-key: <key>`, same key on both |
-| Select how the IP is announced | `labels` matching the `serviceSelectors` of an `L2Advertisement` or `BGPAdvertisement` | `loadBalancerClass`: `io.cilium/l2-announcer` or `io.cilium/bgp-control-plane` |
-
-For example, to expose both on one IP address from a MetalLB pool named `chantico`:
-
-```yaml
-prometheus:
-  service: &lb
-    type: LoadBalancer
-    annotations:
-      metallb.io/address-pool: chantico
-      metallb.io/allow-shared-ip: chantico
-    loadBalancerSourceRanges: [10.0.0.0/8]
-victoriaMetrics:
-  service: *lb
-```
-
-With Cilium, the same is done with labels for the pool and the sharing key annotation:
-
-```yaml
-prometheus:
-  service: &lb
-    type: LoadBalancer
-    labels:
-      lb-pool: chantico # matched by the serviceSelector of the CiliumLoadBalancerIPPool
-    annotations:
-      lbipam.cilium.io/sharing-key: chantico
-    loadBalancerSourceRanges: [10.0.0.0/8]
-victoriaMetrics:
-  service: *lb
-```
-
-Cilium ignores Services with a `loadBalancerClass` that it does not handle, without reporting a condition.
-
-#### Finding the load balancer address
-
-The load balancer implementation writes the assigned address to the standard `status.loadBalancer.ingress` field of the Service. MetalLB, Cilium and cloud providers all use this field, so external components can discover the address through the Kubernetes API:
-
-```bash
-kubectl -n chantico get svc chantico-prometheus chantico-victoriametrics
-kubectl -n chantico get svc chantico-prometheus -o jsonpath='{.status.loadBalancer.ingress[0].ip}'
-```
-
-```yaml
-status:
-  loadBalancer:
-    ingress:
-      - ip: 192.168.1.240
-        ipMode: VIP
-```
-
-- Some cloud providers, such as AWS, set `hostname` instead of `ip`.
-- `ipMode` is `VIP` when traffic is delivered to the nodes with the address as destination, and `Proxy` when the load balancer proxies it.
-- An `EXTERNAL-IP` of `<pending>` means that no address has been assigned. Check the events with `kubectl -n chantico describe svc <name>` (MetalLB) or the `io.cilium/lb-ipam-request-satisfied` entry in `status.conditions` (Cilium).
-
 ## High availability
 
 Some of the Chantico components can run with multiple replicas, which keeps them available when a pod is restarted or deleted. All replicas are 1 by default.
