@@ -28,7 +28,8 @@ toolchains.
   - `config/samples`: Example resource YAML for applying custom resources used 
     by the Chantico controllers.
 - `dev`: Files for local development, including mock SNMP resource, MIB 
-  specification and deployment using local KinD cluster.
+  specification, deployment using local KinD cluster and the DCO sign-off 
+  commit hook.
 - `docs`: Documentation sources.
   - `docs/assets`: Binary files for documentation publishing, such as logos.
   - `docs/hugo`: Documentation publishing configuration and templates, including 

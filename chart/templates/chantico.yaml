@@ -54,6 +54,7 @@ spec:
           args:
             - --leader-elect
             - --health-probe-bind-address=:8081
+            - --alerting={{ include "chantico.alertWebhookEnabled" . | default "false" }}
           env:
             - name: CHANTICO_DATA_PATH
               value: "/data"
@@ -70,6 +71,9 @@ spec:
           ports:
             - containerPort: 8443
               name: https
+              protocol: TCP
+            - containerPort: 9443
+              name: webhook-server
               protocol: TCP
           livenessProbe:
             httpGet:
@@ -100,10 +104,16 @@ spec:
           volumeMounts:
             - name: chantico-volume
               mountPath: /data
+            - name: webhook-certs
+              mountPath: /tmp/k8s-webhook-server/serving-certs
+              readOnly: true
       volumes:
         - name: chantico-volume
           persistentVolumeClaim:
             claimName: {{ .Values.global.persistentVolumeClaimName | quote }}
+        - name: webhook-certs
+          secret:
+            secretName: chantico-webhook-server-cert
       {{- with concat (.Values.global.imagePullSecrets | default list) (.Values.controller.image.pullSecrets | default list) }}
       imagePullSecrets:
         {{- range . }}

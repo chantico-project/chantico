@@ -6,18 +6,36 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    groups:
+      # All codeql-action steps in a workflow must use the same version
+      codeql-action:
+        patterns:
+          - "github/codeql-action/*"
 
   - package-ecosystem: gomod
     directories:
       - /
-      - /docs
       - /tools
     schedule:
       interval: weekly
     cooldown:
       default-days: 7
+    groups:
+      # These modules share release versions and must stay in sync
+      k8s:
+        patterns:
+          - "k8s.io/api"
+          - "k8s.io/apimachinery"
+          - "k8s.io/client-go"
 
   - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: gitsubmodule
     directory: /
     schedule:
       interval: weekly

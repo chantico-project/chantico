@@ -24,7 +24,7 @@ jobs:
   # Docker build and push
   docker:
     name: docker (${{ matrix.target }})
-    if: github.repository == 'chantico-project/chantico' && github.actor != 'dependabot[bot]'
+    if: github.repository == 'chantico-project/chantico'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -48,16 +48,20 @@ jobs:
             echo "tag=v$VERSION" >> $GITHUB_OUTPUT
           elif [ -n "$PR" ]; then
             echo "suffix=-pr" >> $GITHUB_OUTPUT
-            echo "tag=pr-$PR" >> $GITHUB_OUTPUT
+            # Keep in sync with the PR chart versions in helm.yml and the Makefile
+            CHART_VERSION=$(sed -nE 's/^version: *//p' chart/Chart.yaml)
+            echo "tag=$CHART_VERSION-pr-$PR" >> $GITHUB_OUTPUT
             if [ -n "$SHA" ]; then
-              echo "sha_tag=pr-$PR-${SHA:0:7}" >> $GITHUB_OUTPUT
+              echo "sha_tag=$CHART_VERSION-pr-$PR-${SHA:0:7}" >> $GITHUB_OUTPUT
             fi
           else
             echo "suffix=" >> $GITHUB_OUTPUT
             echo "tag=latest" >> $GITHUB_OUTPUT
           fi
 
+      # Dependabot has a read-only token, so only build its images
       - name: Login to GHCR
+        if: github.actor != 'dependabot[bot]'
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
@@ -72,7 +76,7 @@ jobs:
         with:
           files: docker-bake.hcl
           targets: ci-${{ matrix.target }}
-          push: true
+          push: ${{ github.actor != 'dependabot[bot]' }}
         env:
           IMAGE_REGISTRY: ghcr.io/${{ github.repository_owner }}/images
           IMAGE_SUFFIX: ${{ steps.meta.outputs.suffix }}

@@ -1,3 +1,24 @@
+## 0.31.0 (2026-12-15)
+
+#### Feature
+
+* Add Prometheus health monitoring via Alertmanager webhooks (#301) (c6833c31)
+
+#### Chores
+
+* Add DCO sign-off as a repo-wide pre-commit hook (#334) (682bc990)
+* **deps:** bump go.opentelemetry.io/otel/sdk in /tools (#335) (6fc068c0)
+* align PR image and chart versions (#322) (cec5dec9)
+* **deps:** bump github.com/gosnmp/gosnmp from 1.43.2 to 1.47.0 (#326) (a012285f)
+* **deps:** bump k8s.io/client-go from 0.37.2 to 0.37.3 (#327) (46bb6090)
+* **deps:** bump sigs.k8s.io/kustomize/kustomize/v5 in /tools (#329) (5f6acecb)
+* **deps:** bump golang from 1.27.3 to 1.27.4 (#328) (abe8b28b)
+* **deps:** bump github.com/prometheus/common from 0.72.0 to 0.74.0 (#325) (db0db51c)
+* **deps:** bump github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring (#324) (36e77fa6)
+* **deps:** bump actions/setup-go from 6.5.0 to 7.1.0 (#331) (f4135591)
+* **deps:** bump actions/checkout from 6.1.0 to 7.0.1 (#330) (4169ee9b)
+* **ci:** Add custom CodeQL workflow to cover all coverable Go modules (#317) (2252f54f)
+
 ## 0.30.0 (2026-12-09)
 
 #### Feature

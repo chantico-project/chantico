@@ -27,6 +27,7 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
           persist-credentials: false
+          submodules: true
 
       - name: Sanitize ref to use in artifact names
         id: clean_name
@@ -38,21 +39,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: ${{ env.GO_VERSION }}
-          cache-dependency-path: |
-            go.sum
-            docs/go.sum
-
-      - name: Cache Hugo modules
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/hugo_cache/modules
-          key: ${{ runner.os }}-hugo-modules-${{ hashFiles('docs/go.sum') }}
-          restore-keys: |
-            ${{ runner.os }}-hugo-modules-
-
-      - name: Download Hugo modules
-        run: |
-          make docs-mod-download
+          cache-dependency-path: go.sum
 
       - name: Build the documentation
         env:
@@ -67,7 +54,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: docs-${{ steps.clean_name.outputs.clean_ref }}
-          path: docs/public
+          path: docs/public/chantico
 
     services:
       kroki:
@@ -85,7 +72,8 @@ jobs:
 
   # Deployment of documentation to GitHub Pages
   pages:
-    if: inputs.ref == 'refs/heads/main' || startsWith(inputs.ref, 'refs/tags/v')
+    # Skip merged Dependabot commits to avoid too many Pages deployments
+    if: (inputs.ref == 'refs/heads/main' && github.event.head_commit.author.name != 'dependabot[bot]') || startsWith(inputs.ref, 'refs/tags/v')
     needs: docs
     runs-on: ubuntu-latest
     permissions:
