@@ -1,23 +1,3 @@
-## 0.32.0 (2026-12-18)
-
-#### Feature
-
-* DataCenterResource Overhead Calculation (#285) (f3ba3f45)
-
-#### Chores
-
-* **deps:** bump the codeql-action group across 1 directory with 2 updates (#347) (a676c9ad)
-* **deps:** bump github.com/gohugoio/hugo in /tools (#343) (468c01a4)
-* **deps:** bump sigs.k8s.io/controller-runtime/tools/setup-envtest (#353) (ec2bd02f)
-* **deps:** bump github.com/golangci/golangci-lint/v2 in /tools (#354) (05b3eb12)
-* **docs:** Track Relearn and kroki as git submodules, fix deprecations (#352) (c3421ca6)
-* **deps:** bump go.abhg.dev/doc2go from 0.11.0 to 0.12.2 in /tools (#344) (156f280a)
-* **deps:** bump sigs.k8s.io/kind from 0.31.0 to 0.33.0 in /tools (#350) (402eb884)
-* **deps:** bump sigs.k8s.io/controller-tools in /tools (#349) (b8acc305)
-* **deps:** bump the k8s group across 1 directory with 3 updates (#348) (5cc200b3)
-* **deps:** bump https://github.com/golangci/golangci-lint (#342) (42685e36)
-* **ci:** Run docker image build, skip docs, group dependabot PRs (#346) (d863bbd1)
-
 ## 0.31.0 (2026-12-15)
 
 #### Feature
