@@ -6,6 +6,8 @@ metadata:
   name: chantico-overhead-rules
   namespace: {{ if eq $watchNamespace "*" }}{{ .Release.Namespace }}{{ else }}{{ $watchNamespace }}{{ end }}
   labels:
+    app.kubernetes.io/managed-by: chantico
+    app.kubernetes.io/part-of: chantico
     chantico-project.github.io/prometheus-rule: "true"
 spec:
   groups:
