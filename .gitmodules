@@ -1,3 +1,8 @@
-[submodule "hugo/themes/hugo-theme-relearn"]
-	path = docs/hugo/themes/hugo-theme-relearn
+[submodule "docs/hugo/modules/hugo-theme-relearn"]
+	path = docs/hugo/modules/hugo-theme-relearn
 	url = https://github.com/McShelby/hugo-theme-relearn.git
+	shallow = true
+[submodule "docs/hugo/modules/kroki"]
+	path = docs/hugo/modules/kroki
+	url = https://github.com/hugomods/kroki.git
+	shallow = true

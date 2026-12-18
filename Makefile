@@ -344,11 +344,6 @@ $(DOCS_CHANGELOG_OUTPUT_PATH): CHANGELOG.md
 .PHONY: docs-sources
 docs-sources: docs-api docs-changelog ## Generate both changelog and API references
 
-.PHONY: docs-mod-download
-docs-mod-download: hugo ## Download Hugo modules used by the documentation
-	@echo "Downloading Hugo modules..."
-	@$(HUGO) mod graph --source $(DOCS_DIRECTORY) > /dev/null
-
 .PHONY: docs-build
 docs-build: docs-sources hugo ## Build the documentation with Hugo
 	@echo "Building docs with Hugo..."
@@ -360,6 +355,7 @@ docs-serve: docs-build docs-serve-only ## Build and run the documentation
 
 .PHONY: docs-serve-only
 docs-serve-only: hugo ## Run the documentation
+	git submodule update --init
 	$(HUGO) server serve --source $(DOCS_DIRECTORY) --port $(DOCS_PORT)
 
 .PHONY: docs-test
