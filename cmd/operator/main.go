@@ -44,6 +44,7 @@ import (
 	config "chantico/internal/configuration"
 	"chantico/internal/controller"
 	"chantico/internal/datacenterresource"
+	md "chantico/internal/measurementdevice"
 	"chantico/internal/physicalmeasurement"
 
 	monitoringv1 "github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring/v1"
