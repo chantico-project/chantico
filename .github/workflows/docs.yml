@@ -69,6 +69,90 @@ jobs:
       mermaid:
         image: yuzutech/kroki-mermaid:0.34.0 # same version as kroki
 
+  # Publication of a release to the gh-pages branch, served at /<tag>/ and /latest/
+  publish-branch:
+    if: inputs.ref == 'refs/heads/main' || startsWith(inputs.ref, 'refs/tags/v')
+    needs: docs
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: # Why is this needed?
+      group: gh-pages
+      cancel-in-progress: false
+    env:
+      DOCS_VERBOSE: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Sanitize ref
+        id: tag
+        env:
+          REF: ${{ inputs.ref }}
+        run: |
+          echo "tag=${REF#refs/tags/}" >> $GITHUB_OUTPUT
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache-dependency-path: |
+            go.sum
+            docs/go.sum
+
+      - name: Cache Hugo modules
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/hugo_cache/modules
+          key: ${{ runner.os }}-hugo-modules-${{ hashFiles('docs/go.sum') }}
+          restore-keys: |
+            ${{ runner.os }}-hugo-modules-
+
+      - name: Download Hugo modules
+        run: |
+          make docs-mod-download
+
+      - name: Build the documentation with releases page
+        env:
+          HUGO_PARAMS_KROKI_ENDPOINT: http://localhost:8000/
+          HUGO_RELATIVEURLS: "true"
+        run: |
+          make docs-build-full DOCS_HUGO_DESTINATION="$RUNNER_TEMP/site"
+
+      - name: Check out gh-pages
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          path: pages
+          persist-credentials: true
+
+      - name: Publish release to gh-pages
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          cd pages
+          rm -rf "$TAG" latest
+          cp -r "$RUNNER_TEMP/site" "$TAG"
+          cp -r "$TAG" latest
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to publish"
+            exit 0
+          fi
+          git commit -q -m "docs: publish $TAG"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:gh-pages; then
+              exit 0
+            fi
+            git pull -q --rebase origin gh-pages
+          done
+          echo "push to gh-pages failed after retries" >&2
+          exit 1
 
   # Deployment of documentation to GitHub Pages
   pages:

@@ -107,7 +107,7 @@ jobs:
       startsWith(github.head_ref, 'dependabot/go_modules/tools/') ||
       startsWith(github.head_ref, 'dependabot/github_actions/')
     permissions:
-      contents: read
+      contents: write
       pages: write
       id-token: write
     uses: $/.github/workflows/docs.yml
@@ -202,7 +202,7 @@ jobs:
     if: needs.release.outputs.version != ''
     needs: release
     permissions:
-      contents: read
+      contents: write
       pages: write
       id-token: write
     uses: $/.github/workflows/docs.yml

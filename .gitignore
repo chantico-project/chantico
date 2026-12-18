@@ -20,6 +20,7 @@ go.work
 
 # Documentation additions
 docs/assets/css/
+docs/content/releases.md
 docs/content/technical/api/
 docs/content/technical/changelog.md
 # Hugo generated output
