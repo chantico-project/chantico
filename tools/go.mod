@@ -24,7 +24,7 @@ require (
 	github.com/wjdp/htmltest v0.17.0
 	go.abhg.dev/doc2go v0.12.2
 	gotest.tools/gotestsum v1.13.0
-	sigs.k8s.io/controller-runtime/tools/setup-envtest v0.25.0
+	sigs.k8s.io/controller-runtime/tools/setup-envtest v0.25.3
 	sigs.k8s.io/controller-tools v0.23.0
 	sigs.k8s.io/kind v0.33.0
 	sigs.k8s.io/kustomize/kustomize/v5 v5.8.3
