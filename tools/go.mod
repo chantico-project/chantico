@@ -18,7 +18,7 @@ tool (
 
 require (
 	github.com/go-semantic-release/semantic-release/v2 v2.31.0
-	github.com/gohugoio/hugo v0.172.0
+	github.com/gohugoio/hugo v0.172.3
 	github.com/golangci/golangci-lint/v2 v2.16.0
 	github.com/t-yuki/gocover-cobertura v0.0.0-20180217150009-aaee18c8195c
 	github.com/wjdp/htmltest v0.17.0
