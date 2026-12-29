@@ -1,0 +1,10 @@
+{{- if and (eq .Values.prometheus.service.type "LoadBalancer") (not .Values.prometheus.service.loadBalancerSourceRanges) }}
+WARNING: The chantico-prometheus Service is a LoadBalancer without prometheus.service.loadBalancerSourceRanges.
+Prometheus has no authentication. Restrict access with source ranges and/or request an internal
+load balancer through prometheus.service.annotations.
+{{ end }}
+{{- if and .Values.victoriaMetrics.enabled (eq .Values.victoriaMetrics.service.type "LoadBalancer") (not .Values.victoriaMetrics.service.loadBalancerSourceRanges) }}
+WARNING: The chantico-victoriametrics Service is a LoadBalancer without victoriaMetrics.service.loadBalancerSourceRanges.
+VictoriaMetrics has no authentication. Restrict access with source ranges and/or request an internal
+load balancer through victoriaMetrics.service.annotations.
+{{ end }}
