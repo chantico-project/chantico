@@ -75,7 +75,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "chantico_power_watts{type=\"pdu\"}",
+          "expr": "chantico_power_watts{type=\"pdu\",kind=\"total\"}",
           "instant": true,
           "legendFormat": "{{resource}}",
           "refId": "A"
@@ -125,7 +125,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "sum(chantico_power_watts{type=\"pdu\"})",
+          "expr": "sum(chantico_power_watts{type=\"pdu\",kind=\"total\"})",
           "instant": true,
           "legendFormat": "total",
           "range": true,
@@ -291,7 +291,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "sum(chantico_power_watts{type=\"baremetal\"})",
+          "expr": "sum(chantico_power_watts{type=\"baremetal\",kind=\"total\"})",
           "legendFormat": "total",
           "range": true,
           "refId": "A"
@@ -341,7 +341,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "sum(chantico_power_watts{type=\"vm\"})",
+          "expr": "sum(chantico_power_watts{type=\"vm\",kind=\"total\"})",
           "legendFormat": "total",
           "range": true,
           "refId": "A"
@@ -392,7 +392,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "sum(avg_over_time(chantico_power_watts{type=\"pdu\"}[$__range])) * $__range_s / 3600",
+          "expr": "sum(avg_over_time(chantico_power_watts{type=\"pdu\",kind=\"total\"}[$__range])) * $__range_s / 3600",
           "instant": true,
           "legendFormat": "energy",
           "refId": "A"
@@ -474,7 +474,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "chantico_power_watts{type=\"pdu\"}",
+          "expr": "chantico_power_watts{type=\"pdu\",kind=\"total\"}",
           "legendFormat": "{{resource}}",
           "range": true,
           "refId": "A"
@@ -566,7 +566,7 @@
             "uid": "chantico-victoriametrics"
           },
           "editorMode": "code",
-          "expr": "chantico_power_watts{type=\"baremetal\"}",
+          "expr": "chantico_power_watts{type=\"baremetal\",kind=\"total\"}",
           "legendFormat": "{{resource}}",
           "range": true,
           "refId": "A"
@@ -648,7 +648,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "chantico_power_watts{type=\"vm\"}",
+          "expr": "chantico_power_watts{type=\"vm\",kind=\"total\"}",
           "legendFormat": "{{resource}}",
           "range": true,
           "refId": "A"
@@ -723,7 +723,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "chantico_power_watts",
+          "expr": "chantico_power_watts{kind=\"total\"}",
           "format": "table",
           "instant": true,
           "refId": "A"
@@ -762,6 +762,380 @@
               "serviceId": "Service ID",
               "type": "Type"
             }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "chantico-prometheus"
+      },
+      "description": "Total power consumption breakdown by kind (total, overhead, attributed).",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 25,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "normal"
+            }
+          },
+          "mappings": [],
+          "min": 0,
+          "unit": "watt"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 55
+      },
+      "id": 11,
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull",
+            "mean",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "11.3.0",
+      "targets": [
+        {
+          "editorMode": "code",
+          "expr": "sum(chantico_power_watts{type=\"pdu\",kind=\"total\"})",
+          "legendFormat": "Total",
+          "range": true,
+          "refId": "A"
+        },
+        {
+          "editorMode": "code",
+          "expr": "sum(chantico_power_watts{type=\"pdu\",kind=\"overhead\"})",
+          "legendFormat": "Overhead",
+          "range": true,
+          "refId": "B"
+        },
+        {
+          "editorMode": "code",
+          "expr": "sum(chantico_power_watts{type=\"pdu\",kind=\"attributed\"})",
+          "legendFormat": "Attributed",
+          "range": true,
+          "refId": "C"
+        }
+      ],
+      "title": "PDU power breakdown (total/overhead/attributed)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "chantico-prometheus"
+      },
+      "description": "Overhead power consumption by PDU over time.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 25,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "normal"
+            }
+          },
+          "mappings": [],
+          "min": 0,
+          "unit": "watt"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 65
+      },
+      "id": 12,
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull",
+            "mean",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "11.3.0",
+      "targets": [
+        {
+          "editorMode": "code",
+          "expr": "chantico_power_watts{type=\"pdu\",kind=\"overhead\"}",
+          "legendFormat": "{{resource}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "PDU overhead power by resource",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "chantico-prometheus"
+      },
+      "description": "Overhead percentage and power by PDU.",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": true,
+            "inspect": false
+          },
+          "mappings": []
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Total Power"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "watt"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Overhead Power"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "watt"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Overhead %"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 75
+      },
+      "id": 13,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Overhead %"
+          }
+        ]
+      },
+      "pluginVersion": "11.3.0",
+      "targets": [
+        {
+          "editorMode": "code",
+          "expr": "label_join(chantico_power_watts{type=\"pdu\",kind=\"total\"}, \"resource_label\", \"\", \"resource\")",
+          "format": "table",
+          "instant": true,
+          "refId": "A"
+        },
+        {
+          "editorMode": "code",
+          "expr": "label_join(chantico_power_watts{type=\"pdu\",kind=\"overhead\"}, \"resource_label\", \"\", \"resource\")",
+          "format": "table",
+          "instant": true,
+          "refId": "B"
+        }
+      ],
+      "title": "Overhead analysis by PDU",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {},
+            "renameByName": {
+              "Value": "Total Power"
+            }
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "resource",
+                "Value",
+                "Value_1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "Value": 1,
+              "Value_1": 2,
+              "resource": 0
+            },
+            "renameByName": {
+              "Value": "Total Power",
+              "Value_1": "Overhead Power",
+              "resource": "Resource"
+            }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "reduce": {
+              "reducer": "stdDev"
+            },
+            "replace": false,
+            "binary": {
+              "left": "Overhead Power",
+              "operator": "/",
+              "right": "Total Power"
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "renameByName": {
+              "Overhead Power / Total Power": "Overhead %"
+            }
+          }
+        },
+        {
+          "id": "math",
+          "options": {
+            "expression": "params.Overhead__100",
+            "mode": "multiRow",
+            "reduce": {
+              "reducer": "sum"
+            },
+            "byFrame": false,
+            "replaceNonNumeric": false
           }
         }
       ],
